@@ -16,5 +16,17 @@ service cloud.firestore {
         && request.resource.data.syncRevision421 == resource.data.get('syncRevision421', 0) + 1;
       allow delete: if false;
     }
+    // 영수증 사진은 전체 장부(accountBook)와 별도 문서에 보관합니다.
+    match /users/{userId}/receipts/{receiptId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.imageData is string
+        && request.resource.data.imageData.size() <= 290000
+        && request.resource.data.imageData.matches('^data:image/jpeg;base64,.*')
+        && request.resource.data.mime == 'image/jpeg'
+        && request.resource.data.sizeBytes is int
+        && request.resource.data.sizeBytes <= 220000;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
   }
 }
