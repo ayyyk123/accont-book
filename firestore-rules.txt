@@ -16,6 +16,17 @@ service cloud.firestore {
         && request.resource.data.syncRevision421 == resource.data.get('syncRevision421', 0) + 1;
       allow delete: if false;
     }
+    // 가계부의 계정 공통 잠금 설정: 거래 자료와 독립된 문서.
+    match /users/{userId}/security/accountBookPrivacyLock {
+      allow read, create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+    // 부가 기능 전용 공간. 본인 계정에서만 읽기/생성/수정/삭제 가능.
+    // data/accountBook, receipts, security 경로와 겹치지 않습니다.
+    // 새 부가 기능은 users/{uid}/features/{featureId} 또는 그 하위 문서를 사용합니다.
+    match /users/{userId}/features/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
     // 영수증 사진은 전체 장부(accountBook)와 별도 문서에 보관합니다.
     match /users/{userId}/receipts/{receiptId} {
       allow read: if request.auth != null && request.auth.uid == userId;
