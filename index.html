@@ -8388,6 +8388,7 @@ function pruneHeavyLocalBackups476(){
   return removed;
 }
 function safeStateLocalWrite476(value){
+  bumpCalcEpoch4846();
   const target=value===undefined?state:value;
   let serialized='';
   try{serialized=JSON.stringify(target)}catch(error){console.warn('47.8 로컬 캐시 직렬화 실패',error);return false}
@@ -8818,7 +8819,12 @@ function today(){
   return `${y}-${m}-${day}`;
 }
 function currentMonth(){return today().slice(0,7)}
-function won(n){return new Intl.NumberFormat('ko-KR').format(Number(n||0))+'원'}
+let wonFormatter4846=null;
+function won(n){return (wonFormatter4846||(wonFormatter4846=new Intl.NumberFormat('ko-KR'))).format(Number(n||0))+'원'}
+// 48.46: 화면을 한 번 그리는 동안 같은 상태를 반복 재계산하지 않도록 하는 계산 세대입니다.
+// 세대가 바뀌면 아래 메모(계산 캐시)는 모두 무효가 되고, 다시 계산한 값을 보여줍니다.
+let calcEpoch4846=0;
+function bumpCalcEpoch4846(){calcEpoch4846+=1;return calcEpoch4846}
 function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
 function addMonths(ym,delta){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+delta,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
 function daysInMonth(ym){const [y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()}
@@ -8940,7 +8946,7 @@ function syncRecurringCashflows(targetMonth=currentMonth()){
   for(const item of state.recurringItems){if(!item.active)continue;let month=item.startMonth||currentMonth();const limit=item.endMonth&&item.endMonth<targetMonth?item.endMonth:targetMonth;let guard=0;while(month<=limit&&guard++<600){const key=recurringSkipKey(item.id,month);if(!skipIndex4843.has(key)){const date=recurringDate(item,month);if(item.type==='expense'&&item.paymentMethod==='card'){const card=cardById(item.cardId);if(card){let p=purchaseIndex4843.get(item.id)?.get(month);const appliedAmount=p?.recurringAmountAdjusted?Number(p.totalAmount||0):Number(item.amount);const scheduledDate410=p?.recurringScheduledDate410||date;const effectiveDate410=p?.recurringSettled&&p?.recurringSettledDate?p.recurringSettledDate:date;const data={date:effectiveDate410,cardId:card.id,merchant:item.description,totalAmount:appliedAmount,installmentMonths:1,majorCategoryId:item.majorCategoryId,subCategoryId:item.subCategoryId,majorCategory:item.majorCategory,subCategory:item.subCategory,memo:item.memo||'',recurringItemId:item.id,recurringMonth:month,generatedByRecurring:true,recurringOverride:false,recurringScheduledDate410:scheduledDate410,cardPerformanceAmount471:(p?.cardPerformanceAmountAdjusted471===true)?Math.max(0,Number(p.cardPerformanceAmount471||0)):Math.max(0,Number(item.cardPerformanceAmount471??item.amount??appliedAmount)),cardPerformanceAmountAdjusted471:Boolean(p?.cardPerformanceAmountAdjusted471)};if(!p){const created={id:uid('pur'),...data,schedules:makeSchedules(effectiveDate410,card,appliedAmount,1,[])};state.purchases.push(created);addRecurring4843(purchaseIndex4843,created);changed=true}else if(!p.recurringOverride&&month>=currentMonth()){const before=JSON.stringify(p),oldSchedules=p.schedules||[];Object.assign(p,data);p.date=p.recurringSettled&&p.recurringSettledDate?p.recurringSettledDate:date;p.schedules=makeSchedules(p.date,card,appliedAmount,1,oldSchedules);if(JSON.stringify(p)!==before)changed=true}}}else{let f=cashIndex4843.get(item.id)?.get(month);const appliedAmount=f?.recurringAmountAdjusted?Number(f.amount||0):Number(item.amount);const scheduledDate410=f?.recurringScheduledDate410||date;const effectiveDate410=f?.settled&&f?.settledDate?f.settledDate:date;const data={type:item.type,date:effectiveDate410,accountId:item.accountId,targetAccountId:'',description:item.description,amount:appliedAmount,majorCategoryId:item.majorCategoryId,subCategoryId:item.subCategoryId,majorCategory:item.majorCategory,subCategory:item.subCategory,memo:item.memo||'',recurringItemId:item.id,recurringMonth:month,generatedByRecurring:true,recurringOverride:false,recurringScheduledDate410:scheduledDate410};if(!f){const created={id:uid('flow'),...data,settled:false,settledDate:'',settledAccountId:item.accountId||'',settledAmount:appliedAmount};state.cashflows.push(created);addRecurring4843(cashIndex4843,created);changed=true}else if(!f.recurringOverride&&month>=currentMonth()){const before=JSON.stringify(f);const keep={settled:Boolean(f.settled),settledDate:f.settledDate||'',settledAccountId:f.settledAccountId||f.accountId||'',settledAmount:Number(f.settledAmount||f.amount),recurringScheduledDate410:f.recurringScheduledDate410||date};Object.assign(f,data,keep);f.date=f.settled&&f.settledDate?f.settledDate:date;if(JSON.stringify(f)!==before)changed=true}}}month=addMonths(month,1)}}
   return changed
 }
-function saveState(){syncRecurringCashflows(selectedTargetMonth());safeStateLocalWrite476();renderAll();scheduleCloudSave()}
+function saveState(){bumpCalcEpoch4846();syncRecurringCashflows(selectedTargetMonth());safeStateLocalWrite476();renderAll();scheduleCloudSave()}
 
 function openDialog(id){const d=document.getElementById(id);if(!d)return;try{if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else{d.setAttribute('open','');d.style.display='block'}}catch(err){console.error('dialog open failed',id,err);d.setAttribute('open','');d.style.display='block'}}
 function closeDialog(id){const d=document.getElementById(id);if(!d)return;try{if(d.open&&typeof d.close==='function')d.close();else{d.removeAttribute('open');d.style.display='none'}}catch(err){d.removeAttribute('open');d.style.display='none'}}
@@ -51640,9 +51646,35 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       :purchaseOrId;
   }
 
-  function linkedReceivableDebts4723(purchaseOrId){
-    const purchase=purchaseFor4723(purchaseOrId);
-    if(!purchase)return [];
+  // 48.46: 거래 한 건마다 받을 돈 전체를 훑던 계산을 색인 조회 + 세대 캐시로 바꿉니다.
+  // 결과(연결된 받을 돈 목록과 순서)는 이전 구현과 같고, 반복 계산만 없앱니다.
+  let debtIndexEpoch4723=-1;
+  let debtIndexLength4723=-1;
+  let debtCacheGen4723=0;
+  let debtById4723=new Map();
+  let debtByPurchase4723=new Map();
+  const linkedDebtCache4723=new WeakMap();
+  function debtIndexFor4723(){
+    const debts=Array.isArray(state.debts)?state.debts:[];
+    if(debtIndexEpoch4723===calcEpoch4846&&debtIndexLength4723===debts.length)return;
+    const byId=new Map(),byPurchase=new Map();
+    for(const debt of debts){
+      if(!debt)continue;
+      if(debt.id)byId.set(debt.id,debt);
+      if(debt.autoCardReceivable&&debt.sourcePurchaseId){
+        let list=byPurchase.get(debt.sourcePurchaseId);
+        if(!list){list=[];byPurchase.set(debt.sourcePurchaseId,list);}
+        list.push(debt);
+      }
+    }
+    debtById4723=byId;
+    debtByPurchase4723=byPurchase;
+    debtIndexEpoch4723=calcEpoch4846;
+    debtIndexLength4723=debts.length;
+    debtCacheGen4723+=1;
+  }
+
+  function computeLinkedReceivableDebts4723(purchase){
     const storedOrder=Array.isArray(purchase.reimbursementDebtIds4723)
       ?purchase.reimbursementDebtIds4723.filter(Boolean)
       :[];
@@ -51650,20 +51682,31 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
     if(purchase.reimbursementDebtId&&!order.includes(purchase.reimbursementDebtId)){
       order.unshift(purchase.reimbursementDebtId);
     }
+    debtIndexFor4723();
+    const auto=debtByPurchase4723.get(purchase.id)||[];
+    if(!order.length)return auto.slice();
     const orderMap=new Map(order.map((id,index)=>[id,index]));
     const explicitIds=new Set(order);
-    return (state.debts||[])
-      .filter(debt=>
-        Boolean(
-          explicitIds.has(debt.id)||
-          (debt.autoCardReceivable&&debt.sourcePurchaseId===purchase.id)
-        )
-      )
-      .sort((a,b)=>{
-        const ai=orderMap.has(a.id)?orderMap.get(a.id):999999;
-        const bi=orderMap.has(b.id)?orderMap.get(b.id):999999;
-        return ai-bi;
-      });
+    const matches=[];
+    explicitIds.forEach(id=>{const debt=debtById4723.get(id);if(debt)matches.push(debt)});
+    for(const debt of auto){
+      if(!explicitIds.has(debt.id))matches.push(debt);
+    }
+    return matches.sort((a,b)=>{
+      const ai=orderMap.has(a.id)?orderMap.get(a.id):999999;
+      const bi=orderMap.has(b.id)?orderMap.get(b.id):999999;
+      return ai-bi;
+    });
+  }
+
+  function linkedReceivableDebts4723(purchaseOrId){
+    const purchase=purchaseFor4723(purchaseOrId);
+    if(!purchase)return [];
+    const cached=linkedDebtCache4723.get(purchase);
+    if(cached&&cached.gen===debtCacheGen4723&&cached.epoch===calcEpoch4846)return cached.value;
+    const value=computeLinkedReceivableDebts4723(purchase);
+    linkedDebtCache4723.set(purchase,{epoch:calcEpoch4846,gen:debtCacheGen4723,value});
+    return value;
   }
 
   // 기존 단일 받을 돈 함수는 첫 번째 연결 건을 반환하도록 유지해
@@ -53214,7 +53257,18 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
     return rows;
   }
 
-  function allDiscountBudgetRows4726(month=''){
+  // 48.46: 화면을 한 번 그리는 동안 같은 달의 할인 예산 행을 반복 계산하지 않습니다.
+  let discountCacheEpoch4726=-1;
+  const discountRowsByMonth4726=new Map();
+  const discountReliefByKey4726=new Map();
+  function resetDiscountCache4726(){
+    if(discountCacheEpoch4726===calcEpoch4846)return;
+    discountCacheEpoch4726=calcEpoch4846;
+    discountRowsByMonth4726.clear();
+    discountReliefByKey4726.clear();
+  }
+
+  function computeAllDiscountBudgetRows4726(month=''){
     const rows=[];
     (state.purchases||[]).forEach(purchase=>{
       purchaseDiscountBudgetRows4726(purchase).forEach(row=>{
@@ -53224,15 +53278,32 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
     return rows;
   }
 
-  function personalDiscountBudgetRelief4726(month){
-    return allDiscountBudgetRows4726(month)
-      .filter(row=>(row.budgetSource||'personal')==='personal')
+  function allDiscountBudgetRows4726(month=''){
+    resetDiscountCache4726();
+    const key=String(month||'');
+    const cached=discountRowsByMonth4726.get(key);
+    if(cached)return cached;
+    const rows=computeAllDiscountBudgetRows4726(key);
+    discountRowsByMonth4726.set(key,rows);
+    return rows;
+  }
+
+  function discountRelief4726(cacheKey,month,budgetSource){
+    resetDiscountCache4726();
+    const cached=discountReliefByKey4726.get(cacheKey);
+    if(cached!==undefined)return cached;
+    const total=allDiscountBudgetRows4726(month)
+      .filter(row=>(row.budgetSource||'personal')===budgetSource)
       .reduce((sum,row)=>sum+Number(row.amount||0),0);
+    discountReliefByKey4726.set(cacheKey,total);
+    return total;
+  }
+
+  function personalDiscountBudgetRelief4726(month){
+    return discountRelief4726('personal|'+(month||''),month,'personal');
   }
   function purposeDiscountBudgetRelief4726(fundId,month){
-    return allDiscountBudgetRows4726(month)
-      .filter(row=>(row.budgetSource||'personal')===fundId)
-      .reduce((sum,row)=>sum+Number(row.amount||0),0);
+    return discountRelief4726('fund|'+(month||'')+'|'+fundId,month,fundId);
   }
 
   // 생활비 예산: 기존 소비/통계 원금은 보존하고, 결제월 예산에서 청구할인만큼 되돌려 줍니다.
