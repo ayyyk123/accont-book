@@ -66644,6 +66644,348 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
     tr.setAttribute('aria-expanded', 'false');
   }, true);
 })();
+
+/* ==========================================================================
+   48.56차 PR #8 — 1단계(감사 버그 1·2·3): 소비·소득·예산 계산 기준 통일
+   - 기존 본문·계산식·Firebase 경로·저장 키는 0줄 변경합니다.
+   - 이 주입 레이어(#toss-ui-shell-4852) 안에서 기존 함수를 감싸기만 합니다.
+   - ① 소비 기준(대여금·투자지출 등 excludeFromExpense388 제외)을
+        홈 상단 '월 소비' · All 달력 날짜 칸 · 날짜 상세 팝업까지 통일
+        (기준: PR#6 결제수단별 팝업 · All 소비 칩 · 분류,통계 statsEntries)
+   - ② AI 자산비서 '예산 상태'를 budgetMetrics27(m).remainingBudget 으로 연결
+   - ③ 아영님 확정 규칙: 목적자금 자동 받을 돈과 연결된 수입은
+        '연결된 지출이 소비로 잡혀 있을 때만' 소득에 포함, 아니면 제외
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__pr8CalcConsistency4856) return;
+  window.__pr8CalcConsistency4856 = true;
+
+  function num(v) { var n = Number(v || 0); return isFinite(n) ? n : 0; }
+  function monthOf(dateStr) { return String(dateStr || '').slice(0, 7); }
+  function lastDayOf(month) {
+    try { return daysInMonth(month); }
+    catch (e) { return new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(); }
+  }
+  function wonText(v) {
+    try { if (typeof won === 'function') return won(v); } catch (e) {}
+    return num(v).toLocaleString('ko-KR') + '원';
+  }
+  function monthRange(month) {
+    return { start: month + '-01', end: month + '-' + String(lastDayOf(month)).padStart(2, '0') };
+  }
+
+  /* ---------- 소비 기준 (v388 statsEntries · v443 All 소비 칩 · PR#6 결제수단별 팝업과 동일) ---------- */
+  function isConsumedPurchase(p) { return !!p && !p.excludeFromExpense388; }
+  function isConsumedExpenseFlow(f) { return !!f && f.type === 'expense' && !f.excludeFromExpense388; }
+
+  function unifiedConsumption(month) {
+    var r = monthRange(month), card = 0, direct = 0;
+    (state.purchases || []).forEach(function (p) {
+      if (!p || !p.date || p.date < r.start || p.date > r.end) return;
+      if (!isConsumedPurchase(p)) return;
+      card += num(p.totalAmount);
+    });
+    (state.cashflows || []).forEach(function (f) {
+      if (!f || !f.date || f.date < r.start || f.date > r.end) return;
+      if (!isConsumedExpenseFlow(f)) return;
+      direct += num(f.amount);
+    });
+    return card + direct;
+  }
+
+  /* ---------- ③ 목적자금 자동 받을 돈 연결 수입의 소득 포함 규칙 ---------- */
+  function debtById(id) {
+    if (!id) return null;
+    var debts = (state && state.debts) || [];
+    for (var i = 0; i < debts.length; i += 1) if (debts[i] && debts[i].id === id) return debts[i];
+    return null;
+  }
+  function linkedAutoPurposeDebt(flow) {
+    if (!flow || flow.type !== 'income' || !flow.debtId) return null;
+    var d = debtById(flow.debtId);
+    return (d && d.autoPurposeReceivable) ? d : null;
+  }
+  /* 자동 받을 돈이 발생한 목적자금·달의 지출 중 '소비'로 잡혀 있는 지출이 있는지.
+     소비 기준은 결제수단별 팝업·All 소비 칩·분류,통계와 같은 excludeFromExpense388 제외 기준. */
+  function purposeSpendIsConsumed(debt) {
+    if (!debt) return false;
+    var fundId = debt.purposeFundId || '';
+    var month = debt.purposeMonth || monthOf(debt.date);
+    if (!fundId || !month) return false;
+    var consumed = 0;
+    (state.purchases || []).forEach(function (p) {
+      if (!p || (p.budgetSource || 'personal') !== fundId) return;
+      if (monthOf(p.date) !== month) return;
+      if (!isConsumedPurchase(p)) return;
+      consumed += num(p.totalAmount);
+    });
+    (state.cashflows || []).forEach(function (f) {
+      if (!f || f.type !== 'expense') return;
+      if ((f.budgetSource || 'personal') !== fundId) return;
+      if (monthOf(f.date) !== month) return;
+      if (!isConsumedExpenseFlow(f)) return;
+      consumed += num(f.amount);
+    });
+    return consumed > 0;
+  }
+  function isIncomeCounted(flow) {
+    if (!flow || flow.type !== 'income') return false;
+    if (flow.excludeFromIncome) return false;
+    var debt = linkedAutoPurposeDebt(flow);
+    if (debt) return purposeSpendIsConsumed(debt);
+    return true;
+  }
+  function countedIncomeFlows(start, end) {
+    return (state.cashflows || []).filter(function (f) {
+      if (!f || f.type !== 'income') return false;
+      var d = String(f.date || '');
+      return d >= start && d <= end && isIncomeCounted(f);
+    });
+  }
+  function countedIncomeTotal(month) {
+    var r = monthRange(month);
+    return countedIncomeFlows(r.start, r.end).reduce(function (s, f) { return s + num(f.amount); }, 0);
+  }
+  function incomeIcon(flow) {
+    try {
+      var c = typeof categoryById === 'function' ? categoryById(flow.majorCategoryId) : null;
+      if (c && c.icon) return c.icon;
+    } catch (e) {}
+    try { return iconForCategory('income', flow.majorCategory); } catch (e) { return ''; }
+  }
+
+  /* ---------- ③-1 monthSummary: 소득을 새 규칙으로 재계산 (예산 미설정 달의 자동 기준도 함께) ---------- */
+  var baseMonthSummary = window.monthSummary;
+  if (typeof baseMonthSummary === 'function') {
+    window.monthSummary = function (month) {
+      var result = baseMonthSummary.apply(this, arguments);
+      if (!result) return result;
+      var income = countedIncomeTotal(month);
+      var delta = income - num(result.income);
+      if (!delta) return result;
+      var next = Object.assign({}, result, { income: income });
+      if (!result.hasBudget) {
+        next.budgetBase = num(result.budgetBase) + delta;
+        next.remainingBudget = num(result.remainingBudget) + delta;
+      }
+      return next;
+    };
+  }
+
+  /* ---------- ①+③-2 budgetMetrics27: 상단 '월 소비'를 통일 기준으로, '월 소득'을 monthSummary 기준으로 ---------- */
+  var baseBudgetMetrics = window.budgetMetrics27;
+  if (typeof baseBudgetMetrics === 'function') {
+    window.budgetMetrics27 = function (month) {
+      var result = baseBudgetMetrics.apply(this, arguments);
+      if (!result) return result;
+      var ms = (typeof window.monthSummary === 'function') ? window.monthSummary(month) : null;
+      var income = ms ? num(ms.income) : num(result.income);
+      var delta = income - num(result.income);
+      var next = Object.assign({}, result, {
+        income: income,
+        consumption: unifiedConsumption(month),
+        direct: ms ? num(ms.direct) : num(result.direct),
+        cardConsumption: ms ? num(ms.cardConsumption) : num(result.cardConsumption)
+      });
+      if (!result.hasBudget && delta) {
+        next.budgetBase = num(result.budgetBase) + delta;
+        next.remainingBudget = num(result.remainingBudget) + delta;
+      }
+      return next;
+    };
+  }
+
+  /* ---------- ③-3 statsEntries('income'): 분류,통계 · monthIncome(자산비서 수지)에 같은 규칙 ---------- */
+  var baseStatsEntries = window.statsEntries;
+  if (typeof baseStatsEntries === 'function') {
+    window.statsEntries = function (type, start, end) {
+      if (type !== 'income') return baseStatsEntries.apply(this, arguments);
+      return countedIncomeFlows(start, end).map(function (f) {
+        return {
+          date: f.date,
+          major: f.majorCategory || '미분류',
+          sub: f.subCategory || '미분류',
+          icon: incomeIcon(f),
+          amount: num(f.amount),
+          title: f.description
+        };
+      });
+    };
+  }
+
+  /* ---------- ③-4 All 월 총내역 · 달력 · 날짜 선택 상단: 소득으로 잡지 않는 연결 수입은 '통장입금(소득 제외)'로 분류 ----------
+     (앱이 excludeFromIncome 소득을 통장입금으로 바꿔 보여주는 기존 방식과 같습니다. 행은 그대로 남아 수정·삭제할 수 있습니다.) */
+  var baseAllMonthlyRows = window.allMonthlyRows310;
+  if (typeof baseAllMonthlyRows === 'function') {
+    window.allMonthlyRows310 = function (month) {
+      var rows = baseAllMonthlyRows.apply(this, arguments);
+      if (!Array.isArray(rows)) return rows;
+      return rows.map(function (row) {
+        if (!row || row.flowType !== 'income') return row;
+        var raw = row.raw || {};
+        if (isIncomeCounted(raw)) return row;
+        return Object.assign({}, row, {
+          flowType: 'deposit',
+          kind: 'deposit',
+          major: '통장 입금',
+          sub: '소득 제외',
+          majorId: '',
+          subId: '',
+          counterpartyName354: '목적자금 자동 받을 돈 연결',
+          movementBreakdown354: '',
+          pr8IncomeExcluded: true
+        });
+      });
+    };
+  }
+
+  /* ---------- ③-5 '월 소득 내역' 팝업: 목록 합 = 합계 = 통계 소득 ---------- */
+  function renderIncomeDetailPr8() {
+    var m = (document.getElementById('mainMonth') || {}).value || currentMonth();
+    var body = document.getElementById('monthlyDetailBody');
+    var summary = document.getElementById('monthlyDetailSummary');
+    var title = document.getElementById('monthlyDetailTitle');
+    if (!body || !summary || !title) return false;
+    var r = monthRange(m);
+    var rows = countedIncomeFlows(r.start, r.end)
+      .sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+    title.textContent = Number(m.slice(5, 7)) + '월 소득 내역';
+    var html = rows.map(function (f) {
+      var acc = (typeof accountById === 'function' ? accountById(f.accountId) : null) || {};
+      var cat = '';
+      try { cat = typeof categoryPath === 'function' ? categoryPath(f.majorCategory, f.subCategory) : [f.majorCategory || '미분류', f.subCategory || '미분류'].join(' › '); }
+      catch (e) { cat = [f.majorCategory || '미분류', f.subCategory || '미분류'].join(' › '); }
+      return detailActionRow277(f.description, num(f.amount), f.date + ' · ' + (acc.name || '통장') + ' · ' + cat, 'cashflow', f.id);
+    }).join('');
+    body.innerHTML = html || '<div class="empty">해당 월 내역이 없습니다.</div>';
+    summary.innerHTML = '합계 <b>' + wonText(countedIncomeTotal(m)) + '</b>';
+    if (typeof openDialog === 'function') openDialog('monthlyDetailModal');
+    return true;
+  }
+  var baseOpenMonthlyDetail = window.openMonthlyDetail;
+  if (typeof baseOpenMonthlyDetail === 'function') {
+    window.openMonthlyDetail = function (kind) {
+      if (kind === 'income') {
+        try { if (renderIncomeDetailPr8()) return; }
+        catch (e) { console.warn('PR8 소득 내역 팝업 보정 실패:', e); }
+      }
+      return baseOpenMonthlyDetail.apply(this, arguments);
+    };
+  }
+
+  /* ---------- ①-2 All 달력 · 날짜 상세 팝업: 소비 제외 지출(excludeFromExpense388)은 '지출 제외(출금)'로 표시 ----------
+     - 소비 합계·소비 건수에서 빠집니다(= 통일 기준).
+     - 통장 증감(실제 잔액 변화)은 그대로 유지됩니다.
+     - 투자지출 카드 행이 이미 출금(지출 제외)으로 표시되는 방식과 같습니다. */
+  function excludedExpenseAsWithdrawal(row) {
+    if (!row || row.flowType !== 'expense') return row;
+    var raw = row.raw || {};
+    if (!raw.excludeFromExpense388) return row;
+    var catLabel = '';
+    try {
+      if (typeof categoryDisplay === 'function') catLabel = categoryDisplay(row.major, row.sub, row.majorId);
+    } catch (e) {}
+    return Object.assign({}, row, {
+      flowType: 'withdrawal',
+      counterpartyName354: catLabel || '지출 제외',
+      movementBreakdown354: '',
+      pr8ExcludedExpense: true
+    });
+  }
+  function isExcludedExpenseRow(row) {
+    return !!(row && row.flowType === 'expense' && row.raw && row.raw.excludeFromExpense388);
+  }
+  var baseCalendarRows = window.allCalendarRows310;
+  if (typeof baseCalendarRows === 'function') {
+    window.allCalendarRows310 = function () {
+      var rows = baseCalendarRows.apply(this, arguments) || [];
+      var mode = (typeof allCalendarMode310 !== 'undefined' && allCalendarMode310) ? allCalendarMode310 : 'all';
+      if (mode === 'expense') return rows.filter(function (r) { return !isExcludedExpenseRow(r); });
+      if (mode === 'withdrawal') {
+        var out = rows.map(excludedExpenseAsWithdrawal);
+        try {
+          var month = (document.getElementById('purchaseMonthFilter') || {}).value || currentMonth();
+          var allRows = (typeof allCommonFilter310 === 'function' && typeof baseAllMonthlyRows === 'function')
+            ? allCommonFilter310(baseAllMonthlyRows(month), { ignoreFlowType: true })
+            : [];
+          var seen = {};
+          out.forEach(function (r) { if (r && r.id) seen[r.id] = true; });
+          allRows.filter(isExcludedExpenseRow).forEach(function (r) {
+            if (seen[r.id]) return;
+            seen[r.id] = true;
+            out.push(excludedExpenseAsWithdrawal(r));
+          });
+        } catch (e) {}
+        return out;
+      }
+      if (mode === 'all') return rows.map(excludedExpenseAsWithdrawal);
+      return rows;
+    };
+  }
+  /* renderPurchaseCalendar(360차 본문)는 allCalendarRows310 이 아니라 allMonthlyRows310 을 직접 부릅니다.
+     달력 렌더링이 도는 동안에만 allMonthlyRows310 을 같은 기준으로 감쌉니다. */
+  var baseRenderPurchaseCalendar = window.renderPurchaseCalendar;
+  if (typeof baseRenderPurchaseCalendar === 'function') {
+    window.renderPurchaseCalendar = function () {
+      var prevRowsFn = window.allMonthlyRows310;
+      var mode = (typeof allCalendarMode310 !== 'undefined' && allCalendarMode310) ? allCalendarMode310 : 'all';
+      if (mode === 'all' || mode === 'withdrawal' || mode === 'expense') {
+        window.allMonthlyRows310 = function () {
+          var rows = prevRowsFn.apply(this, arguments) || [];
+          if (mode === 'expense') return rows.filter(function (r) { return !isExcludedExpenseRow(r); });
+          return rows.map(excludedExpenseAsWithdrawal);
+        };
+      }
+      try { return baseRenderPurchaseCalendar.apply(this, arguments); }
+      finally { window.allMonthlyRows310 = prevRowsFn; }
+    };
+  }
+
+  /* ---------- ② AI 자산비서 '예산 상태' ↔ 홈 '남은 예산' 카드 · 예산 탭 통일 ---------- */
+  function patchAssistantBudgetCard() {
+    var el = document.getElementById('assetAssistant');
+    if (!el) return;
+    var m = (document.getElementById('mainMonth') || {}).value || currentMonth();
+    var budget = num((state.monthlyBudgets || {})[m]);
+    if (!budget) return; /* 예산 미설정 → 기존 '예산 제안' 카드 유지 */
+    var metrics = (typeof window.budgetMetrics27 === 'function') ? window.budgetMetrics27(m) : null;
+    if (!metrics) return;
+    var remaining = num(metrics.remainingBudget);
+    var cards = el.querySelectorAll('.assistant-card');
+    var target = null;
+    for (var i = 0; i < cards.length; i += 1) {
+      var b = cards[i].querySelector('b');
+      if (b && String(b.textContent || '').trim() === '예산 상태') { target = cards[i]; break; }
+    }
+    if (!target) return;
+    target.classList.remove('good', 'danger', 'warn', 'info');
+    target.classList.add(remaining >= 0 ? 'good' : 'danger');
+    var span = target.querySelector('span');
+    if (span) {
+      span.textContent = remaining >= 0
+        ? ('이번 달 예산이 ' + wonText(remaining) + ' 남았습니다.')
+        : ('이번 달 예산을 ' + wonText(Math.abs(remaining)) + ' 초과했습니다.');
+    }
+  }
+  var baseRenderAssetAssistant = window.renderAssetAssistant;
+  if (typeof baseRenderAssetAssistant === 'function') {
+    window.renderAssetAssistant = function () {
+      var result = baseRenderAssetAssistant.apply(this, arguments);
+      try { patchAssistantBudgetCard(); }
+      catch (e) { console.warn('PR8 자산비서 예산 상태 보정 실패:', e); }
+      return result;
+    };
+  }
+
+  window.__pr8Calc = {
+    isIncomeCounted: isIncomeCounted,
+    purposeSpendIsConsumed: purposeSpendIsConsumed,
+    countedIncomeTotal: countedIncomeTotal,
+    unifiedConsumption: unifiedConsumption
+  };
+})();
+
 </script>
 </body>
 </html>
