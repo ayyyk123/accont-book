@@ -65189,6 +65189,150 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
   html body .panel > .section .section{ padding:14px 0!important; }
 }
 
+
+/* ==========================================================================
+   48.52차 PR #5 — 모바일 다듬기 4건 + PC 공통 점검
+   ① 상단 저장 상태 문구 잘림 해제  ② 홈 카드 순서(월 소비 → 남은 예산 → 알림: JS 순서 변경)
+   ③ 하위 탭(내역/자산/통계)을 모바일 하단 메뉴바 바로 위 고정 바에 배치
+   ④ All 거래내역 행: ⋯ 제거 · 1탭 펼침(잘린 글자 전부 + 버튼) / 2탭 수정 화면 · 날짜↔계좌 빈칸 제거
+   - 시각(CSS)과 보조 클래스만 담당합니다. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
+   ========================================================================== */
+
+/* ① 저장 상태 문구: 어떤 폭에서도 말줄임(…)으로 잘리지 않게 줄바꿈 허용 (PC 공통) */
+html body .cloud-bar{ flex-wrap:wrap!important; row-gap:2px!important; }
+html body #cloudTitle{
+  white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+  overflow-wrap:anywhere!important; word-break:keep-all!important;
+}
+
+/* ④ PC 거래내역: ⋯ 버튼·장식 빈 칸 없음 · 날짜 열 폭을 날짜 글자에 맞춰 결제수단 열과 붙임 */
+@media (min-width:641px){
+  html body #purchaseTable .toss-row-more-4852,
+  html body #purchaseTable .toss-row-brk-4852{ display:none!important; }
+  html body #purchaseTable .table-wrap th:nth-child(1),
+  html body #purchaseTable .table-wrap td:nth-child(1){ width:80px!important; min-width:80px!important; padding-right:4px!important; }
+}
+
+@media (max-width:640px){
+  /* ① 모바일 저장 상태: 위줄 = 문구 전체(줄바꿈 허용) / 아랫줄 오른쪽 = 최신자료 저장 · 로그아웃 */
+  html body .app > .cloud-bar{
+    flex-wrap:wrap!important; row-gap:0!important; column-gap:8px!important;
+    align-items:center!important; padding:0 2px 4px!important; margin:0 0 8px!important;
+  }
+  html body .app > .cloud-bar .cloud-user{ flex:1 1 100%!important; min-width:0!important; align-items:flex-start!important; }
+  html body .app > .cloud-bar .cloud-info{ flex:1 1 auto!important; min-width:0!important; overflow:visible!important; display:block!important; }
+  html body .app > .cloud-bar #cloudTitle{
+    font-size:10px!important; line-height:1.4!important; font-weight:500!important; color:var(--t-muted)!important;
+    white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+    overflow-wrap:anywhere!important; word-break:keep-all!important;
+  }
+  html body .app > .cloud-bar .auth-actions{ flex:1 1 100%!important; justify-content:flex-end!important; }
+
+  /* ③ 하위 탭 바: 메인 하단 메뉴바 바로 위에 고정 */
+  html body .app > .toss-subg-wrap-4852{
+    display:none!important; position:fixed!important; left:0!important; right:0!important;
+    bottom:calc(56px + env(safe-area-inset-bottom))!important; z-index:39!important;
+    margin:0!important; padding:6px 16px!important; box-sizing:border-box!important;
+    background:var(--t-bar)!important;
+    -webkit-backdrop-filter:blur(12px)!important; backdrop-filter:blur(12px)!important;
+    box-shadow:0 -1px 0 var(--t-line)!important;
+  }
+  html body .app > .toss-subg-wrap-4852.has-on-4852{ display:block!important; }
+  html body .toss-subg-wrap-4852 .toss-subg-4852.on-4852{
+    display:block!important; position:static!important; top:auto!important; z-index:auto!important;
+    margin:0 auto!important; padding:0!important; max-width:560px!important; background:transparent!important;
+  }
+  html body .toss-subg-wrap-4852 .toss-subg-track-4852{ width:100%!important; box-sizing:border-box!important; }
+  html body.toss-has-subg-4852 .app{ padding-bottom:calc(174px + env(safe-area-inset-bottom))!important; }
+  html body.toss-has-subg-4852 .toss-fab-4852{ bottom:calc(118px + env(safe-area-inset-bottom))!important; }
+
+  /* ④ All(전체) 거래내역 행: [제목 ─ 금액] / [날짜 · 결제수단 · 구분 · 분류] / [메모 · 상태] */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277{
+    display:flex!important; flex-wrap:wrap!important;
+    align-items:center!important; align-content:center!important;
+    column-gap:0!important; row-gap:0!important; padding:7px 2px!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n){
+    display:block!important; flex:0 0 auto!important; width:auto!important; min-width:0!important; max-width:none!important;
+    white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+    grid-row:auto!important; grid-column:auto!important; justify-self:auto!important; align-self:center!important;
+    margin:0!important; border:0!important; text-align:left!important;
+  }
+  /* 줄바꿈용 장식 빈 칸 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852{ display:block!important; flex:0 0 100%!important; width:100%!important; height:2px!important; min-height:0!important; margin:0!important; padding:0!important; border:0!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852[data-toss-brk4852="1"]{ order:25!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852[data-toss-brk4852="2"]{ order:65!important; }
+
+  /* 내용이 flex 자식으로 바로 들어가는 셀 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"]{ display:contents!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"]{ display:contents!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"]{ display:contents!important; }
+
+  /* 1행: 제목(왼쪽 · 늘어남) / 금액(오른쪽) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"] > b{
+    order:10!important; flex:1 1 0!important; min-width:0!important;
+    display:block!important; white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="금액"]{
+    order:20!important; flex:0 0 auto!important; margin-left:8px!important;
+    text-align:right!important; white-space:nowrap!important; overflow:visible!important;
+  }
+  /* 2행: 날짜 · 결제수단 · 구분 · 분류 (날짜와 계좌 사이 빈칸 없이 바로 붙음) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="날짜"]{ order:30!important; overflow:visible!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380{
+    order:40!important; flex:0 1 auto!important; min-width:0!important;
+    white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411){
+    order:50!important; flex:0 0 auto!important; white-space:nowrap!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="분류·거래처"]{
+    order:60!important; flex:1 1 0!important; min-width:0!important;
+  }
+  /* 3행: 고정지출 반영 메모(왼쪽) · 출금 미확인 등 상태(오른쪽) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"] > .generated-note{
+    order:80!important; flex:1 1 0!important; min-width:0!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"] > .recurring-state-411{
+    order:90!important; flex:0 0 auto!important; margin-left:auto!important;
+  }
+  /* 펼침 시에만 보이는 보조 정보(할부 등) · 액션 버튼 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    order:70!important; flex:1 1 100%!important; min-width:0!important; display:none!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{ display:block!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="관리"]{ order:100!important; flex:1 1 100%!important; display:none!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="관리"]{ display:flex!important; padding-top:6px!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="메모"]{ display:none!important; }
+
+  /* 1탭 펼침 상태: 말줄임(…)을 풀고 잘린 글자를 줄바꿈해서 전부 보여 줌 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852{
+    background:var(--t-fill)!important; border-radius:8px!important; padding:9px 6px!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n),
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="항목"] > b,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411),
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="분류·거래처"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="항목"] > .generated-note,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+    overflow-wrap:anywhere!important; word-break:break-word!important; line-height:1.45!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="금액"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .recurring-state-411{
+    white-space:nowrap!important; overflow:visible!important; text-overflow:clip!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="분류·거래처"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411){
+    flex:0 1 auto!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    color:var(--t-muted)!important; font-size:11px!important;
+  }
+}
+
 </style>
 <script id="toss-ui-shell-4852">
 /* ==========================================================================
@@ -65402,6 +65546,9 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
     sheetItems.forEach(function (b) {
       b.classList.toggle('current-4852', b.getAttribute('data-toss-sheetgoto4852') === id);
     });
+    /* PR #5: 하위 탭이 있는 화면인지 표시(모바일 하단 고정 하위 탭 바 표시·본문 여백용) */
+    subgWrap.classList.toggle('has-on-4852', !!g);
+    if (document.body) document.body.classList.toggle('toss-has-subg-4852', !!g);
   }
 
   /* ---------- 더보기 시트 열기/닫기 ---------- */
@@ -65699,19 +65846,22 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
 })();
 
 /* ==========================================================================
-   48.52차 v4 — 모바일 거래내역 행 보조 (⋯ 펼침 버튼 · 날짜 표시용 속성만 추가)
+   48.52차 PR #5 — 모바일 거래내역 행 보조 (날짜 표시 속성 · 1탭 펼침 / 2탭 수정)
    - 기존 행의 텍스트·버튼·onclick 핸들러는 그대로 둡니다.
-   - ⋯ 버튼은 tr 안에 새로 붙는 보조 버튼이며, 누르면 행에 class만 토글합니다.
+   - ⋯ 버튼은 없앴습니다. 모바일(<=640px)에서만 행을 1번 누르면 펼쳐지고(class 토글),
+     이미 펼쳐진 행을 다시 누르면 기존 onclick(수정 화면)이 그대로 실행됩니다.
    ========================================================================== */
 (function () {
   'use strict';
   if (window.__tossV4Rows4852) return;
   window.__tossV4Rows4852 = true;
 
-  var MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>';
+  var ROW_SEL = '#purchaseTable tbody > tr.editable-row-277';
+  var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+  function isMobile() { return mq ? mq.matches : window.innerWidth <= 640; }
 
   function scan() {
-    var rows = document.querySelectorAll('#purchaseTable tbody > tr.editable-row-277');
+    var rows = document.querySelectorAll(ROW_SEL);
     for (var i = 0; i < rows.length; i += 1) {
       var tr = rows[i];
       var dateTd = tr.querySelector(':scope > td[data-label="날짜"]');
@@ -65721,30 +65871,48 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
         var short = m ? (m[2] + '-' + m[3]) : d;
         if (dateTd.getAttribute('data-toss-short-4852') !== short) dateTd.setAttribute('data-toss-short-4852', short);
       }
-      if (tr.querySelector(':scope > .toss-row-more-4852')) continue;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'toss-row-more-4852';
-      btn.setAttribute('aria-label', '수정·결제취소·삭제 펼치기');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.title = '수정·결제취소·삭제 보기';
-      btn.innerHTML = MORE_SVG;
-      btn.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        var row = this.parentNode;
-        var open = !row.classList.contains('toss-open-4852');
-        row.classList.toggle('toss-open-4852', open);
-        this.setAttribute('aria-expanded', String(open));
-        this.title = open ? '접기' : '수정·결제취소·삭제 보기';
-        this.setAttribute('aria-label', open ? '접기' : '수정·결제취소·삭제 펼치기');
+      /* 예전 버전의 ⋯ 버튼이 남아 있으면 제거 */
+      var old = tr.querySelector(':scope > .toss-row-more-4852');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      /* 줄바꿈용 장식 빈 칸(텍스트 없음 · PC에서는 숨김) */
+      ['1', '2'].forEach(function (k) {
+        if (tr.querySelector(':scope > .toss-row-brk-4852[data-toss-brk4852="' + k + '"]')) return;
+        var brk = document.createElement('span');
+        brk.className = 'toss-row-brk-4852';
+        brk.setAttribute('data-toss-brk4852', k);
+        brk.setAttribute('aria-hidden', 'true');
+        tr.appendChild(brk);
       });
-      btn.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') ev.stopPropagation();
-      });
-      tr.appendChild(btn);
     }
   }
+
+  function closeOthers(except) {
+    var open = document.querySelectorAll(ROW_SEL + '.toss-open-4852');
+    for (var i = 0; i < open.length; i += 1) {
+      if (open[i] === except) continue;
+      open[i].classList.remove('toss-open-4852');
+      open[i].setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  /* 캡처 단계: 펼쳐지지 않은 행을 1번 누르면 펼침만 하고, 기존 onclick(수정 화면)은 막습니다.
+     이미 펼쳐진 행이면 가로채지 않아 기존 행 onclick(openDetailEditor277 → editPurchase)이 그대로 실행됩니다.
+     행 안의 버튼(수정·결제취소·삭제)은 원래 핸들러가 실행되도록 건드리지 않습니다. */
+  document.addEventListener('click', function (ev) {
+    if (!isMobile()) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button, a, input, select, textarea, label')) return;
+    var tr = t.closest(ROW_SEL);
+    if (!tr) return;
+    if (tr.classList.contains('toss-open-4852')) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    closeOthers(tr);
+    tr.classList.add('toss-open-4852');
+    tr.setAttribute('aria-expanded', 'true');
+  }, true);
 
   var timer = null;
   function schedule() {
@@ -65849,10 +66017,11 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
       bchunk.className = 'toss-card-4860 toss-budget-4860';
       bchunk.setAttribute('aria-label', '남은 예산');
     }
-    if (wrap.lastElementChild !== bchunk || hero.parentNode !== wrap || alerts.parentNode !== wrap || bchunk.parentNode !== wrap) {
+    /* PR #5: 순서를 [월 소비 → 남은 예산 → 알림] 으로 (PC는 CSS grid-row/column 으로 1행: 소비|예산, 2행: 알림) */
+    if (wrap.children[0] !== hero || wrap.children[1] !== bchunk || wrap.children[2] !== alerts) {
       wrap.appendChild(hero);
-      wrap.appendChild(alerts);
       wrap.appendChild(bchunk);
+      wrap.appendChild(alerts);
     }
 
     var mainEl = document.getElementById('tossHeroMain4860');
