@@ -65435,6 +65435,22 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
   html body #tossChunks4860 .toss-eye-btn-4852{ top:12px!important; right:16px!important; }
 }
 
+/* ==========================================================================
+   48.54차 PR#6 — All(전체) 펼침 행의 .generated-note(매월 고정지출 반영) 세로 깨짐 수정
+   - 원인: 모바일 flex 행에서 .generated-note{ flex:1 1 0 } 바로 앞에 줄바꿈 장식
+     (.toss-row-brk-4852, flex:0 0 100%)이 같은 flex line에 들어가 메모 폭이 0이 됨.
+     접힌 행에서는 nowrap+overflow:hidden 이라 안 보였지만, 펼치면 white-space:normal 로
+     바뀌며 한 글자씩 세로로 줄바꿈되고 카드 높이가 145px 넘게 늘어남.
+   - 수정: 펼친 행(toss-open-4852)에서만 메모를 flex:1 1 auto(내용 폭 기준)로 두어
+     앞 장식(100%)과 같은 줄에 끼지 않고 [메모 .... 상태] 한 줄로 표시됨.
+   - 시각(CSS)만 변경. 텍스트·숫자·계산·저장 로직 없음.
+   ========================================================================== */
+@media (max-width:640px){
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="항목"] > .generated-note{
+    flex:1 1 auto!important;
+    width:auto!important;
+  }
+}
 </style>
 <script id="toss-ui-shell-4852">
 /* ==========================================================================
@@ -66302,6 +66318,51 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
   }
 })();
 
+/* ==========================================================================
+   48.54차 PR#6 — '월 소비 · 결제수단별' 팝업에 소득·통장입금·통장출금이 섞이던 문제 수정
+   - 원인: 4720·4760b 보정이 allMonthlySpendingRows275 를 allMonthlyRows310 으로 덮어 써서
+     (소득·통장입금·통장출금 행 포함) paymentMethodGroups278 이 그 행들까지 그룹·합산함.
+     그래서 카드/통장 합계는 맞아도 전체 합계가 5천만 원대로 부풀고 같은 계좌가 여러 줄로 중복.
+   - 수정: 기존 계산식·원본 함수·Firebase 경로·저장 키는 그대로 두고, 주입 레이어에서
+     결제수단별 팝업 함수 3개가 실행되는 동안에만 allMonthlySpendingRows275 가
+     실제 소비 행(kind==='card'|'account' && flowType==='expense' && !raw.excludeFromExpense388)만
+     돌려주도록 감쌉니다. ('월 총내역'의 소비 합계와 같은 기준 — 대여금·투자지출 제외)
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__pr6SpendingOnly4854) return;
+  window.__pr6SpendingOnly4854 = true;
+
+  var baseSpendingRows = window.allMonthlySpendingRows275;
+
+  function spendingOnlyRows(month) {
+    var rows = typeof baseSpendingRows === 'function' ? baseSpendingRows(month) : [];
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(function (r) {
+      if (!r) return false;
+      if (r.kind !== 'card' && r.kind !== 'account') return false;
+      if (r.flowType !== 'expense') return false;
+      if (r.raw && r.raw.excludeFromExpense388) return false;
+      return true;
+    });
+  }
+
+  function withSpendingOnly(fn) {
+    return function () {
+      var prev = window.allMonthlySpendingRows275;
+      window.allMonthlySpendingRows275 = spendingOnlyRows;
+      try {
+        return fn.apply(this, arguments);
+      } finally {
+        window.allMonthlySpendingRows275 = prev;
+      }
+    };
+  }
+
+  ['paymentMethodGroups278', 'showMonthlySpendingGroups278', 'openMonthlySpendingSourceBreakdown278'].forEach(function (name) {
+    if (typeof window[name] === 'function') window[name] = withSpendingOnly(window[name]);
+  });
+})();
 </script>
 </body>
 </html>
