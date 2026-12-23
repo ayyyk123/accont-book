@@ -64612,6 +64612,576 @@ html body #privacyLockDlg .privacyPINArea:focus-within{ border-radius:8px!import
 html body #privacyKeypad button{ border-radius:8px!important; }
 html body #privacyLockDlg .privacyPrimary,
 html body #privacySettingsDlg .privacyPrimary{ border-radius:8px!important; }
+/* ==========================================================================
+   48.52차 v6 — 미니앱 톤 최종 입히기 (차분한 #f2f4f6 바탕 · 부드러운 흰 덩어리 ·
+   #191f28 검정 + #3182f6 파랑 2색)
+   - 시각(CSS)만 담당합니다. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
+   ========================================================================== */
+
+/* ---------- V6-0. 팔레트 토큰 ---------- */
+html body:not(.dark){
+  --t-bg:#f2f4f6; --t-panel:#ffffff; --t-fill:#f5f7fa; --t-fill2:#e8ebee;
+  --t-line:#e9ebef; --t-line2:#e5e8eb;
+  --t-text:#191f28; --t-text2:#333d4b; --t-muted:#6b7684; --t-faint:#9aa0a8;
+  --t-blue:#3182f6; --t-blue-ink:#1b64da; --t-blue-soft:#e8f1fe;
+  --t-track:#e8ebee; --t-seg:#eef0f3; --t-card:#ffffff;
+  --t-card-shadow:0 1px 2px rgba(0,0,0,.03);
+  --t-coral:#d9574f;
+  --t-bar:rgba(242,244,246,.94); --t-bar-line:rgba(17,24,39,.05);
+  --t-float:0 -4px 16px rgba(17,24,39,.06);
+}
+html body.dark{
+  --t-bg:#101114; --t-panel:#1b1d22; --t-fill:#23262d; --t-fill2:#2a2e36;
+  --t-line:#2a2e36; --t-line2:#343941;
+  --t-text:#f4f5f7; --t-text2:#d6dae1; --t-muted:#a9b0bc; --t-faint:#7e8490;
+  --t-blue:#4c8dff; --t-blue-ink:#7ab0ff; --t-blue-soft:rgba(49,130,246,.2);
+  --t-track:#2a2e36; --t-seg:#23262d; --t-card:#1b1d22;
+  --t-card-shadow:0 1px 2px rgba(0,0,0,.3);
+  --t-coral:#ff8a94;
+  --t-bar:rgba(16,17,20,.94); --t-bar-line:rgba(255,255,255,.05);
+  --t-float:0 -4px 16px rgba(0,0,0,.45);
+}
+html body{ background:var(--t-bg)!important; }
+
+/* ---------- V6-1. 패널 → 흰 덩어리 카드 ---------- */
+html body .panel{
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  padding:0!important; margin:0!important;
+}
+html body .panel > .section,
+html body .panel > .settings-box{
+  background:var(--t-card)!important;
+  border:0!important;
+  border-radius:14px!important;
+  box-shadow:var(--t-card-shadow)!important;
+  padding:15px 16px!important;
+  margin:0 0 12px!important;
+}
+html body .panel > .section:last-child,
+html body .panel > .settings-box:last-child{ margin-bottom:0!important; }
+html body .panel > .section .section{
+  background:transparent!important; border:0!important; border-radius:0!important;
+  box-shadow:none!important; padding:12px 0!important; margin:0!important;
+}
+html body .panel > .section .section + .section{ border-top:1px solid var(--t-line)!important; }
+html body .panel > .section .section .section{ padding:10px 0!important; border-bottom:0!important; }
+
+/* 카드 안쪽의 예전 박스 테두리·배경 제거 */
+html body .panel > .section .card-box,
+html body .panel > .section .settings-box,
+html body .panel > .section .line-list,
+html body .panel > .section .summary-strip,
+html body .panel > .section .table-wrap,
+html body .panel > .section .period-box,
+html body .panel > .section .chart-card,
+html body .panel > .section .category-column,
+html body .panel > .section .category-columns,
+html body .panel > .section .stats-layout,
+html body .panel > .section .favorite-card,
+html body .panel > .section .search-result,
+html body .panel > .section .monthly-detail-list,
+html body .panel > .section .account-history-group-364,
+html body .panel > .section .recurring-status-group-4758,
+html body .panel > .section .auto-funding-card-4734,
+html body .panel > .section .card-performance-card-464{
+  background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+html body .panel > .section .card-box + .card-box{ border-top:0!important; }
+html body .panel > .section .card-box,
+html body .panel > .section .settings-box{ padding:10px 0!important; margin:0!important; }
+
+/* 섹션 제목 */
+html body .section-head{ margin-bottom:10px!important; align-items:center!important; gap:8px!important; }
+html body .section-head h2{ font-size:15px!important; font-weight:700!important; letter-spacing:-.02em!important; color:var(--t-text)!important; line-height:1.35!important; }
+html body .section h3{ font-size:13.5px!important; font-weight:700!important; letter-spacing:-.02em!important; color:var(--t-text)!important; }
+html body .section-head .subtle,
+html body .section .subtle{ font-size:11px!important; color:var(--t-muted)!important; line-height:1.5!important; }
+html body .settings-box h3{ font-size:13.5px!important; font-weight:700!important; }
+html body .settings-box p{ font-size:11.5px!important; color:var(--t-muted)!important; line-height:1.55!important; }
+html body .notice{
+  border:0!important; border-left:2px solid var(--t-line2)!important; border-radius:0!important;
+  background:transparent!important; color:var(--t-muted)!important;
+  padding:4px 0 4px 10px!important; margin:8px 0!important; font-size:11px!important; line-height:1.6!important;
+}
+html body .empty{ color:var(--t-faint)!important; font-size:11.5px!important; padding:18px 4px!important; }
+
+/* ---------- V6-2. 홈 3덩어리 ---------- */
+html body #tossChunks4860{
+  display:flex!important; flex-direction:column!important; gap:12px!important;
+  margin:0 0 12px!important; width:100%!important; box-sizing:border-box!important;
+}
+html body .toss-card-4860{
+  background:var(--t-card)!important; border:0!important;
+  border-radius:14px!important; box-shadow:var(--t-card-shadow)!important;
+  padding:18px!important; margin:0!important; box-sizing:border-box!important;
+}
+/* 홈 요약 3덩어리는 원래처럼 All(홈) 탭에서만 보인다 */
+html body:not([data-active-tab351="purchases"]) #tossChunks4860{ display:none!important; }
+
+/* 덩어리 1: 요약 히어로 (12월 소비 + 연회색 띠) */
+html body #tossChunks4860 .toss-hero-4860{ padding:18px 18px 16px!important; }
+html body #tossChunks4860 .toss-hero-main-4860 .stat{
+  position:relative!important; display:block!important; margin:0!important; padding:0!important;
+  border:0!important; background:transparent!important; cursor:pointer;
+}
+html body #tossChunks4860 .toss-hero-main-4860 .stat .label{
+  display:block!important; padding-right:28px!important; margin:0!important;
+  font-size:13.5px!important; font-weight:600!important; letter-spacing:-.01em!important;
+  color:var(--t-muted)!important; line-height:1.35!important;
+}
+html body #tossChunks4860 .toss-hero-main-4860 .stat .value{
+  display:block!important; margin:4px 0 0!important; padding:0!important; text-align:left!important;
+  font-size:34px!important; font-weight:800!important; letter-spacing:-.04em!important;
+  line-height:1.12!important; color:var(--t-text)!important; white-space:nowrap!important;
+}
+html body #tossChunks4860 .toss-hero-main-4860 .stat .value::after{ content:none!important; }
+html body #tossChunks4860 .toss-hero-main-4860 .toss-info-btn-4852{
+  position:absolute!important; top:-2px!important; right:-4px!important;
+  grid-area:auto!important; width:24px!important; height:24px!important; min-width:24px!important; min-height:24px!important;
+}
+html body #tossChunks4860 .toss-hero-main-4860 .toss-info-btn-4852 svg{ width:16px!important; height:16px!important; }
+html body #tossChunks4860 .toss-hero-main-4860 .stat > .sub{
+  display:none!important; margin:8px 0 0!important; padding:0!important; border:0!important;
+  font-size:11.5px!important; line-height:1.55!important; color:var(--t-muted)!important;
+}
+html body #tossChunks4860 .toss-hero-main-4860 .stat.toss-open-4852 > .sub{ display:block!important; }
+
+html body #tossChunks4860 .toss-hero-strip-4860{
+  display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  column-gap:10px!important; row-gap:0!important; align-items:start!important;
+  margin:14px 0 0!important; padding:12px 14px!important;
+  background:var(--t-fill)!important; border:0!important; border-radius:10px!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat{
+  display:contents!important; margin:0!important; padding:0!important; border:0!important; background:transparent!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label{
+  grid-row:1!important; display:block!important; padding:0 16px 0 0!important; margin:0!important;
+  font-size:11px!important; font-weight:600!important; letter-spacing:-.02em!important;
+  color:var(--t-muted)!important; line-height:1.3!important;
+  white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{
+  grid-row:2!important; margin:3px 0 0!important; padding:0!important; text-align:left!important;
+  font-size:13px!important; font-weight:700!important; letter-spacing:-.03em!important;
+  color:var(--t-text)!important; line-height:1.3!important; white-space:nowrap!important;
+  text-overflow:clip!important; overflow:visible!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value::after{ content:none!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label::before{ content:none!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > #statIncome{ color:var(--t-blue)!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .toss-info-btn-4852{
+  grid-row:1!important; justify-self:end!important; align-self:start!important;
+  width:18px!important; height:18px!important; min-width:18px!important; min-height:18px!important;
+  margin:-3px -4px 0 0!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .toss-info-btn-4852 svg{ width:13px!important; height:13px!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .sub{
+  grid-row:3!important; display:none!important;
+  margin:9px 0 0!important; padding:8px 0 0!important;
+  border:0!important; border-top:1px solid var(--t-line)!important;
+  font-size:10.5px!important; line-height:1.5!important; color:var(--t-muted)!important;
+  white-space:normal!important; overflow-wrap:break-word!important;
+}
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat.toss-open-4852 > .sub{ display:block!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(1) > .label,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(1) > .value,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(1) > .toss-info-btn-4852,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(1) > .sub{ grid-column:1!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(2) > .label,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(2) > .value,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(2) > .toss-info-btn-4852,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(2) > .sub{ grid-column:2!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(3) > .label,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(3) > .value,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(3) > .toss-info-btn-4852,
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat:nth-child(3) > .sub{ grid-column:3!important; }
+
+/* 덩어리 2: 알림 3종을 한 장 안에 (작은 점 + 얇은 구분선) */
+html body #tossChunks4860 .toss-alerts-4860{ padding:2px 16px!important; }
+html body #tossChunks4860 .toss-alerts-4860:not(:has(> section:not([hidden]))){ display:none!important; }
+html body #tossChunks4860 .toss-alerts-4860 > section{
+  background:transparent!important; border:0!important; border-bottom:1px solid var(--t-line)!important;
+  border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important;
+  overflow:visible!important;
+}
+html body #tossChunks4860 .toss-alerts-4860 > section:last-child{ border-bottom:0!important; }
+html body #tossChunks4860 .toss-alerts-4860 > section:not(.reminder-box-collapsed-449):not(.reminder-box-collapsed-450){ padding-bottom:10px!important; }
+html body #tossChunks4860 .reminder-head-normalized-450{ min-height:46px!important; padding:0!important; gap:6px!important; }
+html body #tossChunks4860 .toss-alerts-4860 > section > .transfer-reminder-head-365,
+html body #tossChunks4860 .toss-alerts-4860 > section > .fixed-recurring-reminder-head-422,
+html body #tossChunks4860 .toss-alerts-4860 > section > .card-payment-reminder-head-448{ min-height:46px!important; padding:0!important; }
+html body #tossChunks4860 .reminder-head-normalized-450 .reminder-head-title-450{ gap:10px!important; }
+html body #tossChunks4860 .reminder-head-normalized-450 .reminder-head-title-450 b{ font-size:13px!important; font-weight:600!important; color:var(--t-text)!important; letter-spacing:-.02em!important; }
+html body #tossChunks4860 .reminder-head-title-450 .card-payment-reminder-icon-448,
+html body #tossChunks4860 .reminder-head-title-450 .fixed-recurring-reminder-icon-422,
+html body #tossChunks4860 .reminder-head-title-450 .transfer-reminder-icon-365{
+  flex:0 0 7px!important; width:7px!important; height:7px!important; min-width:7px!important;
+  border-radius:50%!important; background:var(--t-blue)!important; color:transparent!important;
+  font-size:0!important; line-height:0!important; overflow:hidden!important;
+  display:inline-block!important; filter:none!important; margin:0 0 0 1px!important;
+}
+html body #tossChunks4860 #transferReminder365.no-transfer-alert-368 .transfer-reminder-icon-365{ background:#c5cad2!important; }
+html body #tossChunks4860 #transferReminder365.overdue-365 .transfer-reminder-icon-365{ background:var(--t-coral)!important; }
+html body.dark #tossChunks4860 #transferReminder365.no-transfer-alert-368 .transfer-reminder-icon-365{ background:#4a505c!important; }
+html body #tossChunks4860 .reminder-head-controls-450 .reminder-progress-4826{ font-size:10.5px!important; color:var(--t-faint)!important; gap:4px!important; }
+html body #tossChunks4860 .reminder-pending-4826{ color:var(--t-blue)!important; }
+html body #tossChunks4860 .reminder-done-4826{ color:var(--t-muted)!important; }
+html body #tossChunks4860 #transferReminder365.no-transfer-alert-368 .reminder-progress-4826,
+html body #tossChunks4860 #transferReminder365.no-transfer-alert-368 .transfer-reminder-head-365 b{ color:var(--t-faint)!important; }
+
+/* 덩어리 3: 남은 예산 + 파란 진행바 */
+html body #tossChunks4860 .toss-budget-4860{ padding:16px 18px 16px!important; }
+html body #tossChunks4860 .toss-budget-4860 > .stat{
+  display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"label info" "value value" "bar bar" "sub sub"!important;
+  align-items:center!important; column-gap:8px!important; row-gap:0!important;
+  margin:0!important; padding:0!important; border:0!important; background:transparent!important; cursor:pointer;
+}
+html body #tossChunks4860 .toss-budget-4860 .stat .label{
+  grid-area:label!important; display:block!important; margin:0!important; padding:0!important;
+  font-size:13.5px!important; font-weight:600!important; letter-spacing:-.01em!important;
+  color:var(--t-muted)!important; line-height:1.35!important; white-space:nowrap!important;
+}
+html body #tossChunks4860 .toss-budget-4860 .stat .value{
+  grid-area:value!important; display:block!important; margin:3px 0 0!important; padding:0!important; text-align:left!important;
+  font-size:26px!important; font-weight:800!important; letter-spacing:-.035em!important;
+  line-height:1.15!important; color:var(--t-text)!important; white-space:nowrap!important;
+}
+html body #tossChunks4860 .toss-budget-4860 .stat .value::after{ content:none!important; }
+html body #tossChunks4860 .toss-budget-4860 .stat .label::before{ content:none!important; }
+html body #tossChunks4860 .toss-budget-4860 #budgetStat.negative-budget .value{ color:var(--t-coral)!important; }
+html body #tossChunks4860 .toss-budget-4860 .stat .toss-info-btn-4852{
+  grid-area:info!important; justify-self:end!important; align-self:center!important;
+  width:24px!important; height:24px!important; min-width:24px!important; min-height:24px!important; margin:0 -4px 0 0!important;
+}
+html body #tossChunks4860 .toss-budget-4860 .stat .toss-info-btn-4852 svg{ width:16px!important; height:16px!important; }
+html body #tossChunks4860 .toss-budget-bar-4860{
+  grid-area:bar!important; display:block!important; height:8px!important; margin:12px 0 0!important;
+  border-radius:4px!important; background:var(--t-track)!important; overflow:hidden!important;
+}
+html body #tossChunks4860 .toss-budget-bar-4860 > i{
+  display:block!important; height:100%!important; width:0%; border-radius:4px!important;
+  background:var(--t-blue)!important; transition:width .3s ease;
+}
+html body #tossChunks4860 .toss-budget-4860 #budgetStat.negative-budget .toss-budget-bar-4860 > i{ background:var(--t-coral)!important; }
+html body #tossChunks4860 .toss-budget-4860 .stat > .sub{
+  grid-area:sub!important; display:none!important; margin:0!important; padding:12px 0 0!important; border:0!important;
+}
+html body #tossChunks4860 .toss-budget-4860 .stat.toss-open-4852 > .sub{ display:block!important; }
+html body #tossChunks4860 #statBudgetSub .budget-balance-chip{ border-bottom:1px solid var(--t-line)!important; }
+html body #tossChunks4860 #statBudgetSub .budget-balance-chip b.negative{ color:var(--t-coral)!important; }
+html body #tossChunks4860 #statBudgetSub .budget-balance-note{ margin-top:8px!important; font-size:11px!important; line-height:1.7!important; color:var(--t-muted)!important; }
+
+/* ---------- V6-3. 2색 팔레트: 금액·배지 ---------- */
+html body .all-flow-positive-310,
+html body td.amount.all-flow-positive-310{ color:var(--t-blue)!important; }
+html body .all-flow-negative-310,
+html body td.amount.all-flow-negative-310{ color:var(--t-text)!important; }
+html body .all-flow-deposit-353{ color:var(--t-blue)!important; }
+html body .all-flow-withdrawal-354{ color:var(--t-text)!important; }
+html body .all-calendar-income-310{ color:var(--t-blue)!important; }
+html body .all-calendar-expense-310{ color:var(--t-text)!important; }
+/* 수입/플러스는 파랑, 마이너스는 기본 검정 (예산 초과만 코랄) */
+html body .positive{ color:var(--t-blue)!important; }
+html body .negative{ color:var(--t-text)!important; }
+html body .investment-balance-388{ color:var(--t-text)!important; }
+html body .line-row-value,
+html body td.amount{ color:var(--t-text)!important; }
+html body .badge{
+  background:var(--t-seg)!important; color:var(--t-muted)!important;
+  border-radius:5px!important; font-weight:600!important;
+}
+html body .badge.card, html body .badge.transfer, html body .badge.income,
+html body .badge.paid, html body .badge.unpaid, html body .badge.investment-type-stock-353{
+  background:var(--t-blue-soft)!important; color:var(--t-blue-ink)!important;
+}
+html body .badge.expense, html body .badge.fixed{ background:var(--t-seg)!important; color:var(--t-muted)!important; }
+html body .color-dot{ width:6px!important; height:6px!important; border-radius:50%!important; }
+
+/* 진행바: 8px 라운드 */
+html body .bar-track{ height:8px!important; border-radius:4px!important; background:var(--t-track)!important; overflow:hidden!important; }
+html body .bar-fill{ border-radius:4px!important; }
+
+/* ---------- V6-4. 표·행 슬림 유지 ---------- */
+html body .line-row, html body .two-line-row, html body .compact-row-312,
+html body .stats-detail-row-312, html body .search-result{
+  border-bottom:1px solid var(--t-line)!important;
+}
+html body .line-row:last-child, html body .two-line-row:last-child,
+html body .compact-row-312:last-child, html body .stats-detail-row-312:last-child{ border-bottom:0!important; }
+html body .table-wrap th{ background:transparent!important; color:var(--t-faint)!important; border-bottom:1px solid var(--t-line)!important; }
+html body .table-wrap td{ border-bottom:1px solid var(--t-line)!important; background:transparent!important; }
+html body .table-wrap tr:last-child td{ border-bottom:0!important; }
+html body .summary-strip .summary-item{ background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+
+/* ---------- V6-5. 탭: 세그먼트 필 ---------- */
+html body .toss-subg-track-4852{
+  display:flex!important; gap:2px!important; padding:3px!important;
+  background:var(--t-seg)!important; border:0!important; border-radius:11px!important; margin:0!important;
+}
+html body .toss-subg-btn-4852{
+  border:0!important; border-radius:8px!important; background:transparent!important;
+  color:var(--t-muted)!important; font-size:12px!important; font-weight:600!important;
+  min-height:34px!important; padding:0 8px!important; margin:0!important; letter-spacing:-.01em!important;
+}
+html body .toss-subg-btn-4852[aria-selected="true"]{
+  background:var(--t-card)!important; color:var(--t-text)!important; font-weight:700!important;
+  border:0!important; box-shadow:0 1px 2px rgba(0,0,0,.05)!important;
+}
+html body .subtabs{
+  display:flex!important; gap:2px!important; padding:3px!important; margin:0 0 12px!important;
+  background:var(--t-seg)!important; border:0!important; border-radius:11px!important; overflow-x:auto!important;
+}
+html body .subtab{
+  flex:1 1 0; border:0!important; border-radius:8px!important; background:transparent!important;
+  color:var(--t-muted)!important; padding:8px 6px!important; margin:0!important;
+  font-size:12px!important; font-weight:600!important; text-align:center!important; white-space:nowrap!important;
+  box-shadow:none!important;
+}
+html body .subtab.active{
+  background:var(--t-card)!important; color:var(--t-text)!important; font-weight:700!important;
+  border:0!important; box-shadow:0 1px 2px rgba(0,0,0,.05)!important;
+}
+html body .active-view-bar{ padding:6px 2px 6px!important; margin:0!important; align-items:baseline!important; }
+html body .active-view-title{ font-size:20px!important; font-weight:800!important; letter-spacing:-.03em!important; color:var(--t-text)!important; line-height:1.25!important; }
+html body .active-view-desc{ color:var(--t-muted)!important; font-size:11px!important; }
+
+/* ---------- V6-6. 버튼·입력·모달 ---------- */
+html body .primary-btn, html body .small-btn.primary{
+  background:var(--t-blue)!important; border-color:transparent!important; color:#fff!important;
+  border-radius:10px!important; font-weight:700!important; box-shadow:none!important;
+}
+html body .ghost-btn{ border-radius:10px!important; border:1px solid var(--t-line2)!important; background:transparent!important; color:var(--t-text)!important; }
+html body .danger-btn{ border-radius:10px!important; background:var(--t-seg)!important; color:var(--t-coral)!important; border-color:transparent!important; }
+html body .small-btn{
+  border:1px solid var(--t-line2)!important; background:var(--t-card)!important; color:var(--t-text2)!important;
+  border-radius:8px!important; font-weight:600!important; box-shadow:none!important;
+}
+html body .small-btn.primary{ background:var(--t-blue)!important; border-color:transparent!important; color:#fff!important; }
+html body .small-btn.danger{ background:var(--t-seg)!important; color:var(--t-coral)!important; border-color:transparent!important; }
+html body .mini-link{ color:var(--t-blue)!important; font-weight:600!important; }
+html body dialog:not(#privacyLockDlg){
+  border-radius:16px!important; border:0!important; background:var(--t-card)!important; color:var(--t-text)!important;
+  box-shadow:0 16px 48px rgba(17,24,39,.16)!important; padding:18px!important;
+}
+html body dialog::backdrop{ background:rgba(17,24,39,.4)!important; }
+html body dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+html body dialog select, html body dialog textarea{
+  background:var(--t-fill)!important; border:1px solid transparent!important; border-radius:10px!important;
+  color:var(--t-text)!important; font-size:13px!important; padding:9px 11px!important;
+}
+html body dialog input:focus, html body dialog select:focus, html body dialog textarea:focus{
+  border-color:var(--t-blue)!important; background:var(--t-card)!important;
+}
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="month"]),
+html body select, html body textarea{ border-radius:10px!important; border-color:transparent!important; background:var(--t-fill)!important; }
+html body .month-day-control-361{ border-radius:10px!important; background:var(--t-fill)!important; border-color:transparent!important; }
+
+/* ---------- V6-7. 잠금·로그인·보안 화면 ---------- */
+html body #verifiedBoot483,
+html body #appSplash{ background:var(--t-bg)!important; }
+html body #verifiedBoot483 .verified-icon483{ border:0!important; border-radius:14px!important; background:var(--t-card)!important; box-shadow:var(--t-card-shadow)!important; }
+html body #verifiedBoot483[data-phase="action"] .verified-icon483{ background:var(--t-card)!important; border:0!important; border-radius:14px!important; }
+html body #verifiedBoot483 .verified-actions483 button{ border-radius:12px!important; }
+html body dialog#authModal{ border-radius:18px!important; border:0!important; background:var(--t-card)!important; box-shadow:0 16px 48px rgba(17,24,39,.16)!important; }
+html body dialog#authModal .modal-head{ border-bottom:1px solid var(--t-line)!important; }
+html body dialog#authModal input:not([type="checkbox"]){ background:var(--t-fill)!important; border:1px solid transparent!important; border-radius:10px!important; }
+html body dialog#authModal .form-actions{ border-top:1px solid var(--t-line)!important; }
+html body dialog#authModal .form-actions .primary-btn,
+html body dialog#authModal .form-actions .ghost-btn{ border-radius:12px!important; }
+html body #privacyLockDlg{ background:var(--t-bg)!important; }
+html body #privacyLockDlg::backdrop{ background:var(--t-bg)!important; }
+html body #privacyLockDlg .privacyMark{ background:var(--t-card)!important; border:0!important; border-radius:16px!important; box-shadow:var(--t-card-shadow)!important; }
+html body #privacyLockDlg #privacyTitle{ font-size:19px!important; }
+html body #privacyLockDlg .privacyPrimary,
+html body #privacySettingsDlg .privacyPrimary{ border-radius:12px!important; background:var(--t-blue)!important; }
+html body #privacyKeypad button{
+  border:0!important; border-radius:12px!important; background:var(--t-card)!important;
+  box-shadow:var(--t-card-shadow)!important; font-weight:600!important;
+}
+html body #privacyKeypad button:hover{ background:var(--t-card)!important; }
+html body #privacyKeypad button:active{ background:var(--t-fill2)!important; }
+html body dialog#privacySettingsDlg{ border-radius:18px!important; border:0!important; background:var(--t-card)!important; box-shadow:0 16px 48px rgba(17,24,39,.16)!important; }
+html body #privacySettingsDlg .privacySettingsSection input:not([type="checkbox"]),
+html body #privacySettingsDlg .privacySettingsSection select{ background:var(--t-fill)!important; border:1px solid transparent!important; border-radius:10px!important; }
+html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary){ border-radius:10px!important; }
+
+/* ==========================================================================
+   모바일(<=640px) — 미니앱 헤더 · 하단 탭바 · FAB
+   ========================================================================== */
+@media (max-width:640px){
+  html body .app{
+    padding: calc(50px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom))!important;
+  }
+  /* 상단 고정 헤더: [‹ 2026년 12월 ›] [상태 점] [📅] */
+  html body .app > .topbar{
+    position:fixed!important; top:0!important; left:0!important; right:0!important; z-index:22!important;
+    height:calc(46px + env(safe-area-inset-top))!important; min-height:0!important;
+    padding:calc(4px + env(safe-area-inset-top)) 12px 4px!important; margin:0!important;
+    display:flex!important; align-items:center!important; gap:6px!important;
+    background:var(--t-bar)!important;
+    -webkit-backdrop-filter:blur(12px)!important; backdrop-filter:blur(12px)!important;
+    box-shadow:none!important; box-sizing:border-box!important;
+  }
+  html body .topbar .brand{ display:none!important; }
+  html body .topbar > .month-row.month-nav-276{
+    flex:1 1 auto!important; min-width:0!important; margin:0!important;
+    display:grid!important; grid-template-columns:28px minmax(0,1fr) 28px!important;
+    align-items:center!important; gap:0!important;
+  }
+  html body .topbar > .month-row.month-nav-276 .month-step-btn{
+    width:28px!important; height:32px!important; min-height:32px!important; border:0!important; border-radius:10px!important;
+    background:transparent!important; color:var(--t-muted)!important;
+  }
+  html body .topbar > .month-row.month-nav-276 .month-picker-276{
+    height:36px!important; border:0!important; border-radius:0!important; background:transparent!important;
+    width:100%!important; justify-self:stretch!important;
+  }
+  html body .topbar > .month-row.month-nav-276 .toss-month-ov-4852 b{ font-size:17px!important; font-weight:800!important; letter-spacing:-.03em!important; }
+  html body .topbar > .month-row.month-nav-276 .toss-month-ov-4852 i{ display:none!important; }
+  html body .topbar > .month-row.month-nav-276 .toss-month-ov-4852::after{ display:none!important; }
+  html body .topbar > .month-row.month-nav-276 .month-day-button-361{ display:none!important; }
+  html body .topbar > .month-row.month-nav-276 .month-today-icon-276{ display:none!important; }
+  html body .topbar-actions-4731{ flex:0 0 auto!important; gap:2px!important; align-items:center!important; }
+  html body .topbar .desktop-actions{ display:none!important; }
+  html body .topbar .primary-btn.mobile-only{ display:none!important; }
+  html body .calendar-shortcut-4731{
+    width:32px!important; height:32px!important; flex-basis:32px!important; border:0!important; border-radius:10px!important;
+    background:transparent!important; font-size:15px!important;
+  }
+  html body .toss-hdr-dot-4860{
+    flex:0 0 7px; width:7px; height:7px; border-radius:50%; background:#b9bfc7; margin:0 2px 0 0;
+  }
+  html body .toss-hdr-dot-4860.online{ background:var(--t-blue); }
+  html body .toss-hdr-dot-4860.syncing{ background:#f5a623; }
+
+  /* 저장 상태 줄: 아주 얇게 */
+  html body .app > .cloud-bar{ padding:0 2px!important; margin:0 0 8px!important; border-bottom:0!important; min-height:20px!important; }
+  html body .app > .cloud-bar .cloud-dot{ display:none!important; }
+  html body #cloudTitle{ font-size:9.5px!important; color:var(--t-faint)!important; }
+  html body .auth-actions .small-btn{
+    border:0!important; background:transparent!important; color:var(--t-faint)!important;
+    font-size:9.5px!important; min-height:22px!important; height:22px!important; padding:0 5px!important;
+  }
+  html body .auth-actions .small-btn.primary{ background:transparent!important; color:var(--t-blue)!important; }
+
+  /* .app 순서: [헤더(월) → 저장 줄 → 3덩어리 → 탭 → 본문] */
+  html body .app > #tossChunks4860{ order:4; }
+  html body .app > #monthlySummary351{ display:none!important; }
+  html body .app > #budgetRolloverReminder401,
+  html body .app > #plannedIncomeReminder436,
+  html body .app > #cardPaymentReminder448,
+  html body .app > #fixedRecurringReminder422,
+  html body .app > #transferReminder365{ order:5; }
+  html body .app > nav.tabs{ order:6; }
+  html body .app > #activeViewBar{ order:7; }
+  html body .app > .toss-subg-wrap-4852{ order:8; }
+  html body .app > main{ order:9; }
+
+  /* 세그먼트 탭 위치 */
+  html body .toss-subg-4852.on-4852{
+    top:calc(46px + env(safe-area-inset-top))!important;
+    padding:6px 0 8px!important; background:var(--t-bg)!important;
+  }
+  html body .toss-subg-track-4852{ width:100%!important; box-sizing:border-box!important; }
+  html body .active-view-bar{ padding:8px 2px 4px!important; }
+  html body .active-view-title{ font-size:19px!important; }
+
+  /* 덩어리 여백·글자 */
+  html body .toss-card-4860{ border-radius:14px!important; }
+  html body .panel .section-head{ flex-wrap:wrap!important; }
+  html body .panel .section-head > .actions{ flex-wrap:wrap!important; max-width:100%!important; }
+  html body .panel .section-head > .actions:not(.all-calendar-modes-310){ flex-wrap:wrap!important; overflow-x:visible!important; max-width:100%!important; row-gap:4px!important; }
+  html body #tossChunks4860 .toss-hero-4860{ padding:18px 18px 16px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:33px!important; }
+  html body #tossChunks4860 .toss-budget-4860 .stat .value{ font-size:24px!important; }
+  html body #tossChunks4860 .toss-alerts-4860{ padding:2px 16px!important; }
+
+  /* 하단 5탭 바: 흰 바 */
+  html body .toss-tabbar-4852{
+    background:var(--t-card)!important; border-top:0!important;
+    box-shadow:0 -1px 0 var(--t-line), 0 -8px 24px rgba(17,24,39,.04)!important;
+    -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  }
+  .toss-tabbar-inner-4852{ padding:2px 6px; }
+  .toss-tab-4852{ min-height:52px!important; color:var(--t-faint); font-size:10.5px; gap:3px; }
+  .toss-tab-4852 svg{ width:22px!important; height:22px!important; }
+  .toss-tab-4852[aria-selected="true"]{ color:var(--t-blue); }
+
+  /* ＋ 버튼: 파란 원 */
+  html body .toss-fab-4852{
+    width:54px!important; height:54px!important; border-radius:50%!important;
+    right:18px!important; bottom:calc(72px + env(safe-area-inset-bottom))!important;
+    box-shadow:0 6px 18px rgba(49,130,246,.35)!important;
+  }
+  html body .toss-fab-4852 svg{ width:24px!important; height:24px!important; }
+
+  /* 거래내역 2줄: 은행 옆 색 막대 제거 → 차분한 회색 글씨 */
+  html body #purchaseTable tr.editable-row-277 > td[data-label="카드·통장"] .all-source-main-380 .badge{
+    border-left-width:0!important; padding-left:0!important; color:var(--t-text2)!important;
+  }
+  html body #purchaseTable tr.editable-row-277 > td[data-label="구분·확인"] > .badge:not(.recurring-state-411){ color:var(--t-muted)!important; }
+  html body #purchaseTable tr.editable-row-277 > td[data-label="금액"]{ color:var(--t-text)!important; }
+  html body #purchaseTable tr.editable-row-277 > td[data-label="금액"].all-flow-positive-310{ color:var(--t-blue)!important; }
+
+  /* 더보기 시트 */
+  html body .toss-sheet-4852{ border-radius:18px 18px 0 0!important; border:0!important; background:var(--t-card)!important; }
+}
+
+/* ==========================================================================
+   PC(min-width:641px) — 3덩어리 2단 배치 · PC 묶음 메뉴 톤
+   ========================================================================== */
+@media (min-width:641px){
+  html body #tossChunks4860{
+    display:grid!important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+    column-gap:12px!important; row-gap:12px!important; align-items:start!important;
+    max-width:none!important;
+  }
+  html body #tossChunks4860 .toss-hero-4860{ grid-column:1!important; grid-row:1!important; padding:24px 24px 20px!important; }
+  html body #tossChunks4860 .toss-alerts-4860{ grid-column:1!important; grid-row:2!important; }
+  html body #tossChunks4860 .toss-budget-4860{ grid-column:2!important; grid-row:1!important; padding:22px 24px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:40px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860{ margin-top:18px!important; padding:14px 16px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label{ font-size:12px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{ font-size:15px!important; }
+  html body #tossChunks4860 .toss-budget-4860 .stat .label{ font-size:14px!important; }
+  html body #tossChunks4860 .toss-budget-4860 .stat .value{ font-size:30px!important; }
+  html body #tossChunks4860 .reminder-head-normalized-450{ min-height:52px!important; }
+  html body #tossChunks4860 .toss-alerts-4860 > section > .transfer-reminder-head-365,
+  html body #tossChunks4860 .toss-alerts-4860 > section > .fixed-recurring-reminder-head-422,
+  html body #tossChunks4860 .toss-alerts-4860 > section > .card-payment-reminder-head-448{ min-height:52px!important; }
+  html body #tossChunks4860 .reminder-head-normalized-450 .reminder-head-title-450 b{ font-size:13.5px!important; }
+
+  /* PC 묶음 메뉴: 밑줄형 유지 + 톤 */
+  html body .toss-tabbar-4852{
+    background:var(--t-bar)!important;
+    -webkit-backdrop-filter:blur(12px)!important; backdrop-filter:blur(12px)!important;
+    box-shadow:0 1px 0 var(--t-bar-line)!important; margin-bottom:8px!important;
+  }
+  html body .toss-tab-4852{ color:var(--t-muted)!important; font-weight:600!important; }
+  html body .toss-tab-4852[aria-selected="true"]{ color:var(--t-text)!important; border-bottom-color:var(--t-blue)!important; }
+  html body .toss-subg-wrap-4852{ margin:0 0 6px!important; }
+  html body .toss-subg-track-4852{ display:inline-flex!important; width:auto!important; }
+  html body .toss-subg-btn-4852{ flex:0 0 auto!important; min-height:32px!important; padding:0 16px!important; }
+  html body .toss-subg-btn-4852[aria-selected="true"]{ border:0!important; box-shadow:0 1px 2px rgba(0,0,0,.05)!important; }
+
+  /* PC 헤더·월 이동 */
+  html body .topbar{ background:var(--t-bar)!important; }
+  html body .app > .month-row.month-nav-276{ margin:0 0 12px!important; }
+  html body .month-nav-276 .month-step-btn{ border:0!important; background:transparent!important; color:var(--t-muted)!important; border-radius:10px!important; }
+  html body .month-nav-276 .month-picker-276{ border:0!important; background:transparent!important; }
+  html body .toss-month-ov-4852 b{ font-size:19px!important; font-weight:800!important; letter-spacing:-.03em!important; }
+  html body .toss-month-ov-4852 i{ font-size:12px!important; }
+  html body .month-nav-276 .month-day-button-361{ border:0!important; background:var(--t-seg)!important; border-radius:8px!important; }
+  html body .month-nav-276 .month-day-button-361.selected-361{ background:var(--t-blue-soft)!important; color:var(--t-blue)!important; }
+  html body .month-nav-276 .month-today-icon-276{ border-radius:50%!important; background:transparent!important; color:var(--t-blue)!important; }
+
+  /* PC 본문 폭 */
+  html body .active-view-bar{ padding:10px 2px 6px!important; }
+  html body .panel > .section{ padding:18px 20px!important; }
+  html body .panel > .section .section{ padding:14px 0!important; }
+}
 
 </style>
 <script id="toss-ui-shell-4852">
@@ -65000,8 +65570,9 @@ html body #privacySettingsDlg .privacyPrimary{ border-radius:8px!important; }
         host.appendChild(ov);
       }
       var b = ov.querySelector('b'), it = ov.querySelector('i');
-      if (b.textContent !== label) b.textContent = label;
-      if (it.textContent !== year) it.textContent = year;
+      var full = year ? (year + '년 ' + label) : label;
+      if (b.textContent !== full) b.textContent = full;
+      if (it.textContent !== '') it.textContent = '';
       var ir = input.getBoundingClientRect(), hr = host.getBoundingClientRect();
       if (ir.width > 0 && hr.width > 0) {
         ov.style.left = Math.round(ir.left - hr.left) + 'px';
@@ -65181,6 +65752,213 @@ html body #privacySettingsDlg .privacyPrimary{ border-radius:8px!important; }
   setTimeout(scan, 600);
   setTimeout(scan, 1500);
   setTimeout(scan, 3000);
+
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+/* ==========================================================================
+   48.52차 v6 — 미니앱 톤 보조 (홈 3덩어리 묶기 · 예산 진행바 · 모바일 헤더)
+   - 기존 노드의 위치만 옮겨 시각적으로 묶습니다.
+   - 텍스트·숫자·onclick 핸들러·계산·저장 로직은 전혀 건드리지 않습니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__tossV6Tone4860) return;
+  window.__tossV6Tone4860 = true;
+
+  var INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5h.01"></path></svg>';
+
+  function ensureStatInfo(stat) {
+    if (!stat) return;
+    if (stat.querySelector(':scope > .toss-info-btn-4852')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toss-info-btn-4852' + (stat.id === 'budgetStat' ? ' budget-advance-link-4852' : '');
+    btn.title = '설명 보기';
+    btn.setAttribute('aria-label', '설명 보기');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = INFO_SVG;
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var open = !stat.classList.contains('toss-open-4852');
+      stat.classList.toggle('toss-open-4852', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.title = open ? '설명 접기' : '설명 보기';
+      btn.setAttribute('aria-label', open ? '설명 접기' : '설명 보기');
+    });
+    stat.appendChild(btn);
+  }
+
+  /* ---------- 1) 홈 3덩어리 ---------- */
+  function buildChunks() {
+    var summary = document.getElementById('monthlySummary351');
+    if (!summary || !summary.parentNode) return;
+    var budget = document.getElementById('budgetStat');
+    var consEl = document.getElementById('statConsumption');
+    var incEl = document.getElementById('statIncome');
+    var savEl = document.getElementById('statSavings');
+    var cardEl = document.getElementById('statCardDue');
+    if (!budget || !consEl) return;
+    var consStat = consEl.closest ? consEl.closest('.stat') : null;
+    var incStat = incEl && incEl.closest ? incEl.closest('.stat') : null;
+    var savStat = savEl && savEl.closest ? savEl.closest('.stat') : null;
+    var cardStat = cardEl && cardEl.closest ? cardEl.closest('.stat') : null;
+    if (!consStat) return;
+
+    var wrap = document.getElementById('tossChunks4860');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'tossChunks4860';
+      wrap.className = 'toss-chunks-4860';
+      summary.parentNode.insertBefore(wrap, summary);
+    }
+    var hero = document.getElementById('tossHero4860');
+    if (!hero) {
+      hero = document.createElement('section');
+      hero.id = 'tossHero4860';
+      hero.className = 'toss-card-4860 toss-hero-4860';
+      hero.setAttribute('aria-label', '이번 달 요약');
+      var main = document.createElement('div');
+      main.id = 'tossHeroMain4860';
+      main.className = 'toss-hero-main-4860';
+      var strip = document.createElement('div');
+      strip.id = 'tossHeroStrip4860';
+      strip.className = 'toss-hero-strip-4860';
+      hero.appendChild(main);
+      hero.appendChild(strip);
+    }
+    var alerts = document.getElementById('tossAlerts4860');
+    if (!alerts) {
+      alerts = document.createElement('section');
+      alerts.id = 'tossAlerts4860';
+      alerts.className = 'toss-card-4860 toss-alerts-4860';
+      alerts.setAttribute('aria-label', '알림');
+    }
+    var bchunk = document.getElementById('tossBudget4860');
+    if (!bchunk) {
+      bchunk = document.createElement('section');
+      bchunk.id = 'tossBudget4860';
+      bchunk.className = 'toss-card-4860 toss-budget-4860';
+      bchunk.setAttribute('aria-label', '남은 예산');
+    }
+    if (wrap.lastElementChild !== bchunk || hero.parentNode !== wrap || alerts.parentNode !== wrap || bchunk.parentNode !== wrap) {
+      wrap.appendChild(hero);
+      wrap.appendChild(alerts);
+      wrap.appendChild(bchunk);
+    }
+
+    var mainEl = document.getElementById('tossHeroMain4860');
+    var stripEl = document.getElementById('tossHeroStrip4860');
+    if (mainEl && consStat.parentNode !== mainEl) mainEl.appendChild(consStat);
+    [incStat, savStat, cardStat].forEach(function (s) { if (s && stripEl && s.parentNode !== stripEl) stripEl.appendChild(s); });
+    ['budgetRolloverReminder401', 'plannedIncomeReminder436', 'cardPaymentReminder448', 'fixedRecurringReminder422', 'transferReminder365'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.parentNode !== alerts) alerts.appendChild(el);
+    });
+    if (budget.parentNode !== bchunk) bchunk.appendChild(budget);
+
+    // 원래 요약 박스는 빈 껍데기만 남으므로 숨김
+    summary.style.display = 'none';
+
+    [consStat, incStat, savStat, cardStat, budget].forEach(ensureStatInfo);
+    ensureBudgetBar();
+  }
+
+  /* ---------- 2) 남은 예산 진행바 (표시 전용) ---------- */
+  function ensureBudgetBar() {
+    var budget = document.getElementById('budgetStat');
+    if (!budget) return;
+    var bar = budget.querySelector(':scope > .toss-budget-bar-4860');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'toss-budget-bar-4860';
+      bar.setAttribute('aria-hidden', 'true');
+      bar.innerHTML = '<i></i>';
+      var sub = document.getElementById('statBudgetSub');
+      if (sub && sub.parentNode === budget) budget.insertBefore(bar, sub);
+      else budget.appendChild(bar);
+    }
+    var sub = document.getElementById('statBudgetSub');
+    var txt = sub ? (sub.textContent || '') : '';
+    var mb = /예산 기준\s*([\d,]+)\s*원/.exec(txt);
+    var mu = /(?:내\s*)?생활비(?:\s*사용)?\s*([\d,]+)\s*원/.exec(txt);
+    var ratio = 0, ok = false;
+    if (mb && mu) {
+      var base = Number(mb[1].replace(/,/g, ''));
+      var used = Number(mu[1].replace(/,/g, ''));
+      if (base > 0) { ratio = Math.max(0, Math.min(100, Math.round(used / base * 100))); ok = true; }
+    }
+    bar.style.display = ok ? '' : 'none';
+    if (bar.firstChild) bar.firstChild.style.width = ratio + '%';
+  }
+
+  /* ---------- 3) 모바일 헤더: 월 이동을 상단 바 안으로 ---------- */
+  var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+
+  function syncHeaderDot() {
+    var dot = document.getElementById('tossHdrDot4860');
+    if (!dot) return;
+    var cd = document.getElementById('cloudDot');
+    var cls = 'toss-hdr-dot-4860';
+    if (cd && cd.classList.contains('online')) cls += ' online';
+    else if (cd && cd.classList.contains('syncing')) cls += ' syncing';
+    if (dot.className !== cls) dot.className = cls;
+  }
+
+  function arrangeHeader() {
+    var topbar = document.querySelector('.app .topbar');
+    var monthRow = document.querySelector('.app .month-row.month-nav-276');
+    if (!topbar || !monthRow) return;
+    var mobile = mq ? mq.matches : window.innerWidth <= 640;
+    var actions = topbar.querySelector('.topbar-actions-4731');
+    if (mobile) {
+      if (monthRow.parentNode !== topbar) topbar.insertBefore(monthRow, actions || null);
+      var dot = document.getElementById('tossHdrDot4860');
+      if (!dot) {
+        dot = document.createElement('span');
+        dot.id = 'tossHdrDot4860';
+        dot.className = 'toss-hdr-dot-4860';
+        dot.setAttribute('aria-hidden', 'true');
+        topbar.insertBefore(dot, actions || null);
+      }
+      syncHeaderDot();
+    } else {
+      if (monthRow.parentNode === topbar) {
+        var cloudBar = topbar.parentNode ? topbar.parentNode.querySelector('.cloud-bar') : null;
+        if (cloudBar && cloudBar.parentNode) cloudBar.parentNode.insertBefore(monthRow, cloudBar.nextSibling);
+        else if (topbar.parentNode) topbar.parentNode.insertBefore(monthRow, topbar.nextSibling);
+      }
+      var d = document.getElementById('tossHdrDot4860');
+      if (d && d.parentNode) d.parentNode.removeChild(d);
+    }
+  }
+
+  /* ---------- 4) 렌더 후 재적용 ---------- */
+  var timer = null;
+  function run() {
+    try { arrangeHeader(); } catch (e) {}
+    try { buildChunks(); } catch (e) {}
+  }
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; run(); }, 160);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  window.addEventListener('load', function () { setTimeout(run, 200); });
+  setTimeout(run, 500);
+  setTimeout(run, 1200);
+  setTimeout(run, 2500);
+  setTimeout(run, 4500);
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', function () { setTimeout(run, 30); });
+    else if (mq.addListener) mq.addListener(function () { setTimeout(run, 30); });
+  }
+  window.addEventListener('resize', function () { setTimeout(arrangeHeader, 60); });
+  setInterval(function () { try { ensureBudgetBar(); try { syncHeaderDot(); } catch (e) {} } catch (e) {} }, 900);
 
   if (window.MutationObserver) {
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
