@@ -64718,49 +64718,78 @@ html body .toss-card-4860{
 /* 홈 요약 3덩어리는 원래처럼 All(홈) 탭에서만 보인다 */
 html body:not([data-active-tab351="purchases"]) #tossChunks4860{ display:none!important; }
 
-/* 덩어리 1: 요약 히어로 (12월 소비 + 연회색 띠) */
-html body #tossChunks4860 .toss-hero-4860{ padding:16px 18px 14px!important; }
+/* 덩어리 1: 통합 요약 카드 — [12월 소비 | 12월 남은 예산] 2열 + 4px 진행바 + 연회색 띠 */
+html body #tossChunks4860 .toss-hero-4860{ position:relative!important; padding:14px 16px 12px!important; }
+html body #tossChunks4860 .toss-hero-main-4860{
+  display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:12px!important; align-items:start!important;
+}
 html body #tossChunks4860 .toss-hero-main-4860 .stat{
-  position:relative!important; display:block!important; margin:0!important; padding:0!important;
-  border:0!important; background:transparent!important; cursor:pointer;
+  position:relative!important; display:grid!important;
+  grid-template-columns:auto auto minmax(0,1fr)!important; grid-template-areas:none!important;
+  justify-content:start!important; align-content:start!important; align-items:center!important;
+  column-gap:2px!important; row-gap:0!important;
+  margin:0!important; padding:0!important; border:0!important; background:transparent!important; cursor:pointer;
 }
 html body #tossChunks4860 .toss-hero-main-4860 .stat .label{
-  display:block!important; padding-right:28px!important; margin:0!important;
-  font-size:13.5px!important; font-weight:600!important; letter-spacing:-.01em!important;
-  color:var(--t-muted)!important; line-height:1.35!important;
+  grid-column:1!important; grid-row:1!important;
+  display:block!important; padding:0!important; margin:0!important;
+  font-size:12px!important; font-weight:600!important; letter-spacing:-.02em!important;
+  color:var(--t-muted)!important; line-height:1.35!important; white-space:nowrap!important;
 }
+html body #tossChunks4860 .toss-hero-main-4860 .stat .label::before{ content:none!important; }
 html body #tossChunks4860 .toss-hero-main-4860 .stat .value{
-  display:block!important; margin:2px 0 0!important; padding:0!important; text-align:left!important;
-  font-size:21px!important; font-weight:700!important; letter-spacing:-.02em!important;
+  grid-column:1 / -1!important; grid-row:2!important;
+  display:block!important; margin:1px 0 0!important; padding:0!important; text-align:left!important;
+  font-size:17px!important; font-weight:700!important; letter-spacing:-.02em!important;
   font-variant-numeric:tabular-nums!important;
   line-height:1.2!important; color:var(--t-text)!important; white-space:nowrap!important;
 }
 html body #tossChunks4860 .toss-hero-main-4860 .stat .value::after{ content:none!important; }
-html body #tossChunks4860 .toss-hero-main-4860 .toss-info-btn-4852{
-  position:absolute!important; top:-2px!important; right:-4px!important;
-  grid-area:auto!important; width:24px!important; height:24px!important; min-width:24px!important; min-height:24px!important;
+html body #tossChunks4860 .toss-hero-main-4860 .stat .toss-info-btn-4852{
+  position:static!important; grid-column:2!important; grid-row:1!important;
+  justify-self:start!important; align-self:center!important;
+  width:18px!important; height:18px!important; min-width:18px!important; min-height:18px!important;
+  margin:0 0 0 1px!important; padding:0!important;
 }
-html body #tossChunks4860 .toss-hero-main-4860 .toss-info-btn-4852 svg{ width:16px!important; height:16px!important; }
+html body #tossChunks4860 .toss-hero-main-4860 .stat .toss-info-btn-4852 svg{ width:13px!important; height:13px!important; }
 html body #tossChunks4860 .toss-hero-main-4860 .stat > .sub{
+  grid-column:1 / -1!important; grid-row:3!important;
   display:none!important; margin:8px 0 0!important; padding:0!important; border:0!important;
   font-size:11.5px!important; line-height:1.55!important; color:var(--t-muted)!important;
+  white-space:normal!important;
+  width:calc(200% + 12px)!important; justify-self:start!important;
 }
+html body #tossChunks4860 .toss-hero-main-4860 > .stat:nth-child(2) > .sub{ justify-self:end!important; }
 html body #tossChunks4860 .toss-hero-main-4860 .stat.toss-open-4852 > .sub{ display:block!important; }
+/* 남은 예산: 초과면 코랄 · 남아 있으면 파랑 */
+html body #tossChunks4860 .toss-hero-main-4860 #budgetStat.negative-budget > .value{ color:var(--t-coral)!important; }
+html body #tossChunks4860 .toss-hero-main-4860 #budgetStat:not(.negative-budget) > .value{ color:var(--t-blue)!important; }
+/* 통합 진행바(4px): 금액 2열 바로 아래 전체 폭 */
+html body #tossChunks4860 .toss-hero-4860 > .toss-budget-bar-4860{
+  display:block!important; height:4px!important; margin:8px 0 0!important;
+  border-radius:2px!important; background:var(--t-track)!important; overflow:hidden!important;
+}
+html body #tossChunks4860 .toss-hero-4860 > .toss-budget-bar-4860 > i{
+  display:block!important; height:100%!important; width:0%; border-radius:2px!important;
+  background:var(--t-blue)!important; transition:width .3s ease;
+}
+html body #tossChunks4860 .toss-hero-main-4860:has(#budgetStat.negative-budget) ~ .toss-budget-bar-4860 > i{ background:var(--t-coral)!important; }
 
 html body #tossChunks4860 .toss-hero-strip-4860{
-  display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  column-gap:10px!important; row-gap:0!important; align-items:start!important;
-  margin:12px 0 0!important; padding:11px 12px!important;
-  background:var(--t-fill)!important; border:0!important; border-radius:10px!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr)!important;
+  column-gap:8px!important; row-gap:0!important; align-items:start!important;
+  margin:8px 0 0!important; padding:8px 10px!important;
+  background:var(--t-fill)!important; border:0!important; border-radius:8px!important;
 }
 html body #tossChunks4860 .toss-hero-strip-4860 > .stat{
   display:contents!important; margin:0!important; padding:0!important; border:0!important; background:transparent!important;
 }
 html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label{
-  grid-row:1!important; display:block!important; padding:0 16px 0 0!important; margin:0!important;
-  font-size:11px!important; font-weight:600!important; letter-spacing:-.02em!important;
+  grid-row:1!important; display:block!important; padding:0 13px 0 0!important; margin:0!important;
+  font-size:12px!important; font-weight:600!important; letter-spacing:-.04em!important;
   color:var(--t-muted)!important; line-height:1.3!important;
-  white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+  white-space:nowrap!important; overflow:visible!important; text-overflow:clip!important;
 }
 html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{
   grid-row:2!important; margin:3px 0 0!important; padding:0!important; text-align:left!important;
@@ -64774,10 +64803,10 @@ html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label::before{ conten
 html body #tossChunks4860 .toss-hero-strip-4860 > #statIncome{ color:var(--t-blue)!important; }
 html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .toss-info-btn-4852{
   grid-row:1!important; justify-self:end!important; align-self:start!important;
-  width:18px!important; height:18px!important; min-width:18px!important; min-height:18px!important;
-  margin:-3px -4px 0 0!important;
+  width:16px!important; height:16px!important; min-width:16px!important; min-height:16px!important;
+  margin:-2px -3px 0 0!important;
 }
-html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .toss-info-btn-4852 svg{ width:13px!important; height:13px!important; }
+html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .toss-info-btn-4852 svg{ width:12px!important; height:12px!important; }
 html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .sub{
   grid-row:3!important; display:none!important;
   margin:9px 0 0!important; padding:8px 0 0!important;
@@ -64832,7 +64861,8 @@ html body #tossChunks4860 .reminder-done-4826{ color:var(--t-muted)!important; }
 html body #tossChunks4860 #transferReminder365.no-transfer-alert-368 .reminder-progress-4826,
 html body #tossChunks4860 #transferReminder365.no-transfer-alert-368 .transfer-reminder-head-365 b{ color:var(--t-faint)!important; }
 
-/* 덩어리 3: 남은 예산 + 파란 진행바 */
+/* 덩어리 3(옛 남은 예산 카드): 통합 카드로 합친 뒤 빈 껍데기는 숨김 */
+html body #tossChunks4860 .toss-budget-4860{ display:none!important; }
 html body #tossChunks4860 .toss-budget-4860{ padding:14px 18px 14px!important; }
 html body #tossChunks4860 .toss-budget-4860 > .stat{
   display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
@@ -65096,9 +65126,11 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
   html body .panel .section-head{ flex-wrap:wrap!important; }
   html body .panel .section-head > .actions{ flex-wrap:wrap!important; max-width:100%!important; }
   html body .panel .section-head > .actions:not(.all-calendar-modes-310){ flex-wrap:wrap!important; overflow-x:visible!important; max-width:100%!important; row-gap:4px!important; }
-  html body #tossChunks4860 .toss-hero-4860{ padding:16px 18px 14px!important; }
-  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:21px!important; }
-  html body #tossChunks4860 .toss-budget-4860 .stat .value{ font-size:19px!important; }
+  html body #tossChunks4860 .toss-hero-4860{ padding:12px 14px 10px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860{ column-gap:10px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat > .sub{ width:calc(200% + 10px)!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .label{ font-size:11.5px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:17px!important; }
   html body #tossChunks4860 .toss-alerts-4860{ padding:2px 16px!important; }
 
   /* 하단 5탭 바: 흰 바 */
@@ -65137,22 +65169,17 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
    ========================================================================== */
 @media (min-width:641px){
   html body #tossChunks4860{
-    display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    column-gap:12px!important; row-gap:12px!important; align-items:stretch!important;
+    display:flex!important; flex-direction:column!important; gap:12px!important;
     max-width:none!important;
   }
-  html body #tossChunks4860 .toss-hero-4860{ grid-column:1!important; grid-row:1!important; padding:20px 24px 18px!important; }
-  html body #tossChunks4860 .toss-alerts-4860{ grid-column:1 / -1!important; grid-row:2!important; }
-  html body #tossChunks4860 .toss-budget-4860{
-    grid-column:2!important; grid-row:1!important; padding:20px 24px 18px!important;
-    display:flex!important; flex-direction:column!important; justify-content:center!important;
-  }
-  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:22px!important; }
-  html body #tossChunks4860 .toss-hero-strip-4860{ margin-top:14px!important; padding:12px 14px!important; }
-  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label{ font-size:12px!important; }
-  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{ font-size:14px!important; }
-  html body #tossChunks4860 .toss-budget-4860 .stat .label{ font-size:14px!important; }
-  html body #tossChunks4860 .toss-budget-4860 .stat .value{ font-size:20px!important; }
+  html body #tossChunks4860 .toss-hero-4860{ padding:16px 22px 14px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860{ column-gap:24px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat > .sub{ width:calc(200% + 24px)!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .label{ font-size:12.5px!important; }
+  html body #tossChunks4860 .toss-hero-main-4860 .stat .value{ font-size:18px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860{ margin-top:10px!important; padding:9px 12px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .label{ font-size:12px!important; padding-right:16px!important; }
+  html body #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{ font-size:13px!important; }
   html body #tossChunks4860 .reminder-head-normalized-450{ min-height:52px!important; }
   html body #tossChunks4860 .toss-alerts-4860 > section > .transfer-reminder-head-365,
   html body #tossChunks4860 .toss-alerts-4860 > section > .fixed-recurring-reminder-head-422,
@@ -65187,6 +65214,225 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
   html body .active-view-bar{ padding:10px 2px 6px!important; }
   html body .panel > .section{ padding:18px 20px!important; }
   html body .panel > .section .section{ padding:14px 0!important; }
+}
+
+
+/* ==========================================================================
+   48.52차 PR #5 — 모바일 다듬기 4건 + PC 공통 점검
+   ① 상단 저장 상태 문구 잘림 해제  ② 홈 카드 순서(월 소비 → 남은 예산 → 알림: JS 순서 변경)
+   ③ 하위 탭(내역/자산/통계)을 모바일 하단 메뉴바 바로 위 고정 바에 배치
+   ④ All 거래내역 행: ⋯ 제거 · 1탭 펼침(잘린 글자 전부 + 버튼) / 2탭 수정 화면 · 날짜↔계좌 빈칸 제거
+   - 시각(CSS)과 보조 클래스만 담당합니다. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
+   ========================================================================== */
+
+/* ① 저장 상태 문구: 어떤 폭에서도 말줄임(…)으로 잘리지 않게 줄바꿈 허용 (PC 공통) */
+html body .cloud-bar{ flex-wrap:wrap!important; row-gap:2px!important; }
+html body #cloudTitle{
+  white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+  overflow-wrap:anywhere!important; word-break:keep-all!important;
+}
+
+/* ④ PC 거래내역: ⋯ 버튼·장식 빈 칸 없음 · 날짜 열 폭을 날짜 글자에 맞춰 결제수단 열과 붙임 */
+@media (min-width:641px){
+  html body #purchaseTable .toss-row-more-4852,
+  html body #purchaseTable .toss-row-brk-4852{ display:none!important; }
+  html body #purchaseTable .table-wrap th:nth-child(1),
+  html body #purchaseTable .table-wrap td:nth-child(1){ width:80px!important; min-width:80px!important; padding-right:4px!important; }
+}
+
+@media (max-width:640px){
+  /* ① 모바일 저장 상태: 위줄 = 문구 전체(줄바꿈 허용) / 아랫줄 오른쪽 = 최신자료 저장 · 로그아웃 */
+  html body .app > .cloud-bar{
+    flex-wrap:wrap!important; row-gap:0!important; column-gap:8px!important;
+    align-items:center!important; padding:0 2px 4px!important; margin:0 0 8px!important;
+  }
+  html body .app > .cloud-bar .cloud-user{ flex:1 1 100%!important; min-width:0!important; align-items:flex-start!important; }
+  html body .app > .cloud-bar .cloud-info{ flex:1 1 auto!important; min-width:0!important; overflow:visible!important; display:block!important; }
+  html body .app > .cloud-bar #cloudTitle{
+    font-size:10px!important; line-height:1.4!important; font-weight:500!important; color:var(--t-muted)!important;
+    white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+    overflow-wrap:anywhere!important; word-break:keep-all!important;
+  }
+  html body .app > .cloud-bar .auth-actions{ flex:1 1 100%!important; justify-content:flex-end!important; }
+
+  /* ③ 하위 탭 바: 메인 하단 메뉴바 바로 위에 고정 */
+  html body .app > .toss-subg-wrap-4852{
+    display:none!important; position:fixed!important; left:0!important; right:0!important;
+    bottom:calc(56px + env(safe-area-inset-bottom))!important; z-index:39!important;
+    margin:0!important; padding:6px 16px!important; box-sizing:border-box!important;
+    background:var(--t-bar)!important;
+    -webkit-backdrop-filter:blur(12px)!important; backdrop-filter:blur(12px)!important;
+    box-shadow:0 -1px 0 var(--t-line)!important;
+  }
+  html body .app > .toss-subg-wrap-4852.has-on-4852{ display:block!important; }
+  html body .toss-subg-wrap-4852 .toss-subg-4852.on-4852{
+    display:block!important; position:static!important; top:auto!important; z-index:auto!important;
+    margin:0 auto!important; padding:0!important; max-width:560px!important; background:transparent!important;
+  }
+  html body .toss-subg-wrap-4852 .toss-subg-track-4852{ width:100%!important; box-sizing:border-box!important; }
+  html body.toss-has-subg-4852 .app{ padding-bottom:calc(174px + env(safe-area-inset-bottom))!important; }
+  html body.toss-has-subg-4852 .toss-fab-4852{ bottom:calc(118px + env(safe-area-inset-bottom))!important; }
+
+  /* ④ All(전체) 거래내역 행: [제목 ─ 금액] / [날짜 · 결제수단 · 구분 · 분류] / [메모 · 상태] */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277{
+    display:flex!important; flex-wrap:wrap!important;
+    align-items:center!important; align-content:center!important;
+    column-gap:0!important; row-gap:0!important; padding:7px 2px!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n){
+    display:block!important; flex:0 0 auto!important; width:auto!important; min-width:0!important; max-width:none!important;
+    white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+    grid-row:auto!important; grid-column:auto!important; justify-self:auto!important; align-self:center!important;
+    margin:0!important; border:0!important; text-align:left!important;
+  }
+  /* 줄바꿈용 장식 빈 칸 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852{ display:block!important; flex:0 0 100%!important; width:100%!important; height:2px!important; min-height:0!important; margin:0!important; padding:0!important; border:0!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852[data-toss-brk4852="1"]{ order:25!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > .toss-row-brk-4852[data-toss-brk4852="2"]{ order:65!important; }
+
+  /* 내용이 flex 자식으로 바로 들어가는 셀 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"]{ display:contents!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"]{ display:contents!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"]{ display:contents!important; }
+
+  /* 1행: 제목(왼쪽 · 늘어남) / 금액(오른쪽) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"] > b{
+    order:10!important; flex:1 1 0!important; min-width:0!important;
+    display:block!important; white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="금액"]{
+    order:20!important; flex:0 0 auto!important; margin-left:8px!important;
+    text-align:right!important; white-space:nowrap!important; overflow:visible!important;
+  }
+  /* 2행: 날짜 · 결제수단 · 구분 · 분류 (날짜와 계좌 사이 빈칸 없이 바로 붙음) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="날짜"]{ order:30!important; overflow:visible!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380{
+    order:40!important; flex:0 1 auto!important; min-width:0!important;
+    white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411){
+    order:50!important; flex:0 0 auto!important; white-space:nowrap!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="분류·거래처"]{
+    order:60!important; flex:1 1 0!important; min-width:0!important;
+  }
+  /* 3행: 고정지출 반영 메모(왼쪽) · 출금 미확인 등 상태(오른쪽) */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="항목"] > .generated-note{
+    order:80!important; flex:1 1 0!important; min-width:0!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="구분·확인"] > .recurring-state-411{
+    order:90!important; flex:0 0 auto!important; margin-left:auto!important;
+  }
+  /* 펼침 시에만 보이는 보조 정보(할부 등) · 액션 버튼 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    order:70!important; flex:1 1 100%!important; min-width:0!important; display:none!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{ display:block!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="관리"]{ order:100!important; flex:1 1 100%!important; display:none!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="관리"]{ display:flex!important; padding-top:6px!important; }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277 > td:nth-child(n)[data-label="메모"]{ display:none!important; }
+
+  /* 1탭 펼침 상태: 말줄임(…)을 풀고 잘린 글자를 줄바꿈해서 전부 보여 줌 */
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852{
+    background:var(--t-fill)!important; border-radius:8px!important; padding:9px 6px!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n),
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="항목"] > b,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411),
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="분류·거래처"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="항목"] > .generated-note,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+    overflow-wrap:anywhere!important; word-break:break-word!important; line-height:1.45!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="금액"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .recurring-state-411{
+    white-space:nowrap!important; overflow:visible!important; text-overflow:clip!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="분류·거래처"],
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-main-380,
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="구분·확인"] > .badge:not(.recurring-state-411){
+    flex:0 1 auto!important;
+  }
+  html body #purchaseTable .table-wrap > table > tbody > tr.editable-row-277.toss-open-4852 > td:nth-child(n)[data-label="카드·통장"] > .all-source-meta-380{
+    color:var(--t-muted)!important; font-size:11px!important;
+  }
+}
+
+
+/* ==========================================================================
+   48.53차 — 통합 요약 카드(소비·남은 예산 한 박스) + 금액 숨김 토글(눈 아이콘)
+   - 실제 DOM 텍스트/숫자/계산식은 그대로 두고, ::after 오버레이로만 ••••원 표시.
+   - ON/OFF 는 UI 전용 localStorage 키(toss-ui-hide-amounts-4852)에만 저장.
+   ========================================================================== */
+
+/* 눈 아이콘 토글: 통합 카드 우측 상단 */
+html body #tossChunks4860 .toss-eye-btn-4852{
+  position:absolute!important; top:10px!important; right:12px!important; z-index:2!important;
+  display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:3px!important;
+  height:24px!important; min-height:24px!important; max-height:24px!important;
+  padding:0 8px 0 6px!important; margin:0!important; box-sizing:border-box!important;
+  border:0!important; border-radius:999px!important; background:var(--t-fill)!important;
+  color:var(--t-muted)!important; font-size:10.5px!important; font-weight:600!important;
+  letter-spacing:-.01em!important; line-height:1!important; white-space:nowrap!important;
+  cursor:pointer!important; -webkit-tap-highlight-color:transparent;
+}
+html body #tossChunks4860 .toss-eye-btn-4852 svg{ width:13px!important; height:13px!important; flex:0 0 13px!important; display:block!important; }
+html body #tossChunks4860 .toss-eye-btn-4852[aria-pressed="true"]{ background:var(--t-blue-soft)!important; color:var(--t-blue)!important; }
+
+/* 금액 숨김 ON: 요약 카드 5개 금액(소비·남은 예산·소득·저축·카드 결제예정) */
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 .stat > .value,
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-strip-4860 > .stat > .value{
+  position:relative!important; color:transparent!important;
+}
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 .stat > .value::after,
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-strip-4860 > .stat > .value::after{
+  content:"••••원"!important; position:absolute!important; left:0!important; top:0!important;
+  color:var(--t-text)!important; font-weight:700!important; letter-spacing:-.02em!important;
+  font-size:inherit!important; line-height:inherit!important; white-space:nowrap!important;
+  pointer-events:none!important;
+}
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-strip-4860 > .stat > #statIncome::after{ color:var(--t-blue)!important; }
+/* 남은 예산 값은 id+budget 색 규칙(특이도 높음)이 있어 숨김 상태를 따로 덮어쓴다 */
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 #budgetStat.negative-budget > .value{ color:transparent!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 #budgetStat:not(.negative-budget) > .value{ color:transparent!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 #budgetStat.negative-budget > .value::after{ color:var(--t-coral)!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 .toss-hero-main-4860 #budgetStat:not(.negative-budget) > .value::after{ color:var(--t-blue)!important; }
+
+/* 금액 숨김 ON: 알림 한 장 헤드의 금액(0/50,964,682 등) */
+html body.toss-hide-amt-4852 #tossChunks4860 .reminder-progress-sub-4826{ position:relative!important; color:transparent!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 .reminder-progress-sub-4826 > span{ visibility:hidden!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 .reminder-progress-sub-4826::after{
+  content:"••••/••••"!important; position:absolute!important; left:0!important; top:0!important;
+  color:var(--t-muted)!important; font-size:inherit!important; line-height:inherit!important;
+  white-space:nowrap!important; pointer-events:none!important;
+}
+
+/* 금액 숨김 ON: 알림 상세 행 금액 */
+html body.toss-hide-amt-4852 #tossChunks4860 .card-payment-reminder-amount-448,
+html body.toss-hide-amt-4852 #tossChunks4860 .fixed-recurring-amount-422,
+html body.toss-hide-amt-4852 #tossChunks4860 .transfer-reminder-amount-365{
+  position:relative!important; color:transparent!important;
+}
+html body.toss-hide-amt-4852 #tossChunks4860 .card-payment-reminder-amount-448::after,
+html body.toss-hide-amt-4852 #tossChunks4860 .fixed-recurring-amount-422::after,
+html body.toss-hide-amt-4852 #tossChunks4860 .transfer-reminder-amount-365::after{
+  content:"••••원"!important; position:absolute!important; left:0!important; right:0!important; top:0!important; bottom:0!important;
+  color:var(--t-text)!important; font-weight:700!important; text-align:inherit!important; pointer-events:none!important;
+}
+
+/* 금액 숨김 ON: 예산 ⓘ 안의 잔액 칩 금액 */
+html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip b{ position:relative!important; color:transparent!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip b.negative{ color:transparent!important; }
+html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip b::after{
+  content:"••••원"!important; position:absolute!important; left:0!important; top:0!important;
+  color:var(--t-text)!important; font-weight:700!important; pointer-events:none!important;
+}
+html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip b.negative::after{ color:var(--t-coral)!important; }
+
+@media (min-width:641px){
+  html body #tossChunks4860 .toss-eye-btn-4852{ top:12px!important; right:16px!important; }
 }
 
 </style>
@@ -65402,6 +65648,9 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
     sheetItems.forEach(function (b) {
       b.classList.toggle('current-4852', b.getAttribute('data-toss-sheetgoto4852') === id);
     });
+    /* PR #5: 하위 탭이 있는 화면인지 표시(모바일 하단 고정 하위 탭 바 표시·본문 여백용) */
+    subgWrap.classList.toggle('has-on-4852', !!g);
+    if (document.body) document.body.classList.toggle('toss-has-subg-4852', !!g);
   }
 
   /* ---------- 더보기 시트 열기/닫기 ---------- */
@@ -65699,19 +65948,22 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
 })();
 
 /* ==========================================================================
-   48.52차 v4 — 모바일 거래내역 행 보조 (⋯ 펼침 버튼 · 날짜 표시용 속성만 추가)
+   48.52차 PR #5 — 모바일 거래내역 행 보조 (날짜 표시 속성 · 1탭 펼침 / 2탭 수정)
    - 기존 행의 텍스트·버튼·onclick 핸들러는 그대로 둡니다.
-   - ⋯ 버튼은 tr 안에 새로 붙는 보조 버튼이며, 누르면 행에 class만 토글합니다.
+   - ⋯ 버튼은 없앴습니다. 모바일(<=640px)에서만 행을 1번 누르면 펼쳐지고(class 토글),
+     이미 펼쳐진 행을 다시 누르면 기존 onclick(수정 화면)이 그대로 실행됩니다.
    ========================================================================== */
 (function () {
   'use strict';
   if (window.__tossV4Rows4852) return;
   window.__tossV4Rows4852 = true;
 
-  var MORE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>';
+  var ROW_SEL = '#purchaseTable tbody > tr.editable-row-277';
+  var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+  function isMobile() { return mq ? mq.matches : window.innerWidth <= 640; }
 
   function scan() {
-    var rows = document.querySelectorAll('#purchaseTable tbody > tr.editable-row-277');
+    var rows = document.querySelectorAll(ROW_SEL);
     for (var i = 0; i < rows.length; i += 1) {
       var tr = rows[i];
       var dateTd = tr.querySelector(':scope > td[data-label="날짜"]');
@@ -65721,30 +65973,48 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
         var short = m ? (m[2] + '-' + m[3]) : d;
         if (dateTd.getAttribute('data-toss-short-4852') !== short) dateTd.setAttribute('data-toss-short-4852', short);
       }
-      if (tr.querySelector(':scope > .toss-row-more-4852')) continue;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'toss-row-more-4852';
-      btn.setAttribute('aria-label', '수정·결제취소·삭제 펼치기');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.title = '수정·결제취소·삭제 보기';
-      btn.innerHTML = MORE_SVG;
-      btn.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        var row = this.parentNode;
-        var open = !row.classList.contains('toss-open-4852');
-        row.classList.toggle('toss-open-4852', open);
-        this.setAttribute('aria-expanded', String(open));
-        this.title = open ? '접기' : '수정·결제취소·삭제 보기';
-        this.setAttribute('aria-label', open ? '접기' : '수정·결제취소·삭제 펼치기');
+      /* 예전 버전의 ⋯ 버튼이 남아 있으면 제거 */
+      var old = tr.querySelector(':scope > .toss-row-more-4852');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      /* 줄바꿈용 장식 빈 칸(텍스트 없음 · PC에서는 숨김) */
+      ['1', '2'].forEach(function (k) {
+        if (tr.querySelector(':scope > .toss-row-brk-4852[data-toss-brk4852="' + k + '"]')) return;
+        var brk = document.createElement('span');
+        brk.className = 'toss-row-brk-4852';
+        brk.setAttribute('data-toss-brk4852', k);
+        brk.setAttribute('aria-hidden', 'true');
+        tr.appendChild(brk);
       });
-      btn.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') ev.stopPropagation();
-      });
-      tr.appendChild(btn);
     }
   }
+
+  function closeOthers(except) {
+    var open = document.querySelectorAll(ROW_SEL + '.toss-open-4852');
+    for (var i = 0; i < open.length; i += 1) {
+      if (open[i] === except) continue;
+      open[i].classList.remove('toss-open-4852');
+      open[i].setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  /* 캡처 단계: 펼쳐지지 않은 행을 1번 누르면 펼침만 하고, 기존 onclick(수정 화면)은 막습니다.
+     이미 펼쳐진 행이면 가로채지 않아 기존 행 onclick(openDetailEditor277 → editPurchase)이 그대로 실행됩니다.
+     행 안의 버튼(수정·결제취소·삭제)은 원래 핸들러가 실행되도록 건드리지 않습니다. */
+  document.addEventListener('click', function (ev) {
+    if (!isMobile()) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button, a, input, select, textarea, label')) return;
+    var tr = t.closest(ROW_SEL);
+    if (!tr) return;
+    if (tr.classList.contains('toss-open-4852')) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    closeOthers(tr);
+    tr.classList.add('toss-open-4852');
+    tr.setAttribute('aria-expanded', 'true');
+  }, true);
 
   var timer = null;
   function schedule() {
@@ -65849,43 +66119,103 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
       bchunk.className = 'toss-card-4860 toss-budget-4860';
       bchunk.setAttribute('aria-label', '남은 예산');
     }
-    if (wrap.lastElementChild !== bchunk || hero.parentNode !== wrap || alerts.parentNode !== wrap || bchunk.parentNode !== wrap) {
+    /* 48.53차: [12월 소비 | 12월 남은 예산] 한 박스 통합 + 그 아래 연회색 띠 + 알림 한 장 */
+    if (wrap.children[0] !== hero || wrap.children[1] !== alerts || (bchunk && wrap.children[2] !== bchunk)) {
       wrap.appendChild(hero);
       wrap.appendChild(alerts);
-      wrap.appendChild(bchunk);
+      if (bchunk) wrap.appendChild(bchunk);
     }
 
     var mainEl = document.getElementById('tossHeroMain4860');
     var stripEl = document.getElementById('tossHeroStrip4860');
     if (mainEl && consStat.parentNode !== mainEl) mainEl.appendChild(consStat);
+    if (mainEl && budget.parentNode !== mainEl) mainEl.appendChild(budget);
     [incStat, savStat, cardStat].forEach(function (s) { if (s && stripEl && s.parentNode !== stripEl) stripEl.appendChild(s); });
     ['budgetRolloverReminder401', 'plannedIncomeReminder436', 'cardPaymentReminder448', 'fixedRecurringReminder422', 'transferReminder365'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el && el.parentNode !== alerts) alerts.appendChild(el);
     });
-    if (budget.parentNode !== bchunk) bchunk.appendChild(budget);
+    /* 통합 카드로 옮긴 뒤 남는 옛 '남은 예산' 카드 껍데기는 빈 채로 숨김 */
+    if (bchunk && bchunk.style.display !== 'none') bchunk.style.display = 'none';
 
     // 원래 요약 박스는 빈 껍데기만 남으므로 숨김
     summary.style.display = 'none';
 
     [consStat, incStat, savStat, cardStat, budget].forEach(ensureStatInfo);
     ensureBudgetBar();
+    ensureEyeButton();
+    applyHideState();
   }
 
-  /* ---------- 2) 남은 예산 진행바 (표시 전용) ---------- */
+  /* ---------- 금액 숨김 토글 (UI 전용 키 · 시각 마스킹만, DOM 텍스트/데이터 무변경) ---------- */
+  var HIDE_KEY = 'toss-ui-hide-amounts-4852';
+  var hideAmounts = false;
+  try { hideAmounts = localStorage.getItem(HIDE_KEY) === '1'; } catch (e) {}
+  var EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2l15.6 15.6"></path><path d="M9.9 6.1A9.6 9.6 0 0 1 12 5.8c5.8 0 9.2 6.2 9.2 6.2a16.8 16.8 0 0 1-3.1 3.9"></path><path d="M6.3 7.4A16.4 16.4 0 0 0 2.8 12s3.4 6.2 9.2 6.2c1.2 0 2.3-.2 3.3-.6"></path><path d="M10 10a2.7 2.7 0 0 0 3.9 3.9"></path></svg>';
+
+  function ensureEyeButton() {
+    var hero = document.getElementById('tossHero4860');
+    if (!hero) return null;
+    var btn = document.getElementById('tossEyeBtn4852');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'tossEyeBtn4852';
+      btn.className = 'toss-eye-btn-4852';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        hideAmounts = !hideAmounts;
+        try { localStorage.setItem(HIDE_KEY, hideAmounts ? '1' : '0'); } catch (e) {}
+        applyHideState();
+      });
+      hero.appendChild(btn);
+    } else if (btn.parentNode !== hero) {
+      hero.appendChild(btn);
+    }
+    return btn;
+  }
+
+  function applyHideState() {
+    var on = !!hideAmounts;
+    if (document.body && document.body.classList.contains('toss-hide-amt-4852') !== on) {
+      document.body.classList.toggle('toss-hide-amt-4852', on);
+    }
+    var btn = document.getElementById('tossEyeBtn4852');
+    if (!btn) return;
+    var state = on ? 'hidden' : 'shown';
+    if (btn.getAttribute('data-toss-eye-state-4852') === state) return;
+    btn.setAttribute('data-toss-eye-state-4852', state);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '금액 보기' : '금액 숨기기');
+    btn.title = on ? '금액 보기' : '금액 숨기기';
+    btn.innerHTML = (on ? EYE_OFF : EYE_ON) + '<span>' + (on ? '보기' : '숨김') + '</span>';
+  }
+
+  /* ---------- 2) 남은 예산 진행바 (표시 전용 · 통합 카드 2열 금액 바로 아래 4px) ---------- */
   function ensureBudgetBar() {
     var budget = document.getElementById('budgetStat');
-    if (!budget) return;
-    var bar = budget.querySelector(':scope > .toss-budget-bar-4860');
+    var hero = document.getElementById('tossHero4860');
+    var stripEl = document.getElementById('tossHeroStrip4860');
+    if (!budget || !hero) return;
+    var bar = hero.querySelector(':scope > .toss-budget-bar-4860');
     if (!bar) {
       bar = document.createElement('div');
       bar.className = 'toss-budget-bar-4860';
       bar.setAttribute('aria-hidden', 'true');
       bar.innerHTML = '<i></i>';
-      var sub = document.getElementById('statBudgetSub');
-      if (sub && sub.parentNode === budget) budget.insertBefore(bar, sub);
-      else budget.appendChild(bar);
     }
+    /* [금액 2열] → [진행바] → [연회색 띠] 순서로 전체 폭 배치 */
+    if (stripEl && stripEl.parentNode === hero) {
+      if (bar.parentNode !== hero || bar.nextElementSibling !== stripEl) hero.insertBefore(bar, stripEl);
+    } else if (bar.parentNode !== hero) {
+      hero.appendChild(bar);
+    }
+    /* 예전 위치(예산 stat 안)에 남은 막대 제거 */
+    var old = budget.querySelector(':scope > .toss-budget-bar-4860');
+    if (old && old !== bar && old.parentNode) old.parentNode.removeChild(old);
     var sub = document.getElementById('statBudgetSub');
     var txt = sub ? (sub.textContent || '') : '';
     var mb = /예산 기준\s*([\d,]+)\s*원/.exec(txt);
@@ -65946,6 +66276,7 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
   function run() {
     try { arrangeHeader(); } catch (e) {}
     try { buildChunks(); } catch (e) {}
+    try { applyHideState(); } catch (e) {}
   }
   function schedule() {
     if (timer) return;
