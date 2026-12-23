@@ -65598,10 +65598,6 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
   sheet.setAttribute('aria-hidden', 'true');
 
   var SHEET_GROUPS = [
-    { title: '홈', tabs: [HOME_TAB] },
-    { title: '내역', tabs: GROUPS.history.tabs },
-    { title: '자산', tabs: GROUPS.assets.tabs },
-    { title: '통계', tabs: GROUPS.stats.tabs },
     { title: '기타', tabs: MORE_TABS }
   ];
   var sheetBodyHtml = '';
@@ -65618,7 +65614,7 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
   });
   sheet.innerHTML =
     '<div class="toss-sheet-grab-4852" aria-hidden="true"></div>' +
-    '<div class="toss-sheet-head-4852"><h2 id="tossSheetTitle4852">전체 메뉴</h2>' +
+    '<div class="toss-sheet-head-4852"><h2 id="tossSheetTitle4852">더보기</h2>' +
     '<button type="button" class="toss-sheet-close-4852" id="tossSheetClose4852" aria-label="닫기">×</button></div>' +
     '<div class="toss-sheet-body-4852">' + sheetBodyHtml + '</div>';
 
@@ -66362,6 +66358,291 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
   ['paymentMethodGroups278', 'showMonthlySpendingGroups278', 'openMonthlySpendingSourceBreakdown278'].forEach(function (name) {
     if (typeof window[name] === 'function') window[name] = withSpendingOnly(window[name]);
   });
+})();
+
+/* ==========================================================================
+   48.55차 PR #7 — ① 12월 저축 내역 팝업 합계·목록 일치  ② All 행 접기/펼치기 토글
+   - 기존 본문·계산식·Firebase 경로·저장 키는 0줄 변경합니다.
+   - 이 주입 레이어(#toss-ui-shell-4852) 안에서만 동작을 보정합니다.
+   ========================================================================== */
+
+/* ① 12월 저축 내역 팝업(openMonthlyDetail('savings'))만 감싸서
+      위쪽 합계(예정=plannedSavingsForMonth / 완료=completedSavingsForMonth)와
+      아래 목록의 합계가 1원도 다르지 않도록 행을 구성합니다.
+      - 활성 고정저축(이체 예정 / 이체 완료, 이번 달 금액 수정 포함)
+      - 일회성 저축(oneTimeSavings4791) — 예정(예산 차감)과 완료 합계에 함께 반영되는 항목 구분 표시
+      - 비활성·삭제·기간 외·이번 달 취소된 고정저축의 이미 완료된 이체(완료 합계에만 반영)  */
+(function () {
+  'use strict';
+  if (window.__pr7SavingsModalSync4855) return;
+  window.__pr7SavingsModalSync4855 = true;
+
+  var baseOpen = window.openMonthlyDetail;
+  if (typeof baseOpen !== 'function') return;
+
+  var ONE_FLAG = 'oneTimeSavings4791';
+  var MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function num(v) { var x = Number(v || 0); return isFinite(x) ? x : 0; }
+  function pos(v) { var x = num(v); return x > 0 ? x : 0; }
+  function wonOr(v) { return typeof window.won === 'function' ? window.won(v) : (Number(v || 0).toLocaleString('ko-KR') + '원'); }
+  function accountName(id, fallback) {
+    try {
+      var a = typeof window.accountById === 'function' ? window.accountById(id) : null;
+      return (a && a.name) || fallback;
+    } catch (e) { return fallback; }
+  }
+  function targetOf(item, flow) {
+    var srcId = item ? item.accountId : (flow ? flow.accountId : '');
+    var dstId = item ? item.targetAccountId : (flow ? flow.targetAccountId : '');
+    return accountName(srcId, '출금통장') + ' → ' + accountName(dstId, '입금통장');
+  }
+  function skipped(id, m) {
+    try { return typeof window.recurringSavingsSkipped296 === 'function' && !!window.recurringSavingsSkipped296(id, m); }
+    catch (e) { return false; }
+  }
+  function flowFor(id, m) {
+    try {
+      if (typeof window.recurringSavingsFlow297 === 'function') return window.recurringSavingsFlow297(id, m) || null;
+    } catch (e) {}
+    var flows = arr(state && state.cashflows);
+    for (var i = 0; i < flows.length; i += 1) {
+      var f = flows[i];
+      if (f && f.recurringSavings && f.recurringItemId === id && (f.recurringMonth === m || String(f.date || '').slice(0, 7) === m)) return f;
+    }
+    return null;
+  }
+  function isInMonth(f, m) { return !!f && String(f.date || '').slice(0, 7) === m; }
+  function isOneTime(f) { return !!f && f[ONE_FLAG] === true && f.type === 'transfer'; }
+  /* completedSavingsForMonth 최종 정의 = savingsRowsForMonth(월) + 일회성 저축 */
+  function aContrib(f, m) { return f && f.type === 'transfer' && f.recurringSavings && isInMonth(f, m) ? num(f.amount) : 0; }
+  function bContrib(f, m) { return isOneTime(f) && isInMonth(f, m) ? pos(f.amount) : 0; }
+  /* plannedSavingsForMonth 최종 정의의 일회성 저축 몫(oneTimeBudgetSaving4794)과 같은 조건 */
+  function oneTimeBudgetOk(f, m) {
+    if (!MONTH_RE.test(String(m || ''))) return false;
+    if (!f || f[ONE_FLAG] !== true || f.type !== 'transfer') return false;
+    if (String(f.date || '').slice(0, 7) !== m) return false;
+    if (f.savingsBudgetExcluded4821 === true) return false;
+    if (!f.accountId || f.accountId !== f.targetAccountId) return false;
+    if (!f.id) return false;
+    return num(f.amount) > 0;
+  }
+
+  var BD_PAID = '<span class="badge paid">이체 완료</span>';
+  var BD_PLAN = '<span class="badge unpaid">이체 예정</span>';
+  var BD_ONE = '<span class="badge transfer">일회성 저축</span>';
+  var BD_FIXED = '<span class="badge fixed">고정저축</span>';
+
+  function buildRows(m) {
+    var items = arr(state && state.recurringItems);
+    var flows = arr(state && state.cashflows);
+    var itemById = {};
+    items.forEach(function (r) { if (r && r.id && !itemById[r.id]) itemById[r.id] = r; });
+
+    var rows = [];
+    var claimedBy = {};
+    var creditedA = {};
+    var seenOneTimeBudgetIds = {};
+
+    /* (1) 예정 합계의 고정저축 몫: 활성 · 기간 안 · 이번 달 취소 아님 */
+    items.forEach(function (r) {
+      if (!r || r.type !== 'savings' || !r.active) return;
+      if (!(r.startMonth <= m)) return;
+      if (r.endMonth && !(r.endMonth >= m)) return;
+      if (skipped(r.id, m)) return;
+      var done = flowFor(r.id, m);
+      var amount = num(done ? done.amount : r.amount);
+      var base = num(r.amount);
+      var notes = [targetOf(r, done), done ? '이체 완료' : '이체 예정', '고정저축'];
+      if (done && amount !== base) notes.push('기본 ' + wonOr(base) + ' → 이번 달 ' + wonOr(amount));
+      var row = {
+        group: 0,
+        order: Number(r.day || 0),
+        item: r,
+        flow: done,
+        amount: amount,
+        planned: true,
+        completed: false,
+        plannedAmt: amount,
+        completedAmt: 0,
+        title: (r.description || '고정저축'),
+        badge: (done ? BD_PAID : BD_PLAN) + ' ' + BD_FIXED,
+        meta: notes.join(' · '),
+        editKind: 'recurring',
+        editId: r.id
+      };
+      rows.push(row);
+      if (done) {
+        var idx = flows.indexOf(done);
+        if (idx >= 0 && !claimedBy[idx]) claimedBy[idx] = row;
+      }
+    });
+
+    /* (2) 완료 합계: 고정저축 완료 이체(savingsRowsForMonth) + 일회성 저축 */
+    flows.forEach(function (f, idx) {
+      var a = aContrib(f, m);
+      var b = bContrib(f, m);
+      if (!a && !b) return;
+      var plannedRow = claimedBy[idx];
+      if (plannedRow && !creditedA[idx]) {
+        creditedA[idx] = true;
+        if (a) { plannedRow.completedAmt += a; plannedRow.completed = true; }
+        if (b) {
+          plannedRow.completedAmt += b;
+          plannedRow.completed = true;
+          if (oneTimeBudgetOk(f, m) && !seenOneTimeBudgetIds[f.id]) {
+            seenOneTimeBudgetIds[f.id] = true;
+            plannedRow.plannedAmt += num(f.amount);
+          }
+        }
+        return;
+      }
+      var amount = a + b;
+      if (isOneTime(f) && !a) {
+        var budgetCounted = false;
+        if (oneTimeBudgetOk(f, m) && !seenOneTimeBudgetIds[f.id]) {
+          seenOneTimeBudgetIds[f.id] = true;
+          budgetCounted = true;
+        }
+        var acc = accountName(f.accountId, '통장');
+        var dst = accountName(f.targetAccountId, '통장');
+        var route = f.accountId && f.targetAccountId && f.accountId !== f.targetAccountId ? (acc + ' → ' + dst) : acc;
+        var budgetNote = f.savingsBudgetExcluded4821 === true
+          ? '생활비 차감 없음'
+          : (budgetCounted ? '예산 차감' : (f.accountId && f.accountId !== f.targetAccountId ? '통장 간 이체 · 예산 차감 아님' : '예산 차감 제외'));
+        rows.push({
+          group: 2,
+          order: String(f.date || ''),
+          item: null,
+          flow: f,
+          amount: b,
+          planned: budgetCounted,
+          completed: true,
+          plannedAmt: budgetCounted ? num(f.amount) : 0,
+          completedAmt: b,
+          title: (f.description || '일회성 저축'),
+          badge: BD_PAID + ' ' + BD_ONE,
+          meta: route + ' · 이체 완료 · 일회성 저축 · ' + budgetNote,
+          editKind: 'cashflow',
+          editId: f.id
+        });
+        return;
+      }
+      /* 예정 목록에 없는 고정저축 완료 이체: 비활성 · 삭제 · 기간 외 · 취소 · 추가 이체 */
+      var item = f.recurringItemId ? itemById[f.recurringItemId] : null;
+      if (item && item.type !== 'savings') item = null;
+      var reason;
+      if (!item) reason = '삭제된 고정저축';
+      else if (!item.active) reason = '비활성 고정저축';
+      else if (!(item.startMonth <= m)) reason = '시작 전 고정저축';
+      else if (item.endMonth && !(item.endMonth >= m)) reason = '종료된 고정저축';
+      else if (skipped(item.id, m)) reason = '이번 달 취소된 고정저축';
+      else reason = '추가 이체';
+      rows.push({
+        group: 1,
+        order: String(f.date || ''),
+        item: item,
+        flow: f,
+        amount: amount,
+        planned: false,
+        completed: true,
+        plannedAmt: 0,
+        completedAmt: a + b,
+        title: (item && item.description) || f.description || '고정저축',
+        badge: BD_PAID + ' <span class="badge fixed">' + reason + '</span>',
+        meta: targetOf(item, f) + ' · 이체 완료 · ' + reason,
+        editKind: item ? 'recurring' : 'cashflow',
+        editId: item ? item.id : f.id
+      });
+    });
+
+    rows.sort(function (x, y) {
+      if (x.group !== y.group) return x.group - y.group;
+      if (x.group === 0) return x.order - y.order;
+      var ox = String(x.order || ''), oy = String(y.order || '');
+      return ox < oy ? -1 : (ox > oy ? 1 : 0);
+    });
+    return rows;
+  }
+
+  function renderSavingsDetail(m) {
+    if (typeof window.detailActionRow277 !== 'function' || typeof window.budgetMetrics27 !== 'function') return false;
+    var body = document.getElementById('monthlyDetailBody');
+    var summary = document.getElementById('monthlyDetailSummary');
+    var title = document.getElementById('monthlyDetailTitle');
+    if (!body || !summary || !title) return false;
+    var s = window.budgetMetrics27(m);
+    if (!s) return false;
+
+    var rows = buildRows(m);
+    title.textContent = Number(String(m).slice(5, 7)) + '월 저축 내역';
+    var html = rows.map(function (row) {
+      var node = window.detailActionRow277(row.title, row.amount, row.meta, row.editKind, row.editId, row.badge);
+      return node.replace('type="button"',
+        'type="button" data-pr7-savings-row="1"' +
+        ' data-pr7-planned="' + (row.planned ? '1' : '0') + '"' +
+        ' data-pr7-completed="' + (row.completed ? '1' : '0') + '"' +
+        ' data-pr7-planned-amt="' + row.plannedAmt + '"' +
+        ' data-pr7-completed-amt="' + row.completedAmt + '"');
+    }).join('');
+    summary.innerHTML = '예정 <b>' + wonOr(s.savingsPlanned) + '</b> · 완료 <b>' + wonOr(s.savingsCompleted) + '</b>';
+    body.innerHTML = html || '<div class="empty">해당 월 저축 내역이 없습니다.</div>';
+
+    try {
+      var sumP = rows.reduce(function (acc, r) { return acc + (r.planned ? r.amount : 0); }, 0);
+      var sumC = rows.reduce(function (acc, r) { return acc + (r.completed ? r.amount : 0); }, 0);
+      if (sumP !== num(s.savingsPlanned) || sumC !== num(s.savingsCompleted)) {
+        console.warn('PR7 저축 내역 목록 합계 확인:', sumP, s.savingsPlanned, sumC, s.savingsCompleted);
+      }
+    } catch (e) {}
+
+    if (typeof window.openDialog === 'function') window.openDialog('monthlyDetailModal');
+    return true;
+  }
+
+  window.openMonthlyDetail = function (kind) {
+    if (kind === 'savings') {
+      try {
+        var input = document.getElementById('mainMonth');
+        var m = (input && input.value) || (typeof window.currentMonth === 'function' ? window.currentMonth() : '');
+        if (renderSavingsDetail(m)) return;
+      } catch (e) {
+        console.warn('PR7 저축 내역 팝업 보정 실패:', e);
+      }
+    }
+    return baseOpen.apply(this, arguments);
+  };
+})();
+
+/* ② All 탭 거래내역 행: 1번 탭 펼침(PR #5) → 같은 행을 다시 탭하면 접힘 토글
+      - PR #5의 1탭 펼침/2탭 수정이 적용된 모바일 범위(max-width:640px)에서 동작합니다.
+      - 행 안의 실제 버튼(수정 · 결제취소 · 삭제 등)은 원래 핸들러가 그대로 실행됩니다.
+      - PR #5 리스너가 이미 등록된 뒤에 실행되도록 두 번째 캡처 리스너로 붙입니다.  */
+(function () {
+  'use strict';
+  if (window.__pr7AllRowToggle4855) return;
+  window.__pr7AllRowToggle4855 = true;
+
+  var ROW_SEL = '#purchaseTable tbody > tr.editable-row-277';
+  var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+  function isMobile() { return mq ? mq.matches : window.innerWidth <= 640; }
+
+  document.addEventListener('click', function (ev) {
+    if (!isMobile()) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button, a, input, select, textarea, label')) return;
+    var tr = t.closest(ROW_SEL);
+    if (!tr) return;
+    /* 닫힌 행은 PR #5 리스너가 펼침 처리하며 그 리스너가 전파를 멈춥니다. 여기서는 열린 행만 접습니다. */
+    if (!tr.classList.contains('toss-open-4852')) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    tr.classList.remove('toss-open-4852');
+    tr.setAttribute('aria-expanded', 'false');
+  }, true);
 })();
 </script>
 </body>
