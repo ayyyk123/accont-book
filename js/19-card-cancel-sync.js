@@ -288,19 +288,19 @@ if(typeof exportBackup==='function'){
   exportBackup=function(){
     const scope=document.getElementById('backupScope')?.value||'all',data=buildBackup27(scope),text=JSON.stringify(data,null,2);
     if(!text||text.length<50){alert('백업 생성에 실패했습니다.');return}
-    download(`가계부_48.52차_${scope}_백업_${today()}.json`,text);
+    download(`가계부_49차_${scope}_백업_${today()}.json`,text);
     try{localStorage.setItem(BACKUP_META_KEY_27,JSON.stringify({createdAt:data.backupCreatedAt,scope,counts:data.counts,checksum:data.checksum,size:text.length}));renderBackupProof27()}catch(_){ }
     alert(`${scope==='all'?'전체':'선택'} 백업 완료\n검증코드 ${data.checksum}\n통장 ${data.counts?.accounts||0}개 · 카드 ${data.counts?.cards||0}개 · 카드사용 ${data.counts?.purchases||0}건 · 통장내역 ${data.counts?.cashflows||0}건 · 고정항목 ${data.counts?.recurringItems||0}건 · 대출 ${data.counts?.loans||0}개`);
   };
 }
 function forceVersion473(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 최근 활동은 실제 사용자 입력·수정·삭제만 기록하고, 생활비 상세에서 소득을 제외하며, 카드별 월 실적 목표·달성여부·추가 필요금액을 표시합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 최근 활동은 실제 사용자 입력·수정·삭제만 기록하고, 생활비 상세에서 소득을 제외하며, 카드별 월 실적 목표·달성여부·추가 필요금액을 표시합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 forceVersion473();
@@ -457,13 +457,13 @@ window.addEventListener('load',()=>setTimeout(()=>{ensureCardPerformanceTargetFi
 
   // 모든 과거 버전 강제표시 함수가 남아 있어도 최종 화면은 항상 47.3으로 통일합니다.
   function forceVersion473Final(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){
       const p=box.querySelector('p'),b=box.querySelector('.badge');
-      if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 최근 저장내용은 Firebase 최신자료를 기준으로 표시하고, 실제 사용자 작업이 생기면 입력·수정·삭제 내역을 기기간 동일하게 기록합니다. 생활비 소득 제외와 카드 실적 목표는 남은 고정지출 반영 후 기준으로 추가 사용 필요금액을 표시합니다.';
-      if(b)b.textContent='현재 버전 48.52차';
+      if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 최근 저장내용은 Firebase 최신자료를 기준으로 표시하고, 실제 사용자 작업이 생기면 입력·수정·삭제 내역을 기기간 동일하게 기록합니다. 생활비 소득 제외와 카드 실적 목표는 남은 고정지출 반영 후 기준으로 추가 사용 필요금액을 표시합니다.';
+      if(b)b.textContent='현재 버전 49차';
     }
   }
   forceVersion473=forceVersion473Final;
@@ -999,13 +999,13 @@ try{
 
 // 47.16차 버전/백업/PWA 표시 최종 통일
 function forceVersion475(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. Firebase 최신자료를 단일 기준으로 사용하고, PC·모바일의 변경사항은 전체자료 덮어쓰기가 아니라 최신 서버자료에 변경분만 병합 저장하여 삭제·수정 롤백을 방지합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. Firebase 최신자료를 단일 기준으로 사용하고, PC·모바일의 변경사항은 전체자료 덮어쓰기가 아니라 최신 서버자료에 변경분만 병합 저장하여 삭제·수정 롤백을 방지합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
   const settingsText=document.getElementById('firebaseSettingsText');
   if(settingsText&&currentFirebaseUser)settingsText.textContent=`${currentFirebaseUser.email} 계정의 Firebase 최신자료를 단일 기준으로 자동 저장·동기화 중입니다.`;
@@ -1142,13 +1142,13 @@ renderBudget=function(){
 
 // 버전 표시 최종 고정
 function forceVersion477(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 남은 예산은 일 선택 여부와 상관없이 선택한 월 전체의 생활비·고정저축을 기준으로 계산하며, 상단 카드와 상세·예산 탭이 같은 월 기준 금액을 표시합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 남은 예산은 일 선택 여부와 상관없이 선택한 월 전체의 생활비·고정저축을 기준으로 계산하며, 상단 카드와 상세·예산 탭이 같은 월 기준 금액을 표시합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 if(typeof buildBackup27==='function'){
@@ -1484,13 +1484,13 @@ budgetUsageTable412=function(rows){
 
 // 47.8 최종 버전 표기
 function forceVersion478(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML="<b>가계부 48.52차</b>가 적용되어 있습니다. Firebase 저장 대기열과 상태표시를 하나로 통일하고, 받은 돈 부분입금에서 ‘처음 금액’은 보존한 채 현재 받을 돈 총액만 조정할 수 있습니다.";
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML="<b>가계부 49차</b>가 적용되어 있습니다. Firebase 저장 대기열과 상태표시를 하나로 통일하고, 받은 돈 부분입금에서 ‘처음 금액’은 보존한 채 현재 받을 돈 총액만 조정할 수 있습니다.";
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 if(typeof buildBackup27==='function'){
@@ -1576,13 +1576,13 @@ if(typeof applyCloudMaster458==='function'){
 }
 
 function forceVersion4710(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 목적자금 자동 받을 돈의 처음 금액을 보존하고, All에서 입금액을 수정하면 연결된 실수령액과 남은 받을 돈을 함께 재계산합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 목적자금 자동 받을 돈의 처음 금액을 보존하고, All에서 입금액을 수정하면 연결된 실수령액과 남은 받을 돈을 함께 재계산합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 if(typeof buildBackup27==='function'){
@@ -1747,13 +1747,13 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   }
 
   function forceVersion4711(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){
       const p=box.querySelector('p'),b=box.querySelector('.badge');
-      if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 목적자금 자동 받을 돈의 총 받을 돈은 입금액 수정으로 줄어들지 않으며, 2026-08 데이트비 오류값을 원금 173,529원·실수령 156,487원·생활비 부담 17,042원으로 복구합니다.';
-      if(b)b.textContent='현재 버전 48.52차';
+      if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 목적자금 자동 받을 돈의 총 받을 돈은 입금액 수정으로 줄어들지 않으며, 2026-08 데이트비 오류값을 원금 173,529원·실수령 156,487원·생활비 부담 17,042원으로 복구합니다.';
+      if(b)b.textContent='현재 버전 49차';
     }
   }
   if(typeof buildBackup27==='function'){
@@ -2024,13 +2024,13 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   }
 
   function forceVersion4712(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){
       const p=box.querySelector('p'),b=box.querySelector('.badge');
-      if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 동일한 자료의 중복 저장 요청을 제거하고 Firebase 저장 대기열을 하나로 통합해 저장 중 고착·연속 저장 실패를 방지합니다.';
-      if(b)b.textContent='현재 버전 48.52차';
+      if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 동일한 자료의 중복 저장 요청을 제거하고 Firebase 저장 대기열을 하나로 통합해 저장 중 고착·연속 저장 실패를 방지합니다.';
+      if(b)b.textContent='현재 버전 49차';
     }
   }
   if(typeof buildBackup27==='function'){
@@ -2061,7 +2061,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [161] v4716-loan-repayment-script ---- */
 (()=>{
-  const VERSION4716='48.52';
+  const VERSION4716='49';
 
   function loanById4716(id){
     return (state.loans||[]).find(item=>item.id===id);
@@ -2432,7 +2432,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [162] v4717-loan-fully-repaid-close-script ---- */
 (()=>{
-  const VERSION4717='48.52';
+  const VERSION4717='49';
 
   function principalRepayments4717(loanId){
     if(typeof repaymentFlows4716==='function')return repaymentFlows4716(loanId);
@@ -2563,7 +2563,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [163] v4718-completed-loan-section-script ---- */
 (()=>{
-  const VERSION4718='48.52';
+  const VERSION4718='49';
 
   function principalRepayments4718(loanId){
     if(typeof repaymentFlows4716==='function')return repaymentFlows4716(loanId);
@@ -2652,7 +2652,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [164] v4720-recurring-archive-current-month-consistency-script ---- */
 (()=>{
-  const VERSION4720='48.52';
+  const VERSION4720='49';
 
   // '이번 달까지 내역 유지'로 보관한 고정항목은 반복 정의가 삭제되어도
   // 해당 월의 납부·입금 확인 목록에는 계속 보여야 합니다.
@@ -2810,7 +2810,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [165] v4722-archived-recurring-account-history-version-script ---- */
 (()=>{
-  const VERSION4722='48.52';
+  const VERSION4722='49';
 
   function archivedSettledFlow4721(flow){
     return Boolean(
@@ -2937,7 +2937,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [166] v4723-multi-card-reimbursement-script ---- */
 (()=>{
-  const VERSION4723='48.52';
+  const VERSION4723='49';
 
   function purchaseFor4723(purchaseOrId){
     return typeof purchaseOrId==='string'
@@ -3621,7 +3621,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [167] v4724-cashflow-reimbursement-script ---- */
 (()=>{
-  const VERSION4724='48.52';
+  const VERSION4724='49';
 
   function money4724(value){
     const n=typeof parseMoney==='function'?parseMoney(value??0):Number(String(value??'').replace(/[^0-9.-]/g,''));
@@ -4016,7 +4016,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [168] v4725-statement-discount-script ---- */
 (()=>{
   'use strict';
-  const VERSION4725='48.52';
+  const VERSION4725='49';
 
   function scheduleBase4725(schedule){
     return Math.max(0,Number(schedule?.statementBaseAmount4725??schedule?.amount??0)||0);
@@ -4351,7 +4351,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [169] v4726-discount-budget-compare-script ---- */
 (()=>{
   'use strict';
-  const VERSION4726='48.52';
+  const VERSION4726='49';
 
   function rawScheduleDiscount4726(schedule){
     if(!schedule)return 0;
@@ -4645,7 +4645,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [170] v4727-fixed-recurring-completed-date-unify ---- */
 (()=>{
   'use strict';
-  const VERSION4727='48.52';
+  const VERSION4727='49';
 
   // '오늘 완료한 고정항목'은 실제 승인/입출금일이 아니라
   // 사용자가 승인 확인·납부 확인·입금 확인으로 완료 처리한 날짜를 기준으로 합니다.
@@ -4724,7 +4724,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [171] v4729-debt-uncollectible-script ---- */
 (()=>{
   'use strict';
-  const VERSION4729='48.52';
+  const VERSION4729='49';
 
   function ensureUncollectibleModal4729(){
     if(document.getElementById('debtUncollectibleModal4729'))return;
@@ -4952,7 +4952,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [172] v4730-purpose-safe-month-exclude ---- */
 /* ===== 47.33차: 목적자금 안전 삭제 / 이번 달 제외 / 앞으로 사용 종료 ===== */
 (function(){
-  const VERSION4730='48.52';
+  const VERSION4730='49';
   const key4730=(fundId,month)=>`${fundId}|${month}`;
   const num4730=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
 
@@ -5288,7 +5288,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [173] v4731-budget-close-adjustments ---- */
 (()=>{
-  const VERSION4731='48.52';
+  const VERSION4731='49';
 
   function clone4731(value){try{return JSON.parse(JSON.stringify(value));}catch(_){return value}}
   function ensureBudgetAdjustments4731(){
@@ -5576,7 +5576,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [174] v4734-auto-funding-script ---- */
 (()=>{
   'use strict';
-  const VERSION4734='48.52';
+  const VERSION4734='49';
   const AUTO_DESC4734='자동 이체예정 · 예정출금 보충';
 
   function ensureAutoFundingState4734(target=state){
@@ -5864,7 +5864,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [175] v4738-fixed-savings-transfer-reminder ---- */
 // ===== 47.38차: 고정저축도 상단 이체 알림에 포함 =====
 (function(){
-  const VERSION4738='48.52';
+  const VERSION4738='49';
 
   // 47.37의 title 감시자가 47.37로 되돌리지 못하도록 title 노드를 다시 교체합니다.
   const title4738=document.querySelector('title');
@@ -6159,7 +6159,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [176] v4739-carryover-detail-fix ---- */
 // ===== 47.42차: 마감 후 추가 이월 상세 합계/문구 수정 =====
 (function(){
-  const VERSION4739='48.52';
+  const VERSION4739='49';
 
   // 이전 버전의 title 감시자가 되돌리지 못하도록 title 노드를 다시 교체합니다.
   const oldTitle4739=document.querySelector('title');
@@ -6281,7 +6281,7 @@ function runQuickMenuAction4741(action){
 /* ---- [179] v4747-future-income-autofunding-version-script ---- */
 (()=>{
   'use strict';
-  const VERSION4747='48.52';
+  const VERSION4747='49';
   const CURRENT4747=()=>currentMonth();
   let syncQueued4747=false;
 
@@ -6484,7 +6484,7 @@ function runQuickMenuAction4741(action){
 /* ===== 47.76차: 복합결제(상품권+카드+통장) ===== */
 (()=>{
   'use strict';
-  const VERSION4752='48.52';
+  const VERSION4752='49';
   const GIFT4752='__giftcard__';
   const PREFIX4752='split4752:';
 
@@ -6787,7 +6787,7 @@ function runQuickMenuAction4741(action){
 /* ===== 47.76차: 상품권 종류별 지갑 관리 ===== */
 (()=>{
   'use strict';
-  const VERSION4753='48.52';
+  const VERSION4753='49';
   const BASE_GIFT4753='__giftcard__';
   const PREFIX_GIFT4753='__giftcard__:';
   const LEGACY_ID4753='legacy4753';
@@ -7060,7 +7060,7 @@ function runQuickMenuAction4741(action){
 /* ---- [182] v4755-auto-funding-completed-dedupe ---- */
 (()=>{
   'use strict';
-  const VERSION4755='48.52';
+  const VERSION4755='49';
 
   function isAuto4755(flow){
     return !!(flow&&flow.plannedTopup&&flow.autoFunding4734);
@@ -7184,7 +7184,7 @@ function runQuickMenuAction4741(action){
 
 /* ---- [183] v4758-recurring-monthly-status-groups-script ---- */
 (()=>{
-  const VERSION4758='48.52';
+  const VERSION4758='49';
 
   function recurringRowGroup4758(row){
     if(row.querySelector('.badge.transfer'))return 'savings';
@@ -7276,7 +7276,7 @@ function runQuickMenuAction4741(action){
 /* ---- [184] v4760-receivable-undo-card-cancel-script ---- */
 (()=>{
   'use strict';
-  const VERSION4760='48.52';
+  const VERSION4760='49';
   const CANCEL_PREFIX4760='cardcancel4760:';
 
   function ensure4760(target=state){
@@ -7685,7 +7685,7 @@ function runQuickMenuAction4741(action){
 /* ---- [186] v4762-receipt-undo-script ---- */
 (()=>{
   'use strict';
-  const VERSION4762='48.52';
+  const VERSION4762='49';
 
   window.undoDebtReceipt4762=function(debtId){
     const debt=(state.debts||[]).find(row=>row.id===debtId);
@@ -7752,10 +7752,10 @@ function runQuickMenuAction4741(action){
   if(debtList4762)new MutationObserver(()=>ensureReceiptUndoButtons4762()).observe(debtList4762,{childList:true,subtree:true});
 
   function forceVersion4762(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
-    if(box){const badge=box.querySelector('.badge');if(badge)badge.textContent='현재 버전 48.52차';}
+    if(box){const badge=box.querySelector('.badge');if(badge)badge.textContent='현재 버전 49차';}
   }
   forceVersion4762();
   try{renderDebts();ensureReceiptUndoButtons4762();}catch(error){console.warn('47.67 받을 돈 받음 취소 초기화 오류',error)}
@@ -7767,7 +7767,7 @@ function runQuickMenuAction4741(action){
 /* ---- [187] v4764-card-cancel-linked-receivable-script ---- */
 (()=>{
   'use strict';
-  const VERSION4764='48.52';
+  const VERSION4764='49';
 
   function linkedDebts4764(purchase){
     if(!purchase)return [];
@@ -7991,7 +7991,7 @@ function runQuickMenuAction4741(action){
 /* ---- [188] v4766-table-purpose-skip-script ---- */
 (()=>{
   'use strict';
-  const VERSION4766='48.52';
+  const VERSION4766='49';
 
   // 목적자금 월 제외 기능은 기존 47.30 안전처리 로직을 그대로 사용하되,
   // 삭제 메뉴 안에 숨기지 않고 월별 실제충전 영역에 바로 노출합니다.
@@ -8026,7 +8026,7 @@ function runQuickMenuAction4741(action){
 /* ---- [189] v4768-final-card-cancel-budget-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4768='48.52';
+  const VERSION4768='49';
 
   function hasCardCancel4768(purchase){
     if(!purchase?.id)return false;
@@ -8098,7 +8098,7 @@ function runQuickMenuAction4741(action){
 /* ---- [190] v4769-card-cancel-budget-hard-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4769='48.52';
+  const VERSION4769='49';
 
   function cancelRows4769(purchase){
     if(!purchase?.id||!Array.isArray(state.cardCancellations4760))return [];
@@ -8210,7 +8210,7 @@ function runQuickMenuAction4741(action){
 /* ---- [191] v4770-card-cancel-budget-impact-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4770='48.52';
+  const VERSION4770='49';
   let repairing4770=false;
 
   function cancelRows4770(purchase){
@@ -8386,7 +8386,7 @@ function runQuickMenuAction4741(action){
 /* ---- [192] v4777-card-cancel-cash-refund-script ---- */
 (()=>{
   'use strict';
-  const VERSION4777='48.52';
+  const VERSION4777='49';
   const FLOW_PREFIX4777='cardrefund4777:';
 
   function cancelById4777(id){return (state.cardCancellations4760||[]).find(row=>row?.id===id)||null}
@@ -8603,10 +8603,10 @@ function runQuickMenuAction4741(action){
   }
 
   function forceVersion4777(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
-    if(box){const p=box.querySelector('p'),badge=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드 결제취소 환불 방식을 카드대금 차감 또는 통장 현금환급으로 나눠 처리할 수 있습니다.';if(badge)badge.textContent='현재 버전 48.52차';}
+    if(box){const p=box.querySelector('p'),badge=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드 결제취소 환불 방식을 카드대금 차감 또는 통장 현금환급으로 나눠 처리할 수 있습니다.';if(badge)badge.textContent='현재 버전 49차';}
   }
   forceVersion4777();
   window.addEventListener('pageshow',()=>{syncCashRefundFlows4777();forceVersion4777();});
@@ -8844,12 +8844,12 @@ function runQuickMenuAction4741(action){
   };
   // 기존 월/일 표시를 바꾸는 이전 타이머가 있어도 화면에 표시되는 버전을 고정합니다.
   function forceVersion4778(){
-    if(document.title!=='가계부 48.52차')document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>{if(el.textContent!=='48.52차')el.textContent='48.52차'});
+    if(document.title!=='가계부 49차')document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>{if(el.textContent!=='49차')el.textContent='49차'});
     const box=[...document.querySelectorAll('#settings .settings-box')].find(el=>el.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){const p=box.querySelector('p'),badge=box.querySelector('.badge');
-      if(p&&!p.textContent.includes('카드취소 수정'))p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드취소 수정, 카드대금 차감·통장 현금환급, 고정항목 종료월 표시를 지원합니다.';
-      if(badge&&badge.textContent!=='현재 버전 48.52차')badge.textContent='현재 버전 48.52차';
+      if(p&&!p.textContent.includes('카드취소 수정'))p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드취소 수정, 카드대금 차감·통장 현금환급, 고정항목 종료월 표시를 지원합니다.';
+      if(badge&&badge.textContent!=='현재 버전 49차')badge.textContent='현재 버전 49차';
     }
   }
   forceVersion4778();window.addEventListener('pageshow',forceVersion4778);
@@ -8860,7 +8860,7 @@ function runQuickMenuAction4741(action){
 /* ---- [194] v4780-card-due-source-script ---- */
 (()=>{
   'use strict';
-  const VERSION4780='48.52';
+  const VERSION4780='49';
   const id4780='cardDueSourcesModal4780';
   const $4780=id=>document.getElementById(id);
   const esc4780=value=>typeof esc==='function'?esc(String(value??'')):String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9000,12 +9000,12 @@ function runQuickMenuAction4741(action){
     renderCardPaymentReminder448=function(){const result=before.apply(this,arguments);attachButtons4780();return result;};
   }
   function forceVersion4780(){
-    if(document.title!=='가계부 48.52차')document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>{if(el.textContent!=='48.52차')el.textContent='48.52차';});
+    if(document.title!=='가계부 49차')document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>{if(el.textContent!=='49차')el.textContent='49차';});
     const box=[...document.querySelectorAll('#settings .settings-box')].find(el=>el.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){const p=box.querySelector('p'),badge=box.querySelector('.badge');
-      if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 첫 화면 로딩과 화면 다시 그리기를 빠르게 하는 성능 개선이 적용되어 화면 전체 다시 그리기는 약 8배, 첫 화면은 약 3배 빨라졌습니다. 계산 결과와 저장 방식은 이전과 같습니다.';
-      if(badge)badge.textContent='현재 버전 48.52차';
+      if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 첫 화면 로딩과 화면 다시 그리기를 빠르게 하는 성능 개선이 적용되어 화면 전체 다시 그리기는 약 8배, 첫 화면은 약 3배 빨라졌습니다. 계산 결과와 저장 방식은 이전과 같습니다.';
+      if(badge)badge.textContent='현재 버전 49차';
     }
   }
   forceVersion4780();
@@ -9603,10 +9603,10 @@ function runQuickMenuAction4741(action){
     return statusBefore485(mode,title,subtitle);
   };
   function version484(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')].find(el=>el.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
-    const badge=box?.querySelector('.badge');if(badge)badge.textContent='현재 버전 48.52차';
+    const badge=box?.querySelector('.badge');if(badge)badge.textContent='현재 버전 49차';
   }
   version484();
   window.addEventListener('pageshow',version484);

@@ -279,7 +279,7 @@
 /* ---- [134] v4728-external-deposit-no-counterparty-script ---- */
 // ===== 47.33차: 통장 입금(소득 제외) 외부입금 · 상대계좌 없음 =====
 (()=>{
-  const VERSION4728='48.52';
+  const VERSION4728='49';
   const EXTERNAL4728='external';
 
   function isExternalDeposit4728(flow){
@@ -436,7 +436,7 @@
 /* ---- [135] v4733-carryover-in-budget-detail ---- */
 // ===== 47.33차: 전월 이월 출처를 기존 '월 예산 상세' 안에서 바로 표시 =====
 (function(){
-  const VERSION4733='48.52';
+  const VERSION4733='49';
 
   function carryoverRows4733(month){
     const closingRows=[];
@@ -561,7 +561,7 @@
 /* ---- [136] v4743-fast-boot-and-pc-quick-menu ---- */
 // ===== 47.45차: PC 모바일 메뉴 통일 + 초기 중복 전체렌더 방지 =====
 (function(){
-  const VERSION4743='48.52';
+  const VERSION4743='49';
 
   if(typeof safeFinalRender407==='function'&&!safeFinalRender407.__v4743){
     const safeFinalRenderBefore4743=safeFinalRender407;
@@ -602,7 +602,7 @@
 /* ---- [137] v4746-future-balance-fixed-transfer-script ---- */
 (()=>{
   'use strict';
-  const VERSION4746='48.52';
+  const VERSION4746='49';
   const CURRENT_MONTH4746=()=>currentMonth();
   let futureProjectionCache4746=new Map();
 
@@ -1077,7 +1077,7 @@
 
 /* ---- [139] app-version-4749-single-source ---- */
 (()=>{
-  const APP_VERSION='48.52';
+  const APP_VERSION='49';
   const title=document.querySelector('title');
   if(title){
     const fresh=document.createElement('title');
@@ -1165,7 +1165,7 @@
 
   // 버전 표시는 한 값으로 고정
   function forceVersion4750(){
-    const version='48.52';
+    const version='49';
     const target=`가계부 ${version}차`;
     if(document.title!==target)document.title=target;
     document.querySelectorAll('.version-pill').forEach(el=>el.textContent=`${version}차`);

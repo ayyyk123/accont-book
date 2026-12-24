@@ -244,7 +244,7 @@ const renderAccountsBefore445=renderAccounts;
 renderAccounts=function(){const result=renderAccountsBefore445();ensureTemporaryAccountOption445();renderTemporaryAccountCard445();return result};
 const saveStateBefore445=saveState;
 saveState=function(){const result=saveStateBefore445();try{renderTemporaryAccountCard445();if(document.getElementById('temporaryHistoryModal445')?.open)renderTemporaryHistory445()}catch(error){console.warn('44.7 임시계정 화면 갱신 오류',error)}return result};
-function forceVersion445(){document.title='가계부 48.52차';document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');if(box){const paragraph=box.querySelector('p'),badge=box.querySelector('.badge');if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 임시계정으로 원인 미확인 통장 차액을 보관할 수 있고, 통장 거래내역의 카드값은 카드별 결제일 합계 1건으로 표시되며 눌러 세부내역을 확인할 수 있습니다.';if(badge)badge.textContent='현재 버전 48.52차'}}
+function forceVersion445(){document.title='가계부 49차';document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');if(box){const paragraph=box.querySelector('p'),badge=box.querySelector('.badge');if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 임시계정으로 원인 미확인 통장 차액을 보관할 수 있고, 통장 거래내역의 카드값은 카드별 결제일 합계 1건으로 표시되며 눌러 세부내역을 확인할 수 있습니다.';if(badge)badge.textContent='현재 버전 49차'}}
 ensureTemporaryAccountOption445();forceVersion445();
 window.addEventListener('load',()=>setTimeout(()=>{ensureTemporaryAccountOption445();renderTemporaryAccountCard445();forceVersion445()},0));
 [100,500,1200,3000,7000].forEach(delay=>setTimeout(()=>{forceVersion445();renderTemporaryAccountCard445()},delay));
@@ -308,15 +308,15 @@ installAccountHistorySort421=function(){
 };
 
 function forceVersion446(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 임시계정과 카드값 결제일 합계 표시를 유지하면서, 카드값 합계행도 일반 거래와 동일하게 날짜순으로 정렬됩니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 임시계정과 카드값 결제일 합계 표시를 유지하면서, 카드값 합계행도 일반 거래와 동일하게 날짜순으로 정렬됩니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 forceVersion446();
@@ -424,15 +424,15 @@ window.addEventListener('pageshow',refreshTemporaryUI447);
 [0,300,1000,2500,6000].forEach(delay=>setTimeout(refreshTemporaryUI447,delay));
 
 function forceVersion447(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 모바일 PWA에서도 임시계정 거래 표식과 잔액을 동일하게 복원·계산하며, 클라우드 반영 직후 임시계정 잔액을 다시 계산합니다. 카드값 결제일 합계/세부내역 및 날짜정렬 기능은 그대로 유지됩니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 모바일 PWA에서도 임시계정 거래 표식과 잔액을 동일하게 복원·계산하며, 클라우드 반영 직후 임시계정 잔액을 다시 계산합니다. 카드값 결제일 합계/세부내역 및 날짜정렬 기능은 그대로 유지됩니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 repairTemporaryState447();
@@ -618,15 +618,15 @@ window.addEventListener('load',()=>scheduleCardPaymentReminder448(0));
 [0,300,1000,2500,6000].forEach(delay=>setTimeout(()=>scheduleCardPaymentReminder448(0),delay));
 
 function forceVersion448(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드 결제일 당일에는 상단에 “오늘 카드값 나가는 날” 알림이 표시되고, 납부 미확인 상태라면 결제일 이후에도 출금 확인 알림이 유지됩니다. 임시계정과 카드값 통합·세부내역·날짜정렬·모바일 잔액 동기화 기능은 그대로 유지됩니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드 결제일 당일에는 상단에 “오늘 카드값 나가는 날” 알림이 표시되고, 납부 미확인 상태라면 결제일 이후에도 출금 확인 알림이 유지됩니다. 임시계정과 카드값 통합·세부내역·날짜정렬·모바일 잔액 동기화 기능은 그대로 유지됩니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -835,13 +835,13 @@ if(typeof renderCardPaymentReminder448==='function'&&!renderCardPaymentReminder4
 
 // 44.8에서 이전 버전 표시 함수가 뒤늦게 실행되던 문제까지 이번 버전에서 고정합니다.
 function forceVersion449(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 받을 돈·줄 돈 항목을 누르면 발생 근거와 분할 입금·상환 내역을 볼 수 있고, 목적자금에서 생긴 받을 돈은 목적자금 이름을 눌러 해당 사용내역까지 이어서 확인할 수 있습니다. 상단 이체·고정항목·카드값 알림 박스는 전체 접기·펴기를 지원하며 접힌 상태에서도 건수가 보입니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 받을 돈·줄 돈 항목을 누르면 발생 근거와 분할 입금·상환 내역을 볼 수 있고, 목적자금에서 생긴 받을 돈은 목적자금 이름을 눌러 해당 사용내역까지 이어서 확인할 수 있습니다. 상단 이체·고정항목·카드값 알림 박스는 전체 접기·펴기를 지원하며 접힌 상태에서도 건수가 보입니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -1052,13 +1052,13 @@ openDebtPurposeUsage449=function(fundId,month){
 };
 
 function forceVersion450(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 예정소득·카드값·고정항목·이체 알림의 건수와 접기/펴기 버튼 위치를 한 줄로 통일하고, 예정소득에도 접기/펴기를 추가했습니다. 받을 돈 상세의 목적자금 이름을 누르면 연결된 목적자금 실제 사용내역을 직접 조회합니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 예정소득·카드값·고정항목·이체 알림의 건수와 접기/펴기 버튼 위치를 한 줄로 통일하고, 예정소득에도 접기/펴기를 추가했습니다. 받을 돈 상세의 목적자금 이름을 누르면 연결된 목적자금 실제 사용내역을 직접 조회합니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -1229,13 +1229,13 @@ function refreshAllReminderSummaries451(){
 });
 
 function forceVersion451(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 예정소득·카드값·고정수입/지출·이체 알림 모두 헤더에 건수와 합계금액을 함께 표시하고, 건수·금액 배지와 접기/펼치기 버튼을 오른쪽 한 줄에 고정했습니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 예정소득·카드값·고정수입/지출·이체 알림 모두 헤더에 건수와 합계금액을 함께 표시하고, 건수·금액 배지와 접기/펼치기 버튼을 오른쪽 한 줄에 고정했습니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -1343,15 +1343,15 @@ window.addEventListener('load',()=>setTimeout(()=>{try{refreshAllReminderSummari
   });
 
   function forceVersion452(){
-    document.title='가계부 48.52차';
-    document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+    document.title='가계부 49차';
+    document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
     const box=[...document.querySelectorAll('#settings .settings-box')]
       .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
     if(box){
       const paragraph=box.querySelector('p');
       const badge=box.querySelector('.badge');
-      if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 접기/펴기 전용 버튼을 없애고 제목과 제목 옆 빈 공간을 눌러 접고 펼치도록 PC·모바일 조작 방식을 통일했습니다. 기존 기능과 계산 방식은 그대로 유지됩니다.';
-      if(badge)badge.textContent='현재 버전 48.52차';
+      if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 접기/펴기 전용 버튼을 없애고 제목과 제목 옆 빈 공간을 눌러 접고 펼치도록 PC·모바일 조작 방식을 통일했습니다. 기존 기능과 계산 방식은 그대로 유지됩니다.';
+      if(badge)badge.textContent='현재 버전 49차';
     }
   }
 
@@ -1447,14 +1447,14 @@ function repairTodayManualTransfer453(){
 }
 
 function forceVersion453(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 수기 이체예정을 완료할 때 실제 이체금액과 날짜를 확인·수정할 수 있고, 완료 후 통장 거래내역에서 금액을 수정해도 이체예정 출신·완료상태·완료일이 유지됩니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 수기 이체예정을 완료할 때 실제 이체금액과 날짜를 확인·수정할 수 있고, 완료 후 통장 거래내역에서 금액을 수정해도 이체예정 출신·완료상태·완료일이 유지됩니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -1743,21 +1743,21 @@ const downloadBefore454=download;
 download=function(filename,...args){
   let next=String(filename||'');
   if(/^가계부_[0-9]+(?:\.[0-9]+)?차_.*백업/i.test(next)){
-    next=next.replace(/^가계부_[0-9]+(?:\.[0-9]+)?차_/,'가계부_48.52차_');
+    next=next.replace(/^가계부_[0-9]+(?:\.[0-9]+)?차_/,'가계부_49차_');
   }
   return downloadBefore454(next,...args);
 };
 
 // 화면/PWA에 남아 있던 과거 버전 표시도 최종 현재 차수로 고정
 function forceVersion454(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 45.4차에서 서로 다른 버전 표시 감시가 충돌해 화면이 느려질 수 있던 문제를 제거했고, 결제수단 변경·투자금 반환·백업 버전 기능은 그대로 유지됩니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 45.4차에서 서로 다른 버전 표시 감시가 충돌해 화면이 느려질 수 있던 문제를 제거했고, 결제수단 변경·투자금 반환·백업 버전 기능은 그대로 유지됩니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 forceVersion454();

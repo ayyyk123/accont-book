@@ -508,13 +508,13 @@ installSyncSafetyBox411=function(){
 };
 
 function forceVersion458(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 로그인 상태에서는 로컬 자료 비교 없이 Firebase의 최신 저장본을 기준으로 자동 불러오기·자동 동기화합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 로그인 상태에서는 로컬 자료 비교 없이 Firebase의 최신 저장본을 기준으로 자동 불러오기·자동 동기화합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
   installSyncSafetyBox411();
 }
@@ -782,14 +782,14 @@ processCloudMasterSnapshot458=async function(data){
 // 앱 시작 후 최초 클라우드 반영은 기존 45.8 방식 그대로 유지합니다.
 // 이후 사용자가 실제로 수정한 순간부터만 위 저장 보호가 동작합니다.
 function forceVersion460(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드·통장 등 수정 직후 저장 전의 이전 클라우드 스냅샷이 수정값을 되돌리지 않도록 저장 대기/저장 중 원격 롤백을 차단합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드·통장 등 수정 직후 저장 전의 이전 클라우드 스냅샷이 수정값을 되돌리지 않도록 저장 대기/저장 중 원격 롤백을 차단합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 
@@ -1059,14 +1059,14 @@ saveState=function(...args){
 };
 
 function forceVersion461(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 상단에 실제 클라우드 기준 저장시각과 최근 입력·수정 거래를 따로 표시하여 저장 여부를 헷갈리지 않게 확인할 수 있습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 상단에 실제 클라우드 기준 저장시각과 최근 입력·수정 거래를 따로 표시하여 저장 여부를 헷갈리지 않게 확인할 수 있습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 
@@ -1173,14 +1173,14 @@ cloudMasterServerGet458=async function(ref){
 };
 
 function forceVersion462(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 최근 입력·수정·삭제 내역도 클라우드 메타데이터로 함께 저장하여 PC와 모바일에서 동일한 최근 활동을 표시합니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 최근 입력·수정·삭제 내역도 클라우드 메타데이터로 함께 저장하여 PC와 모바일에서 동일한 최근 활동을 표시합니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 
@@ -1342,14 +1342,14 @@ setTimeout(()=>{
 },0);
 
 function forceVersion463(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 투자 목록은 현재 투자금과 현재 상태만 표시하고, 거래내역 팝업에서는 누적 투자금·누적 회수금·현재 투자금을 함께 확인합니다. 회수 완료 뒤 새 투자금이 다시 들어오면 자동으로 진행 중 상태로 돌아갑니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 투자 목록은 현재 투자금과 현재 상태만 표시하고, 거래내역 팝업에서는 누적 투자금·누적 회수금·현재 투자금을 함께 확인합니다. 회수 완료 뒤 새 투자금이 다시 들어오면 자동으로 진행 중 상태로 돌아갑니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 forceVersion463();
@@ -1494,13 +1494,13 @@ document.getElementById('cardPerformanceCurrent464')?.addEventListener('click',(
 ['recurringType','recurringPaymentMethod'].forEach(id=>document.getElementById(id)?.addEventListener('change',()=>updateRecurringPaymentUI()));
 
 function forceVersion464(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드값 메뉴에서 카드별 현재 실적과 실적 반영 고정지출 포함 후 예상 실적을 확인할 수 있고, 카드 연결 고정지출마다 실적 반영 여부를 선택할 수 있습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드값 메뉴에서 카드별 현재 실적과 실적 반영 고정지출 포함 후 예상 실적을 확인할 수 있고, 카드 연결 고정지출마다 실적 반영 여부를 선택할 수 있습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 const buildBackupBefore464=buildBackup27;
@@ -1737,14 +1737,14 @@ saveState=function(){
 
 // 현재 버전 표시와 백업 파일명을 47.16차로 통일합니다.
 function forceVersion465(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p');
     const b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드 대신 결제에서 카드 사용금액과 받을 돈이 다를 때 차액을 이번 달 예산에 반영할지 거래별로 선택할 수 있습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드 대신 결제에서 카드 사용금액과 받을 돈이 다를 때 차액을 이번 달 예산에 반영할지 거래별로 선택할 수 있습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 forceVersion465();

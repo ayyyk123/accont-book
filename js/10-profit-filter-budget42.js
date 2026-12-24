@@ -21,17 +21,17 @@ investmentRealizedProfit388=function(item,excludeFlowId=''){
 };
 
 function forceVersion410(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
   if(versionBox){
     const paragraph=versionBox.querySelector('p');
     const badge=versionBox.querySelector('.badge');
     if(paragraph){
-      paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 투자원가의 확정손익 반영과 고정항목 실제 처리일 반영을 수정했습니다.';
+      paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 투자원가의 확정손익 반영과 고정항목 실제 처리일 반영을 수정했습니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -76,14 +76,14 @@ setTimeout(()=>{
 // ===== 42차: 고정항목 과거상태 보존 + All 확인상태 + 최신자료 보호 =====
 
 function forceVersion411(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const versionBox=[...document.querySelectorAll('.settings-box')].find(box=>box.textContent.includes('현재 앱 버전'));
   if(versionBox){
     const paragraph=versionBox.querySelector('p');
     const badge=versionBox.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -579,14 +579,14 @@ const renderBudgetBefore412=renderBudget;
 renderBudget=function(){const result=renderBudgetBefore412();installBudgetDetailClicks412();return result};
 
 function forceVersion412(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 const buildBackupBefore412=buildBackup27;
@@ -783,14 +783,14 @@ const renderSelectorsBefore413=renderSelectors;
 renderSelectors=function(){const result=renderSelectorsBefore413();updatePurposeDetailFilter413();return result};
 
 function forceVersion413(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 const buildBackupBefore413=buildBackup27;
@@ -1320,15 +1320,15 @@ renderSelectors=function(){
   return result;
 };
 function forceVersion414(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(element=>element.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')]
     .find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const paragraph=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(paragraph)paragraph.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(paragraph)paragraph.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 대여금은 통장·받을 돈에는 반영하고 생활비·소비통계에서는 제외하며, All 월 총내역의 중복 거래입력 버튼을 정리했습니다.';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 const buildBackupBefore414=buildBackup27;

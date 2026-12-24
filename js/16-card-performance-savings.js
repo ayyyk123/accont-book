@@ -138,13 +138,13 @@ if(typeof buildBackup27==='function'){
 }
 
 function forceVersion468(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 일반 카드지출을 입력·수정할 때 카드 실적 포함 여부를 거래별로 선택할 수 있으며 새 거래는 기본 포함입니다. 기존 일반 카드지출도 기본 포함으로 유지됩니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 일반 카드지출을 입력·수정할 때 카드 실적 포함 여부를 거래별로 선택할 수 있으며 새 거래는 기본 포함입니다. 기존 일반 카드지출도 기본 포함으로 유지됩니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 // 앞선 차수의 예약된 버전 표시도 46.8로 통일합니다.
@@ -311,13 +311,13 @@ if(typeof buildBackup27==='function'){
   };
 }
 function forceVersion469(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드 연결 고정지출의 실적 반영 여부를 수정하면 수정한 달부터 앞으로 적용되고, 이전 월 실적은 당시 설정 그대로 유지됩니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드 연결 고정지출의 실적 반영 여부를 수정하면 수정한 달부터 앞으로 적용되고, 이전 월 실적은 당시 설정 그대로 유지됩니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 // 과거 버전 강제표시 함수와 감시가 46.9만 가리키도록 통일합니다.
@@ -489,13 +489,13 @@ if(typeof buildBackup27==='function'){
   };
 }
 function forceVersion470(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드별 실적현황에서 현재 실적·남은 실적반영 고정지출·반영 후 예상 금액을 누르면 인정 내역이 펼쳐지고, 다시 누르면 접힙니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드별 실적현황에서 현재 실적·남은 실적반영 고정지출·반영 후 예상 금액을 누르면 인정 내역이 펼쳐지고, 다시 누르면 접힙니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 try{forceVersion454=forceVersion470}catch(_){ }
@@ -646,13 +646,13 @@ if(typeof buildBackup27==='function'){
   };
 }
 function forceVersion471(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 카드 고정지출에서 실제 청구금액과 카드 실적 인정금액을 따로 관리할 수 있고, 승인 확인 시 이번 달의 두 금액을 각각 수정할 수 있습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 카드 고정지출에서 실제 청구금액과 카드 실적 인정금액을 따로 관리할 수 있고, 승인 확인 시 이번 달의 두 금액을 각각 수정할 수 있습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 
@@ -747,14 +747,14 @@ overdraftMetrics280=function(account,projection){
 };
 
 function forceVersion472(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p');
     const b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. 예정 출금 잔액 보충 알림에서 마이너스통장만 제한하지 않고 등록된 전체 통장 중 보내는 통장을 선택해 이체예정을 등록할 수 있습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 예정 출금 잔액 보충 알림에서 마이너스통장만 제한하지 않고 등록된 전체 통장 중 보내는 통장을 선택해 이체예정을 등록할 수 있습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 
@@ -870,7 +870,7 @@ importBackup=function(event){
 
       // 복원 직전 현재 자료를 파일로 자동 보관합니다(localStorage를 더 점유하지 않음).
       const before=buildBackup27('all');
-      download(`가계부_48.52차_복원전_자동백업_${today()}.json`,JSON.stringify(before,null,2));
+      download(`가계부_49차_복원전_자동백업_${today()}.json`,JSON.stringify(before,null,2));
 
       let candidate;
       if(scope==='all')candidate=normalizeState(payload);
@@ -974,13 +974,13 @@ showBudgetOverview413=function(month=''){
 
 // 설정 문구/버전 최종 고정
 function forceVersion476(){
-  document.title='가계부 48.52차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='48.52차');
+  document.title='가계부 49차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 48.52차</b>가 적용되어 있습니다. Firebase를 기준자료로 사용하며 로컬 저장공간이 부족해도 입력·수정·삭제와 화면 갱신, 클라우드 저장이 중단되지 않습니다.';
-    if(b)b.textContent='현재 버전 48.52차';
+    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. Firebase를 기준자료로 사용하며 로컬 저장공간이 부족해도 입력·수정·삭제와 화면 갱신, 클라우드 저장이 중단되지 않습니다.';
+    if(b)b.textContent='현재 버전 49차';
   }
 }
 forceVersion476();

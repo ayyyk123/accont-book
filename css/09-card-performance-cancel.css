@@ -632,7 +632,7 @@ th,td{padding:9px 8px!important;font-size:11px!important}
 /* ---- [125] v4747-future-income-autofunding-version-style ---- */
 /* 옛 버전 타이머가 텍스트를 바꿔도 화면에는 현재 버전만 보이게 합니다. */
 .version-pill{font-size:0!important}
-.version-pill::after{content:"48.52차";font-size:11px!important}
+.version-pill::after{content:"49차";font-size:11px!important}
 /* ---- [126] v4752-split-payment-style ---- */
 /* ===== 47.76차: 복합결제(상품권+카드+통장) ===== */
 .split-pay-grid-4752{display:grid;gap:10px}

@@ -1753,7 +1753,7 @@ function cardPlanUnpaidMoves4806(newCard,previous){
 
 /* ---- [214] v4813-version-final ---- */
 (()=>{
-  const V='48.52';
+  const V='49';
   function setVersion(){
     document.title=`가계부 ${V}차`;
     document.querySelectorAll('.version-pill').forEach(el=>el.textContent=`${V}차`);

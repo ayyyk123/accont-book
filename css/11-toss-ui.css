@@ -1,7 +1,7 @@
-/*! 가계부 스타일: 11-toss-ui — 48.52차 토스 UI 최종 주입 레이어 */
+/*! 가계부 스타일: 11-toss-ui — 49차 토스 UI 최종 주입 레이어 */
 /* ---- [163] toss-ui-4852 ---- */
 /* ==========================================================================
-   48.52차 v3 — 초미니멀 플랫·리스트 UI 레이어 (흰 배경 · 얇은 가로선 · 각진 모서리 · 작은 글씨)
+   49차 v3 — 초미니멀 플랫·리스트 UI 레이어 (흰 배경 · 얇은 가로선 · 각진 모서리 · 작은 글씨)
    - 아영님 취향: "동글동글 안 좋아 · 글씨 큰 것 안 좋아 · 네모박스로 나누는 것 안 좋아"
    - 시각(CSS)과 모바일 5탭 쉘 · 설명 ⓘ 토글만 담당합니다.
    - 계산식 / Firebase 경로 / localStorage 저장 키 / 기존 코드 변경 없음.
@@ -86,7 +86,7 @@ html body .version-pill{
   color:var(--t-faint)!important; font-weight:600!important;
   border-radius:3px!important; vertical-align:middle!important;
 }
-html body .version-pill::after{ content:"48.52차"; font-size:9px!important; font-weight:600!important; letter-spacing:0!important; }
+html body .version-pill::after{ content:"49차"; font-size:9px!important; font-weight:600!important; letter-spacing:0!important; }
 html body .calendar-shortcut-4731{
   border:1px solid var(--t-line)!important; border-radius:5px!important;
   background:transparent!important; box-shadow:none!important;
@@ -1082,7 +1082,7 @@ transition:transform .12s ease;
 }
 
 /* ==========================================================================
-   48.52차 v4 — ① 잠금·로그인 화면 v3 통일 ② 모바일 거래내역 2줄 초슬림(⋯)
+   49차 v4 — ① 잠금·로그인 화면 v3 통일 ② 모바일 거래내역 2줄 초슬림(⋯)
    ③ PC 5개 묶음 메뉴 ④ PC 한 줄 행(금액·버튼 정렬) · 납부/입금/저축 1열
    - 시각(CSS)·보조 버튼만 추가. 계산·저장·Firebase·기존 핸들러 변경 없음.
    ========================================================================== */
@@ -1723,7 +1723,7 @@ border:0!important; padding:0!important; border-radius:0!important;
 }
 
 /* ==========================================================================
-   48.52차 v5 — "딱 20%만 앱 감성" (반투명 sticky 바 · 6~8px 미세 라운드 ·
+   49차 v5 — "딱 20%만 앱 감성" (반투명 sticky 바 · 6~8px 미세 라운드 ·
    포인트 컬러 리듬 · 가벼운 터치 피드백) — 계산·로직 변화 없음
    ========================================================================== */
 /* 1) 상단 헤더 · 하단 탭바 · PC 5탭바: 반투명 blur sticky 바 */
@@ -1809,7 +1809,7 @@ html body .toss-tab-4852:active, html body .toss-subg-btn-4852:active{ backgroun
 }
 
 /* V5-c. 잠금 화면 모서리도 6~8px 앱 각도로 */html body #privacyLockDlg .privacyPINArea:focus-within{ border-radius:8px!important; }/* ==========================================================================
-   48.52차 v6 — 미니앱 톤 최종 입히기 (차분한 #f2f4f6 바탕 · 부드러운 흰 덩어리 ·
+   49차 v6 — 미니앱 톤 최종 입히기 (차분한 #f2f4f6 바탕 · 부드러운 흰 덩어리 ·
    #191f28 검정 + #3182f6 파랑 2색)
    - 시각(CSS)만 담당합니다. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
    ========================================================================== */
@@ -2414,7 +2414,7 @@ html body #privacySettingsDlg .privacySettingsSection button:not(.privacyPrimary
 
 
 /* ==========================================================================
-   48.52차 PR #5 — 모바일 다듬기 4건 + PC 공통 점검
+   49차 PR #5 — 모바일 다듬기 4건 + PC 공통 점검
    ① 상단 저장 상태 문구 잘림 해제  ② 홈 카드 순서(월 소비 → 남은 예산 → 알림: JS 순서 변경)
    ③ 하위 탭(내역/자산/통계)을 모바일 하단 메뉴바 바로 위 고정 바에 배치
    ④ All 거래내역 행: ⋯ 제거 · 1탭 펼침(잘린 글자 전부 + 버튼) / 2탭 수정 화면 · 날짜↔계좌 빈칸 제거

@@ -2952,9 +2952,9 @@ renderInvestments353();
 const INVESTMENT_STATUS_FILTER399='investmentStatusFilter353';
 
 function forceVersion399(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -2963,10 +2963,10 @@ function forceVersion399(){
     const badge=versionBox.querySelector('.badge');
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -3592,9 +3592,9 @@ window.addEventListener('load',()=>{
 let investmentProfitFilterValue400='';
 
 function forceVersion400(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -3603,10 +3603,10 @@ function forceVersion400(){
     const badge=versionBox.querySelector('.badge');
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -3960,9 +3960,9 @@ window.addEventListener('load',()=>{
 // ===== 40.1차: 월말 예산 이월 선택 =====
 
 function forceVersion401(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -3971,10 +3971,10 @@ function forceVersion401(){
     const badge=versionBox.querySelector('.badge');
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -4356,9 +4356,9 @@ document.addEventListener('visibilitychange',()=>{
 // ===== 40.2차: 월별 예산 내역 + 원하는 월로 이월 =====
 
 function forceVersion402(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -4367,10 +4367,10 @@ function forceVersion402(){
     const badge=versionBox.querySelector('.badge');
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -5137,9 +5137,9 @@ window.addEventListener('load',()=>{
 // ===== 40.3차 최종 수정 =====
 
 function forceVersion403(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -5150,10 +5150,10 @@ function forceVersion403(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -6265,9 +6265,9 @@ setTimeout(forceVersion403,500);
 // ===== 40.4차: 투자지출 독립 표시 + 월별예산 기간 조회 =====
 
 function forceVersion404(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -6278,10 +6278,10 @@ function forceVersion404(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -6873,9 +6873,9 @@ setTimeout(()=>{
 // ===== 40.5차: 직접 지출의 투자수익 사용도 투자지출 내역에 표시 =====
 
 function forceVersion405(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -6886,10 +6886,10 @@ function forceVersion405(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -7238,9 +7238,9 @@ setTimeout(()=>{
 // ===== 40.6차: 투자수익으로 결제할 때 처리방식 선택 =====
 
 function forceVersion406(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -7251,10 +7251,10 @@ function forceVersion406(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '제목 옆의 차수와 이 표시가 같으면 최신 파일이 정상 적용된 상태입니다.';
     }
-    if(badge)badge.textContent='현재 버전 48.52차';
+    if(badge)badge.textContent='현재 버전 49차';
   }
 }
 
@@ -8029,10 +8029,10 @@ setTimeout(()=>{
 // ===== 40.7차: 투자 처리기능 유지 + 시작화면 반드시 해제 =====
 
 function forceVersion407(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
 
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -8043,12 +8043,12 @@ function forceVersion407(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '투자지출 처리방식 선택 기능을 유지하면서 시작화면 멈춤을 수정했습니다.';
     }
 
     if(badge){
-      badge.textContent='현재 버전 48.52차';
+      badge.textContent='현재 버전 49차';
     }
   }
 }
@@ -8204,10 +8204,10 @@ setTimeout(forceVersion407,2000);
 // ===== 40.8차: 월별 예산 함수 상호 재귀 차단 =====
 
 function forceVersion408(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
 
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -8218,12 +8218,12 @@ function forceVersion408(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '투자지출 처리방식은 유지하고 클라우드 불러오기 재귀호출 오류를 수정했습니다.';
     }
 
     if(badge){
-      badge.textContent='현재 버전 48.52차';
+      badge.textContent='현재 버전 49차';
     }
   }
 }
@@ -8414,10 +8414,10 @@ setTimeout(forceVersion408,2200);
 // ===== 41차: 원가 추가지출 / 개인소비 지출 구분조회 =====
 
 function forceVersion409(){
-  document.title='가계부 48.52차';
+  document.title='가계부 49차';
 
   document.querySelectorAll('.version-pill')
-    .forEach(element=>element.textContent='48.52차');
+    .forEach(element=>element.textContent='49차');
 
   const versionBox=[...document.querySelectorAll('.settings-box')]
     .find(box=>box.textContent.includes('현재 앱 버전'));
@@ -8428,12 +8428,12 @@ function forceVersion409(){
 
     if(paragraph){
       paragraph.innerHTML=
-        '<b>가계부 48.52차</b>가 적용되어 있습니다. '+
+        '<b>가계부 49차</b>가 적용되어 있습니다. '+
         '투자 관련 지출을 원가 추가지출과 개인소비 지출로 구분해 조회할 수 있습니다.';
     }
 
     if(badge){
-      badge.textContent='현재 버전 48.52차';
+      badge.textContent='현재 버전 49차';
     }
   }
 }
