@@ -1110,10 +1110,13 @@ color:var(--t-muted)!important;
   font-size:18px!important; line-height:1!important; box-sizing:border-box!important;
 }
 html body #verifiedBoot483[data-phase="loading"] .verified-icon483{
-  border:1px solid var(--t-line)!important; border-radius:6px!important;
-  background:var(--t-fill)!important; color:var(--t-muted)!important;
-  animation:none!important;
+  width:28px!important; height:28px!important;
+  border:3px solid #e5e8eb!important; border-top-color:#3182f6!important; border-radius:50%!important;
+  background:transparent!important; box-shadow:none!important;
+  color:transparent!important; font-size:0!important; line-height:0!important;
+  animation:bootSpin49 .8s linear infinite!important;
 }
+@keyframes bootSpin49{ to{ transform:rotate(360deg); } }
 html body #verifiedBoot483[data-phase="action"] .verified-icon483{
   width:34px!important; height:34px!important;
 
@@ -1808,21 +1811,21 @@ html body .toss-tab-4852:active, html body .toss-subg-btn-4852:active{ backgroun
 }
 
 /* V5-c. 잠금 화면 모서리도 6~8px 앱 각도로 */html body #privacyLockDlg .privacyPINArea:focus-within{ border-radius:8px!important; }/* ==========================================================================
-   49차 v6 — 미니앱 톤 최종 입히기 (차분한 #f2f4f6 바탕 · 부드러운 흰 덩어리 ·
+   49차 v6 — 미니앱 톤 최종 입히기 (맑고 밝은 #f7f8fa 바탕 · 부드러운 흰 덩어리 ·
    #191f28 검정 + #3182f6 파랑 2색)
    - 시각(CSS)만 담당합니다. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
    ========================================================================== */
 
 /* ---------- V6-0. 팔레트 토큰 ---------- */
 html body:not(.dark){
-  --t-bg:#f2f4f6; --t-panel:#ffffff; --t-fill:#f5f7fa; --t-fill2:#e8ebee;
+  --t-bg:#f7f8fa; --t-panel:#ffffff; --t-fill:#f5f7fa; --t-fill2:#e8ebee;
   --t-line:#e9ebef; --t-line2:#e5e8eb;
   --t-text:#191f28; --t-text2:#333d4b; --t-muted:#6b7684; --t-faint:#9aa0a8;
   --t-blue:#3182f6; --t-blue-ink:#1b64da; --t-blue-soft:#e8f1fe;
   --t-track:#e8ebee; --t-seg:#eef0f3; --t-card:#ffffff;
   --t-card-shadow:0 1px 2px rgba(0,0,0,.03);
   --t-coral:#d9574f;
-  --t-bar:rgba(242,244,246,.94); --t-bar-line:rgba(17,24,39,.05);
+  --t-bar:rgba(247,248,250,.94); --t-bar-line:rgba(17,24,39,.05);
   --t-float:0 -4px 16px rgba(17,24,39,.06);
 }
 html body.dark{
