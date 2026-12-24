@@ -5670,12 +5670,37 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   }
 
   function autoFlowBaseKey4734(month,targetId,date){return `${month}|${targetId}|${date}`}
-  function pendingAutoFlows4734(month,targetId){return (state.cashflows||[]).filter(flow=>isAutoFundingFlow4734(flow)&&!flow.plannedCompleted&&flow.autoFundingMonth4734===month&&flow.targetAccountId===targetId)}
+  // 원래 자동보충 항목의 식별자(월|원래 납부계좌|예정일)를 구합니다.
+  // 완료하면서 실제 받는 통장을 바꿔도 base key가 남아 있어 원래 예정 건과 같은 건인지 매칭할 수 있습니다.
+  // base key가 없는 예전 저장분은 메모 앞의 납부계좌 이름과 예정일로 찾습니다.
+  function autoFundingOriginalKey4734(flow){
+    if(!isAutoFundingFlow4734(flow))return '';
+    const base=String(flow.autoFundingBaseKey4734||'');
+    if(base)return base;
+    const month=String(flow.autoFundingMonth4734||String(flow.date||'').slice(0,7));
+    const memoMatch=String(flow.memo||'').match(/^(.+?) 카드·대출 납부 자동보충/);
+    if(memoMatch&&flow.date){
+      const target=(state.accounts||[]).find(account=>account?.name===memoMatch[1]);
+      if(target?.id)return autoFlowBaseKey4734(month,target.id,flow.date);
+    }
+    return flow.date?autoFlowBaseKey4734(month,flow.targetAccountId||'',flow.date):'';
+  }
+  window.autoFundingOriginalKey4734=autoFundingOriginalKey4734;
+  function belongsToAutoTarget4734(flow,month,targetId){
+    if(!isAutoFundingFlow4734(flow))return false;
+    const key=autoFundingOriginalKey4734(flow);
+    if(key)return key.startsWith(`${month}|${targetId}|`);
+    return flow.autoFundingMonth4734===month&&flow.targetAccountId===targetId;
+  }
+  function pendingAutoFlows4734(month,targetId){return (state.cashflows||[]).filter(flow=>!flow.plannedCompleted&&belongsToAutoTarget4734(flow,month,targetId))}
 
   function syncTargetAutoFunding4734(month,targetId){
     ensureAutoFundingState4734();
     const sourceId=fundingSource4734(month,targetId);
-    const existing=pendingAutoFlows4734(month,targetId);
+    const targetFlows=(state.cashflows||[]).filter(flow=>belongsToAutoTarget4734(flow,month,targetId));
+    // 같은 원래 자동보충 항목이 이미 완료됐다면(완료하면서 실제 계좌·금액을 바꿨더라도) 그 예정일은 다시 미완료로 만들지 않습니다.
+    const completedKeys=new Set(targetFlows.filter(flow=>flow.plannedCompleted).map(flow=>autoFundingOriginalKey4734(flow)));
+    const existing=targetFlows.filter(flow=>!flow.plannedCompleted);
     if(!sourceId){
       if(existing.length){state.cashflows=state.cashflows.filter(flow=>!existing.includes(flow));return true;}
       return false;
@@ -5685,9 +5710,9 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
     let changed=false;
     const seen=new Set();
     for(const flow of [...existing]){
-      const key=flow.autoFundingBaseKey4734||autoFlowBaseKey4734(month,targetId,flow.date||'');
+      const key=autoFundingOriginalKey4734(flow)||autoFlowBaseKey4734(month,targetId,flow.date||'');
       const want=desired.get(key);
-      if(!want||seen.has(key)){
+      if(!want||seen.has(key)||completedKeys.has(key)){
         state.cashflows=state.cashflows.filter(item=>item!==flow);changed=true;continue;
       }
       seen.add(key);
@@ -5698,7 +5723,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       }
     }
     desired.forEach((want,key)=>{
-      if(seen.has(key)||Number(want.amount||0)<=0)return;
+      if(seen.has(key)||completedKeys.has(key)||Number(want.amount||0)<=0)return;
       state.cashflows.push({
         id:uid('flow'),type:'transfer',date:want.date,accountId:sourceId,targetAccountId:targetId,
         description:AUTO_DESC4734,amount:Math.max(0,Math.round(Number(want.amount||0))),
@@ -6318,6 +6343,12 @@ function runQuickMenuAction4741(action){
     (target.cashflows||[]).forEach(flow=>{
       if(!flow?.autoFunding4734)return;
       const month=flow.autoFundingMonth4734||(flow.date||'').slice(0,7);
+      // 완료하면서 실제 받는 통장을 바꾼 자동보충은 바뀐 통장을 자동관리 대상으로 승격하지 않습니다.
+      const originalKey=typeof window.autoFundingOriginalKey4734==='function'?window.autoFundingOriginalKey4734(flow):'';
+      if(originalKey){
+        const parts=String(originalKey).split('|');
+        if(parts.length===3&&parts[1]&&parts[1]!==flow.targetAccountId)return;
+      }
       put(flow.targetAccountId,flow.accountId,month,month===current?25:10);
     });
     let changed=false;
@@ -6417,8 +6448,13 @@ function runQuickMenuAction4741(action){
     const id=state.autoFundingSources4734?.[`${month}|${targetId}`]||state.autoFundingDefaultSources4746?.[targetId]||'';
     return activeAccounts4823().some(a=>a.id===id&&id!==targetId)?id:'';
   }
+  function autoFundingKey4747(flow,month,targetId){
+    const key=typeof window.autoFundingOriginalKey4734==='function'?window.autoFundingOriginalKey4734(flow):'';
+    return String(key||(flow?.autoFundingBaseKey4734||`${month}|${targetId}|${flow?.date||''}`));
+  }
   function pendingAutoFlows4747(month,targetId){
-    return (state.cashflows||[]).filter(f=>f?.autoFunding4734&&!f?.plannedCompleted&&f.autoFundingMonth4734===month&&f.targetAccountId===targetId);
+    const prefix=`${month}|${targetId}|`;
+    return (state.cashflows||[]).filter(f=>f?.autoFunding4734&&!f?.plannedCompleted&&((f.autoFundingMonth4734===month&&f.targetAccountId===targetId)||autoFundingKey4747(f,month,targetId).startsWith(prefix)));
   }
   function autoFundingNeedsSync4747(month){
     if(!/^\d{4}-\d{2}$/.test(String(month||''))||month<CURRENT4747())return false;
@@ -6426,9 +6462,17 @@ function runQuickMenuAction4741(action){
       if(!account?.id||!fundingSource4747(month,account.id))continue;
       const plan=window.futureAutoFundingPlan4746(account.id,month);if(!plan)continue;
       const wanted=new Map((plan.plans||[]).map(p=>[p.date,Math.max(0,Math.round(Number(p.amount||0)))]));
+      const prefix=`${month}|${account.id}|`;
+      // 같은 원래 예정일의 자동보충이 이미 완료됐다면(완료 시 계좌·금액을 바꿨더라도) 그 날짜는 다시 만들지 않습니다.
+      const completedKeys=new Set((state.cashflows||[]).filter(f=>f?.autoFunding4734&&f?.plannedCompleted&&autoFundingKey4747(f,month,account.id).startsWith(prefix)).map(f=>autoFundingKey4747(f,month,account.id)));
+      let pendingWanted=0;
+      wanted.forEach((amount,date)=>{if(!completedKeys.has(`${month}|${account.id}|${date}`))pendingWanted++});
       const existing=pendingAutoFlows4747(month,account.id);
-      if(existing.length!==wanted.size)return true;
-      for(const flow of existing){if(wanted.get(flow.date)!==Math.max(0,Math.round(Number(flow.amount||0))))return true}
+      if(existing.length!==pendingWanted)return true;
+      for(const flow of existing){
+        if(completedKeys.has(autoFundingKey4747(flow,month,account.id)))return true;
+        if(wanted.get(flow.date)!==Math.max(0,Math.round(Number(flow.amount||0))))return true;
+      }
     }
     return false;
   }
@@ -7070,17 +7114,56 @@ function runQuickMenuAction4741(action){
   function isAuto4755(flow){
     return !!(flow&&flow.plannedTopup&&flow.autoFunding4734);
   }
+  function originalKey4755(flow){
+    if(typeof window.autoFundingOriginalKey4734==='function'){
+      const key=window.autoFundingOriginalKey4734(flow);
+      if(key)return key;
+    }
+    return String(flow?.autoFundingBaseKey4734||'');
+  }
   function sameAutoTransfer4755(a,b){
     if(!isAuto4755(a)||!isAuto4755(b))return false;
-    const baseA=String(a.autoFundingBaseKey4734||'');
-    const baseB=String(b.autoFundingBaseKey4734||'');
-    const sameBase=baseA&&baseB&&baseA===baseB;
+    const baseA=originalKey4755(a);
+    const baseB=originalKey4755(b);
+    // 같은 원래 자동보충 항목(월|원래 납부계좌|예정일)이면 완료할 때 실제 계좌·금액을 바꿨더라도 같은 건입니다.
+    if(baseA&&baseB&&baseA===baseB)return true;
     const sameRouteDate=
       String(a.date||'')===String(b.date||'')&&
       String(a.accountId||'')===String(b.accountId||'')&&
       String(a.targetAccountId||'')===String(b.targetAccountId||'');
     const sameAmount=Math.round(Number(a.amount||0))===Math.round(Number(b.amount||0));
-    return (sameBase||sameRouteDate)&&sameAmount;
+    return sameRouteDate&&sameAmount;
+  }
+  // 완료하면서 실제 받는 통장을 바꾼 자동보충이 잘못 승격한 자동관리 기본설정(송금 통장)만 원래대로 되돌립니다.
+  function cleanupRedirectedDefaultSources4755(){
+    const defaults=state.autoFundingDefaultSources4746;
+    if(!defaults||typeof defaults!=='object')return false;
+    const flows=state.cashflows||[];
+    let changed=false;
+    Object.keys(defaults).forEach(targetId=>{
+      const sourceId=defaults[targetId];
+      if(!targetId||!sourceId)return;
+      const hasOriginalTarget=flows.some(flow=>isAuto4755(flow)&&String(originalKey4755(flow)).split('|')[1]===targetId);
+      if(hasOriginalTarget)return;
+      const monthlyKeyHit=Object.keys(state.autoFundingSources4734||{}).some(key=>String(key).split('|')[1]===targetId);
+      if(monthlyKeyHit)return;
+      if(Number(state.autoFundingReserve4734?.[targetId]||0)>0)return;
+      const polluted=flows.some(flow=>{
+        if(!isAuto4755(flow)||!flow.plannedCompleted)return false;
+        if(flow.accountId!==sourceId||flow.targetAccountId!==targetId)return false;
+        const parts=String(originalKey4755(flow)).split('|');
+        return parts.length===3&&Boolean(parts[1])&&parts[1]!==flow.targetAccountId;
+      });
+      if(!polluted)return;
+      delete defaults[targetId];
+      changed=true;
+    });
+    return changed;
+  }
+  function cleanupAutoFunding4755(){
+    const removed=removeCompletedAutoDuplicates4755();
+    const cleaned=cleanupRedirectedDefaultSources4755();
+    return removed||cleaned;
   }
   function duplicatePendingIds4755(){
     const flows=state.cashflows||[];
@@ -7107,14 +7190,14 @@ function runQuickMenuAction4741(action){
   }
 
   // 이미 생겨 있는 "완료 1건 + 동일 미완료 1건"도 업데이트 직후 자동 정리합니다.
-  if(removeCompletedAutoDuplicates4755())persistWithoutResync4755();
+  if(cleanupAutoFunding4755())persistWithoutResync4755();
 
   // 기존 저장 로직이 자동보충을 다시 계산한 직후에도 동일 완료건을 미완료로 재생성하지 못하게 마무리 정리합니다.
   if(typeof saveState==='function'){
     const saveStateBefore4755=saveState;
     saveState=function(...args){
       const result=saveStateBefore4755.apply(this,args);
-      if(removeCompletedAutoDuplicates4755()){
+      if(cleanupAutoFunding4755()){
         persistWithoutResync4755();
         try{if(typeof renderTransferReminder365==='function')renderTransferReminder365();}catch(_){ }
       }
@@ -7176,12 +7259,12 @@ function runQuickMenuAction4741(action){
   forceVersion4755();
   try{if(typeof renderTransferReminder365==='function')renderTransferReminder365();}catch(_){ }
   window.addEventListener('pageshow',()=>{
-    if(removeCompletedAutoDuplicates4755())persistWithoutResync4755();
+    if(cleanupAutoFunding4755())persistWithoutResync4755();
     forceVersion4755();
     try{if(typeof renderTransferReminder365==='function')renderTransferReminder365();}catch(_){ }
   });
   window.addEventListener('load',()=>setTimeout(()=>{
-    if(removeCompletedAutoDuplicates4755())persistWithoutResync4755();
+    if(cleanupAutoFunding4755())persistWithoutResync4755();
     forceVersion4755();
   },0));
 })();
