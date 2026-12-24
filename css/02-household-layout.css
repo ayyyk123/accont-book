@@ -77,7 +77,7 @@ body.dark .recurring-calendar-day-300.selected-300{background:var(--primary-soft
 @media(max-width:640px){
   html,body,
   button,input,select,textarea{
-    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important
+    font-family:'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif!important
   }
   body{font-size:13px;letter-spacing:-.12px}
   .app{padding:10px 8px 92px}
