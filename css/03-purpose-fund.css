@@ -475,7 +475,7 @@ body:not([data-active-tab351="purchases"]) #monthlySummary351{
 
 /* Safari에서 사용할 안정적인 시스템 글꼴 */
 body{
-  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important;
+  font-family:'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif!important;
 }
 button,input,select,textarea{
   font-family:inherit!important;

@@ -152,10 +152,10 @@ html body .cards-grid .stat {min-width:0}
 /* ---- [146] font-malgun-4801 ---- */
 /* 48.10: typography family only; preserve 48.10 sizing and weight rules. */
 html,body,button,input,select,textarea,option,optgroup {
-  font-family: "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif !important;
+  font-family: 'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif !important;
 }
 #cashflowDescription,#cashflowMemo {
-  font-family: "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif !important;
+  font-family: 'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif !important;
 }
 /* ---- [147] v4802-statement-item-check-style ---- */
 /* 48.10: compact per-purchase checkbox, inline immediately BEFORE the existing edit button. */
@@ -412,7 +412,7 @@ html body .row-fold-4825.compact-all-row-312:not(.row-fold-open-4825)>.compact-a
 #privacySettingsSummary{display:block;color:#70788a;font-size:11px;margin-top:3px}
 html[data-privacy-locked] body> :not(#privacyLockDlg){opacity:0!important;pointer-events:none!important}
 html[data-privacy-locked] dialog:not(#privacyLockDlg)::backdrop{background:transparent!important;pointer-events:none!important}
-#privacyLockDlg{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;color:#1f2430;overflow:auto;font-family:'Malgun Gothic','맑은 고딕',sans-serif}#privacyLockDlg[open]{display:flex;align-items:safe center;justify-content:center}
+#privacyLockDlg{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;color:#1f2430;overflow:auto;font-family:'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif}#privacyLockDlg[open]{display:flex;align-items:safe center;justify-content:center}
 .privacyShell{width:min(100% - 48px,320px);padding:32px 0;text-align:center;margin:auto;box-sizing:border-box}
 .privacyMark{display:flex;align-items:center;justify-content:center;margin:0 auto 18px;width:68px;height:68px;background:#eef0ff;border-radius:23px;color:#5b6df6}
 .privacyMark svg{width:35px;height:35px}.privacyEyebrow{font-size:10px;letter-spacing:2.4px;font-weight:500;color:#70788a}
@@ -424,7 +424,7 @@ html[data-privacy-locked] dialog:not(#privacyLockDlg)::backdrop{background:trans
 #privacyLockDlg .privacyPrimary,#privacySettingsDlg .privacyPrimary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:45px;border:0;border-radius:12px;background:#5b6df6;color:white;font-size:13px;font-weight:500;box-shadow:none}#privacyLockDlg .privacyPrimary svg{width:21px;height:21px}#privacyLockDlg .privacyPrimary:disabled{opacity:.55}
 #privacyLockDlg .privacyLink,#privacySettingsDlg .privacyLink{background:none;border:0;color:#5b6df6;font-size:12px;font-weight:400;padding:8px;min-height:32px;box-shadow:none}#privacyLockMessage,#privacySettingsMessage{min-height:18px;font-size:12px;color:#d9485f;line-height:1.5;margin:8px 0 0}#privacyFacePanel{display:grid;gap:10px}.privacyFoot{margin-top:23px;color:#8a91a1;font-size:9px;letter-spacing:1.1px}
 #privacyRecoveryForm label{text-align:left;font-size:12px}#privacyRecoveryPassword{font-size:16px;height:43px;border-radius:10px}
-#privacySettingsDlg{width:min(420px,calc(100% - 28px));color:#1f2430;border:1px solid #e7e9f0;background:#fff;font-family:'Malgun Gothic','맑은 고딕',sans-serif}#privacySettingsDlg form{gap:13px} .privacySettingsHead{display:flex;justify-content:space-between;align-items:flex-start}.privacySettingsHead h2{font-size:19px;font-weight:500;margin:6px 0}.privacySettingsHead p{margin:0;font-size:12px;color:#70788a}.privacySettingsHead button{background:none;border:0;font-size:22px;padding:0 7px;color:#70788a}
+#privacySettingsDlg{width:min(420px,calc(100% - 28px));color:#1f2430;border:1px solid #e7e9f0;background:#fff;font-family:'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif}#privacySettingsDlg form{gap:13px} .privacySettingsHead{display:flex;justify-content:space-between;align-items:flex-start}.privacySettingsHead h2{font-size:19px;font-weight:500;margin:6px 0}.privacySettingsHead p{margin:0;font-size:12px;color:#70788a}.privacySettingsHead button{background:none;border:0;font-size:22px;padding:0 7px;color:#70788a}
 .privacySettingsSection{display:grid;gap:10px;border:1px solid #e7e9f0;border-radius:14px;padding:13px}.privacySettingsSection h3{font-size:13px;font-weight:500;margin:0}.privacySettingsSection label{font-size:12px;color:#5b6478}.privacySettingsSection input,.privacySettingsSection select{font-size:16px;border:1px solid #e7e9f0;border-radius:9px;min-height:39px}.privacySettingsSection small,.privacySettingsNote{font-size:11px;line-height:1.6;color:#70788a}.privacySettingsSection button:not(.privacyPrimary){min-height:37px;border-radius:9px;color:#5b6df6;border:1px solid #dce1f7;background:#f5f6fa;font-weight:500}
 @media(max-height:700px){.privacyShell{padding:20px 0}.privacyMark{width:52px;height:52px;margin-bottom:10px}.privacyMark svg{width:29px;height:29px}#privacyTitle{font-size:19px}.privacySub{margin-bottom:16px}#privacyKeypad button{height:39px}.privacyFoot{margin-top:12px}}
 

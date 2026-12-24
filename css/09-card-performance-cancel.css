@@ -175,7 +175,7 @@
 /* ---- [110] v4759-noto-compact-ui-style ---- */
 /* ===== 47.76차: Noto Sans KR + 전체 컴팩트 UI ===== */
 html,body,button,input,select,textarea{
-  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important;
+  font-family:'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif!important;
 }
 body{font-size:12px!important;letter-spacing:-.14px!important}
 .app{padding:14px 14px 92px!important}

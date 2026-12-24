@@ -20,8 +20,7 @@ html body nav, html body main, html body dialog,
 html body *,
 html body *::before,
 html body *::after{
-  font-family: 'Pretendard','Noto Sans KR','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,
-               'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,sans-serif !important;
+  font-family: 'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif !important;
   font-variant-numeric: tabular-nums !important;
   -webkit-font-smoothing: antialiased;
 }
