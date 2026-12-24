@@ -2649,3 +2649,47 @@ html body.toss-hide-amt-4852 #tossChunks4860 #statBudgetSub .budget-balance-chip
     width:auto!important;
   }
 }
+
+/* ==========================================================================
+   48.55차 PR#14 — 아이폰 확대 방지
+   1) PIN 잠금 화면(#privacyLockDlg)에서 숫자·지우기(⌫)를 두 번 이상 연속 탭해도
+      더블탭 화면 확대가 일어나지 않게 함. 실제 키패드 DOM은 #privacyKeypad button[data-key]
+      (0~9, delete) + #privacyPINSubmit 등 #privacyLockDlg 안의 모든 버튼·입력.
+   2) 모바일(<=768px) 입력칸 글자가 16px 미만이면 iOS Safari가 포커스 시 자동 확대 →
+      모바일 입력칸만 16px로 고정 (PC >768px 글자 크기는 그대로, user-scalable=no 미사용).
+   - 시각(CSS)만 변경. 계산·저장·Firebase·기존 핸들러·본문 변경 없음.
+   ========================================================================== */
+html body #privacyLockDlg,
+html body #privacyLockDlg button,
+html body #privacyLockDlg .privacyPad button,
+html body #privacyKeypad button{
+  touch-action: manipulation!important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html body #privacyLockDlg *{
+  touch-action: manipulation!important;
+}
+@media (max-width: 768px){
+  html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="color"]),
+  html body select,
+  html body textarea,
+  html body dialog select,
+  html body dialog textarea{
+    font-size: 16px !important;
+  }
+  /* ID 스코프·다중 ID로 13px/11.5px/9px/0px을 고정하던 기존 규칙까지 같은 값으로 덮어쓰기 */
+  html body dialog#authModal input:not([type="checkbox"]),
+  html body #privacyLockDlg #privacyRecoveryPassword,
+  html body #privacySettingsDlg .privacySettingsSection input:not([type="checkbox"]),
+  html body #privacySettingsDlg .privacySettingsSection select,
+  html body #accounts .account-month-picker-4798,
+  html body #purchaseMonthFilter,
+  html body #investmentTypeFilter353,
+  html body #investmentStatusFilter353,
+  html body .month-nav-276 .month-picker-276 > input#mainMonth,
+  html body .month-day-control-361.toss-month-host-4852 > input[type="month"]{
+    font-size: 16px !important;
+  }
+}

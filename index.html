@@ -8,13 +8,24 @@
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="가계부" name="apple-mobile-web-app-title"/>
+<style id="instant-boot-css">
+/* 첫 화면 즉시 페인트용 Critical CSS — 외부 CSS·SUIT 로드 전에도 #f7f8fa 배경과 파란 원형 로딩 스피너를 바로 표시 */
+html,body{margin:0;background:#f7f8fa}
+#appSplash{display:none!important;pointer-events:none!important}
+#verifiedBoot483[hidden]{display:none!important}
+#verifiedBoot483[data-phase="loading"]{position:fixed!important;inset:0!important;z-index:999999!important;display:flex!important;align-items:center!important;justify-content:center!important;background:var(--t-bg,#f7f8fa)!important;padding:24px!important;box-sizing:border-box!important;color:var(--t-text,#191f28)!important;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif!important}
+#verifiedBoot483[data-phase="loading"] .verified-card483{width:min(340px,100%)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:center!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#verifiedBoot483[data-phase="loading"] .verified-icon483{width:28px!important;height:28px!important;margin:0 auto 14px!important;box-sizing:border-box!important;border:3px solid #e5e8eb!important;border-top-color:#3182f6!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;font-size:0!important;line-height:0!important;color:transparent!important;animation:instantBootSpin .8s linear infinite!important}
+#verifiedBoot483[data-phase="loading"] h2{font-size:15px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.4!important;margin:0 0 8px!important;color:var(--t-text,#191f28)!important;word-break:keep-all!important;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif!important}
+#verifiedBoot483[data-phase="loading"] p{font-size:12px!important;font-weight:400!important;letter-spacing:-.01em!important;line-height:1.65!important;margin:0!important;color:var(--t-muted,#6b7684)!important;word-break:keep-all!important;white-space:pre-wrap!important;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif!important}
+#verifiedBoot483[data-phase="loading"] .verified-actions483:empty{display:none!important}
+@keyframes instantBootSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#verifiedBoot483[data-phase="loading"] .verified-icon483{animation:none!important}}
+</style>
 <link href="apple-touch-icon.png?v=pig2" rel="apple-touch-icon" sizes="180x180"/>
 <link href="icon-192.png?v=pig2" rel="icon" sizes="192x192" type="image/png"/>
 <title>가계부 49차</title>
 <link href="manifest.json?v=pig2" rel="manifest"/>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 
 
@@ -143,7 +154,8 @@
 
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet"></noscript>
 
 
 
@@ -162,17 +174,28 @@
 
 
 <!-- 분리된 스타일 (원래 순서대로 로드) -->
-  <link rel="stylesheet" href="css/01-base.css?v=pr9"/>
-  <link rel="stylesheet" href="css/02-household-layout.css?v=suit1"/>
-  <link rel="stylesheet" href="css/03-purpose-fund.css?v=suit1"/>
-  <link rel="stylesheet" href="css/04-recurring-filters.css?v=pr9"/>
-  <link rel="stylesheet" href="css/05-mobile-density.css?v=pr9"/>
-  <link rel="stylesheet" href="css/06-investments-budget.css?v=pr9"/>
-  <link rel="stylesheet" href="css/07-entry-forms-boot.css?v=pr9"/>
-  <link rel="stylesheet" href="css/08-all-filters-runtime42.css?v=pr9"/>
-  <link rel="stylesheet" href="css/09-card-performance-cancel.css?v=suit1"/>
-  <link rel="stylesheet" href="css/10-savings-debt-typography.css?v=suit1"/>
-  <link rel="stylesheet" href="css/11-toss-ui.css?v=bg1"/>
+  <link rel="preload" as="style" href="css/01-base.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/01-base.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/02-household-layout.css?v=suit1" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/02-household-layout.css?v=suit1"/></noscript>
+  <link rel="preload" as="style" href="css/03-purpose-fund.css?v=suit1" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/03-purpose-fund.css?v=suit1"/></noscript>
+  <link rel="preload" as="style" href="css/04-recurring-filters.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/04-recurring-filters.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/05-mobile-density.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/05-mobile-density.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/06-investments-budget.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/06-investments-budget.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/07-entry-forms-boot.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/07-entry-forms-boot.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/08-all-filters-runtime42.css?v=pr9" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/08-all-filters-runtime42.css?v=pr9"/></noscript>
+  <link rel="preload" as="style" href="css/09-card-performance-cancel.css?v=suit1" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/09-card-performance-cancel.css?v=suit1"/></noscript>
+  <link rel="preload" as="style" href="css/10-savings-debt-typography.css?v=suit1" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/10-savings-debt-typography.css?v=suit1"/></noscript>
+  <link rel="preload" as="style" href="css/11-toss-ui.css?v=boot1" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/11-toss-ui.css?v=boot1"/></noscript>
 </head>
 <body data-active-tab351="purchases">
 
@@ -774,6 +797,10 @@
 <!-- ===== 49차: 토스·뱅크샐러드 스타일 UI 레이어 (시각·모바일 5탭 쉘만 추가, 기존 로직 변경 없음) ===== -->
 
 <!-- 분리된 스크립트 (원래 실행 순서대로 로드) -->
+  <!-- Firebase SDK: 본문 파싱·첫 페인트(즉시 로딩 스피너)를 막지 않도록 head에서 본문 스크립트 바로 앞으로 이동 (실행 순서는 기존과 동일) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="js/01-core.js?v=pr9"></script>
   <script src="js/02-budget-spending.js?v=pr9"></script>
   <script src="js/03-cashflow-purpose-fund.js?v=pr9"></script>
