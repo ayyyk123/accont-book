@@ -2693,3 +2693,28 @@ html body #privacyLockDlg *{
     font-size: 16px !important;
   }
 }
+
+/* ==========================================================================
+   PR #17 — 헤더 황금돼지 아이콘 · 서브문구 제거 · 캘린더 다람쥐 아이콘
+   (아이콘 이미지 표시만 변경, 계산·로직·저장 무변경)
+   ========================================================================== */
+html body .brand-title{ align-items:center!important; }
+html body .brand-heart.brand-pig-4917{
+  width:28px!important; height:28px!important; flex:0 0 28px!important;
+  display:block!important; object-fit:contain!important;
+  margin:0!important; font-size:0!important; line-height:0!important;
+  color:transparent!important; filter:none!important;
+}
+html body .brand p{ display:none!important; }
+html body .calendar-shortcut-4731{ overflow:hidden!important; }
+html body .calendar-shortcut-4731 .calendar-sq-4917{
+  width:24px!important; height:24px!important; display:block!important;
+  object-fit:contain!important; pointer-events:none;
+}
+@media (max-width:640px){
+  html body .brand-heart.brand-pig-4917{
+    width:20px!important; height:20px!important; flex-basis:20px!important;
+    margin-right:3px!important;
+  }
+  html body .calendar-shortcut-4731 .calendar-sq-4917{ width:22px!important; height:22px!important; }
+}
