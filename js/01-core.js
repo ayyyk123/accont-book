@@ -461,7 +461,7 @@ function defaultCategories(){
     make('income','💼','근로소득',['급여','성과급','수당']),make('income','🧾','사업·부수입',['사업소득','블로그·부업','판매수입']),make('income','📈','금융소득',['이자','배당']),make('income','🎁','지원금·환급',['정부지원금','세금환급','보험금']),make('income','💰','기타소득',['용돈','중고판매','미분류'])
   ];
 }
-function emptyState(){return {version:12,cards:[],accounts:[],purchases:[],cashflows:[],categories:defaultCategories(),recurringItems:[],recurringSkips:[],monthlyBudgets:{},debts:[],purposeFunds:[],loans:[]}}
+function emptyState(){return {version:13,cards:[],accounts:[],purchases:[],cashflows:[],categories:defaultCategories(),recurringItems:[],recurringSkips:[],monthlyBudgets:{},debts:[],purposeFunds:[],loans:[]}}
 function today(){
   const d=new Date();
   const y=d.getFullYear();
@@ -568,7 +568,9 @@ function normalizeState(raw){
   cashflows.forEach(f=>{if(f.recurringItemId&&f.settled===undefined)f.settled=false});
   const loans=(Array.isArray(raw?.loans)?raw.loans:[]).map(l=>({id:l.id||uid('loan'),name:l.name||'대출',loanType:l.loanType||'general',bank:l.bank||'',balance:Number(l.balance||0),interestAmount:Number(l.interestAmount||0),interestDay:Number(l.interestDay||1),interestStartMonth:l.interestStartMonth||l.startDate?.slice(0,7)||'',interestAccountId:l.interestAccountId||'',startDate:l.startDate||'',memo:l.memo||'',active:l.active!==false,recurringItemId:l.recurringItemId||'',autoClosedByRepayment4717:l.autoClosedByRepayment4717===true,activeBeforeAutoClose4717:l.activeBeforeAutoClose4717!==false}));
   const purposeFundingStatus=raw?.purposeFundingStatus&&typeof raw.purposeFundingStatus==='object'?{...raw.purposeFundingStatus}:{};
-  return {...(raw&&typeof raw==='object'?raw:{}),version:12,categories,accounts,cards,purchases,cashflows,recurringItems,recurringSkips,monthlyBudgets,debts,purposeFunds,loans,purposeFundingStatus,
+  // 49차(landmine): sanitizeState27이 version=13을 쓰므로 정규화 결과도 항상 13으로 맞춥니다.
+  // 12로 돌려놓으면 statesEqual411(state, normalizeState(state))가 늘 false가 되어 저장 반영(에코)마다 전체 재렌더가 한 번씩 더 돌았습니다.
+  return {...(raw&&typeof raw==='object'?raw:{}),version:13,categories,accounts,cards,purchases,cashflows,recurringItems,recurringSkips,monthlyBudgets,debts,purposeFunds,loans,purposeFundingStatus,
     favorites:Array.isArray(raw?.favorites)?raw.favorites:[],
     preferences:{darkMode:Boolean(raw?.preferences?.darkMode),lastSearch:raw?.preferences?.lastSearch||'',tabOrder:Array.isArray(raw?.preferences?.tabOrder)?raw.preferences.tabOrder:[]}
   };
@@ -601,7 +603,20 @@ function saveState(){bumpCalcEpoch4846();syncRecurringCashflows(selectedTargetMo
 
 function openDialog(id){const d=document.getElementById(id);if(!d)return;try{if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else{d.setAttribute('open','');d.style.display='block'}}catch(err){console.error('dialog open failed',id,err);d.setAttribute('open','');d.style.display='block'}}
 function closeDialog(id){const d=document.getElementById(id);if(!d)return;try{if(d.open&&typeof d.close==='function')d.close();else{d.removeAttribute('open');d.style.display='none'}}catch(err){d.removeAttribute('open');d.style.display='none'}}
-function setupDialogBehavior(){document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})})}
+function setupDialogBehavior(){
+  document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});
+  // 49차(landmine): 페이지 로드 뒤에 동적으로 만들어진 모달(카드취소·회수불가·여행정산 등)에도
+  // 바깥(배경)을 눌러 닫는 기존 동작이 똑같이 적용되도록 문서 전체에서 한 번만 위임합니다.
+  if(!setupDialogBehavior.delegated){
+    setupDialogBehavior.delegated=true;
+    document.addEventListener('click',e=>{
+      const d=e.target;
+      if(!d||d.tagName!=='DIALOG'||!d.open||typeof d.close!=='function')return;
+      const r=d.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){try{d.close()}catch(error){}}
+    });
+  }
+}
 function openQuickMenu(){showQuickMenuRoot4741();openDialog('quickModal')}
 function closeQuickAnd(fn){closeDialog('quickModal');setTimeout(fn,0)}
 const TAB_INFO={dashboard:['홈','전체 현황을 확인하는 화면입니다.'],purchases:['카드 사용','카드 사용 내역을 입력하고 확인합니다.'],payments:['카드','카드목록과 결제예정액, 카드별 실적을 관리합니다.'],accounts:['통장','통장목록과 통장별 거래내역을 관리합니다.'],recurring:['고정수입·지출','반복되는 고정항목을 관리합니다.'],debts:['받을 돈·줄 돈','대여금과 차입금을 관리합니다.'],budget:['예산','생활비 예산과 목적자금을 관리합니다.'],statistics:['분류·통계','분류별 소비와 기간 통계를 확인합니다.'],cards:['카드 관리','신용카드와 체크카드를 관리합니다.'],smart:['검색·자산비서','전체 검색과 자산 분석을 확인합니다.'],settings:['백업·설정','백업과 앱 설정을 관리합니다.']};

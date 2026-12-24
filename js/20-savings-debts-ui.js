@@ -1169,9 +1169,9 @@
     /* v437-planned-income-budget-preview-script */ renderPlannedIncomeBudgetPreview437();
     /* v448-card-payment-reminder-script */ scheduleCardPaymentReminder448(0);
     /* v467-card-performance-manual-purchase-fix */ try{renderCardPerformance464()}catch(error){console.warn('46.7 카드 실적 렌더 오류',error)}
-    /* v4746-future-balance-fixed-transfer-script */ try{renderRecurringTransfers4746()}catch(_){ }
+    /* v4746-future-balance-fixed-transfer-script */ try{renderRecurringTransfers4746()}catch(error){console.warn('47.46 예정 이체 표시 오류',error)}
     /* v4763-cancel-visual-script */ scheduleDecorate4763();
-    /* v4734-auto-funding-script */ try{renderAutoFunding4734()}catch(error){}
+    /* v4734-auto-funding-script */ try{renderAutoFunding4734()}catch(error){console.warn('47.37 자동 이체예정 화면 오류',error)}
     /* v4747-future-income-autofunding-version-script */ queueAutoFundingSync4747();
     /* v4791-one-time-savings */ renderSavings491();
       return result;
@@ -1596,6 +1596,9 @@ function cardPlanUnpaidMoves4806(newCard,previous){
         const budgetLedger=trip?matched.replace('장부 잔액','예산 기준 잔액'):matched;
         return budgetLedger+`<span class="purpose-gap-4813" title="실제 수령금에서 실제 카드·통장 사용금액을 뺀 잔액입니다. ${fund.carryover==='carry'?'시작월부터 선택월까지 누계':'선택월 기준'}이며 예정 충전액과 여행 정산의 예산 분류 변경은 포함하지 않습니다.">${remainderLabel}(수령 − 사용) <strong>${fmt(actualRemaining)}</strong></span>`;
       });
+      // 49차(landmine): 여행 정산은 이름에 '여행'이 든 목적자금 전용입니다.
+      // 경조사·아이 교육 같은 일반 목적자금 상세에 '여행 정산' 버튼/문구가 붙지 않게 여기서 멈춥니다.
+      if(!trip)return html;
       const rec=currentSettlement(fund.id),debt=linkedDebt(rec);
       const remaining=rec?debtStillDue(debt):0;
       const settlementInfo=rec?`<div class="travel-summary-4813">총 지출 <strong>${fmt(rec.gross)}</strong> · 지원금 <strong>${fmt(rec.support4821||0)}</strong> · 일행에게 받을 금액 <strong>${fmt(rec.refund)}</strong> · 내 부담 <strong>${fmt(ownShare(rec))}</strong> (${rec.mode==='personal'?'생활비 예산 차감':'여행 목적자금 부담'})<br>정산월 ${esc(rec.month)}${rec.refund>0?` · 남은 받을 돈 <strong>${fmt(remaining)}</strong>`:''}</div>`:`<span class="travel-summary-4813">여행 후 한 번에 정산할 수 있어요.</span>`;
@@ -1664,6 +1667,7 @@ function cardPlanUnpaidMoves4806(newCard,previous){
   }
   window.openTravelSettlement4813=function(fundId,month){
     const fund=purposeFundById(fundId);if(!fund)return;
+    if(!String(fund.name||'').includes('여행'))return;
     const rec=currentSettlement(fundId);
     document.getElementById('travelFundId4813').value=fundId;
     document.getElementById('travelFundName4813').textContent=`${fund.name} · 결제한 금액을 자동으로 모아 정산합니다.`;
@@ -1694,7 +1698,7 @@ function cardPlanUnpaidMoves4806(newCard,previous){
     event.preventDefault();event.stopPropagation();
     const fundId=document.getElementById('travelFundId4813').value;
     const fund=purposeFundById(fundId),month=document.getElementById('travelMonth4813').value;
-    if(!fund||!/^\d{4}-\d{2}$/.test(month)){alert('정산월을 확인해주세요.');return;}
+    if(!fund||!String(fund.name||'').includes('여행')||!/^\d{4}-\d{2}$/.test(month)){alert('정산월을 확인해주세요.');return;}
     if(month<(fund.startMonth||month)){alert('목적자금 시작월보다 이전에는 정산할 수 없어요.');return;}
     const gross=grossThrough(fund,month);
     const refund=parseMoney(document.getElementById('travelRefund4813').value||'');

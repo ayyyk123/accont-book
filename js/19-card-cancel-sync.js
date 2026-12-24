@@ -5852,9 +5852,9 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   };
 
   const renderAccountsBefore4734=renderAccounts;
-  renderAccounts=function(...args){const result=renderAccountsBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){}return result;};
+  renderAccounts=function(...args){const result=renderAccountsBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){console.warn('47.37 자동 이체예정 화면 오류',error)}return result;};
   const renderAllBefore4734=renderAll;
-  renderAll=function(...args){const result=renderAllBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){}return result;};
+  renderAll=function(...args){const result=renderAllBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){console.warn('47.37 자동 이체예정 화면 오류',error)}return result;};
 
   if(typeof buildBackup27==='function'){
     const buildBackupBefore4734=buildBackup27;
