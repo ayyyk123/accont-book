@@ -1,0 +1,1141 @@
+/*! 가계부 스타일: 02-household-layout — 예산 분할·월 소비·통장 예상잔액·목적자금 수령·모바일 목록/달력·All 탭·공통 접기(v273~v320) */
+/* ---- [2] v273-budget-split-style ---- */
+  .budget-balance-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0 5px}
+  .budget-balance-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line,#e5e7eb);border-radius:10px;background:rgba(255,255,255,.58)}
+  .budget-balance-chip span{font-size:11px;white-space:nowrap}
+  .budget-balance-chip b{font-size:12px;white-space:nowrap}
+  .budget-balance-chip b.negative{color:var(--danger,#d33)}
+  .budget-balance-note{line-height:1.55}
+  @media(max-width:520px){.budget-balance-split{grid-template-columns:1fr}.budget-balance-chip{padding:6px 8px}}
+/* ---- [3] v278-spending-groups-style ---- */
+  .budget-source-badge-278{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:500;white-space:nowrap}
+  .budget-source-badge-278.personal{background:var(--blue-soft);color:var(--blue)}
+  .budget-source-badge-278.purpose{background:#f2ecff;color:#6842b7}
+  .spending-group-badge-278{display:inline-flex;align-items:center;margin-right:7px}
+  .spending-group-note-278{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .monthly-detail-list .payment-group-row-278 .row-sub>span:first-child{display:flex;gap:7px;flex-wrap:wrap}
+  @media(max-width:720px){
+    .monthly-spending-table-278 table{min-width:1040px}
+  }
+/* ---- [4] v279-account-projection-style ---- */
+  .projection-grid-279{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+  .projection-card-279{background:#f7f8fc;border:1px solid #e5e8f0;border-radius:14px;padding:12px}
+  .projection-card-279 span{display:block;font-size:12px;color:#6b7280;margin-bottom:5px}
+  .projection-card-279 b{font-size:16px}
+  .pending-account-row-279{width:100%;text-align:left}
+  .account-projection-click-279{cursor:pointer}
+  .account-projection-click-279:hover{background:#f8f9fd}
+  body.dark .projection-card-279{background:#242833;border-color:#353a48}
+  body.dark .account-projection-click-279:hover{background:#252a36}
+  @media(max-width:720px){.projection-grid-279{grid-template-columns:1fr}.projection-card-279{padding:10px}.projection-card-279 b{font-size:15px}}
+/* ---- [5] 기본 스타일(초기) ---- */
+.purpose-receipt-box-290{margin-top:10px;padding:12px;border:1px solid #e7e8ec;border-radius:14px;background:#fbfbfc}
+.purpose-receipt-head-290,.purpose-receipt-summary-290,.purpose-receipt-row-290{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.purpose-receipt-head-290{font-weight:600;margin-bottom:8px}.purpose-receipt-summary-290{font-size:12px;color:#667085;flex-wrap:wrap}
+.purpose-receipt-list-290{margin-top:9px;display:grid;gap:6px}.purpose-receipt-row-290{padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #eceef2;font-size:12px}
+.purpose-receipt-row-290 .receipt-main{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.purpose-receipt-row-290 .receipt-actions{display:flex;gap:4px}
+.purpose-receipt-alert-290{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff4e5;color:#8a5600;font-size:12px}.purpose-receipt-ok-290{background:#ecf8f1;color:#147a50}
+@media(max-width:640px){.purpose-receipt-row-290{align-items:flex-start}.purpose-receipt-row-290 .receipt-actions{flex-direction:column}}
+/* ---- [6] v300-mobile-line-layout-calendar ---- */
+/* ===== 35차: 모바일 전체 탭 줄형식·아이폰 글꼴·고정항목 달력 ===== */
+.recurring-calendar-body-300{display:block}
+.recurring-calendar-section-300.collapsed-300 .recurring-calendar-body-300{display:none}
+.recurring-calendar-head-300{margin-bottom:10px}
+.recurring-calendar-weekdays-300,
+.recurring-calendar-grid-300{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.recurring-calendar-weekdays-300{margin-bottom:6px}
+.recurring-calendar-weekdays-300 span{text-align:center;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0}
+.recurring-calendar-day-300{
+  position:relative;min-height:72px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);color:var(--text);padding:7px 6px;text-align:left;
+  display:flex;flex-direction:column;justify-content:space-between;gap:5px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease
+}
+.recurring-calendar-day-300:hover,.recurring-calendar-day-300:focus-visible{
+  background:var(--primary-soft);border-color:var(--primary);outline:none
+}
+.recurring-calendar-day-300.selected-300{
+  background:var(--primary-soft);border-color:var(--primary);
+  box-shadow:inset 0 0 0 1px var(--primary)
+}
+.recurring-calendar-day-300.empty-300{visibility:hidden;pointer-events:none}
+.recurring-calendar-date-300{font-size:12px;font-weight:500}
+.recurring-calendar-day-300.sunday-300 .recurring-calendar-date-300{color:var(--danger)}
+.recurring-calendar-day-300.saturday-300 .recurring-calendar-date-300{color:var(--blue)}
+.recurring-calendar-count-300{font-size:10px;color:var(--muted);font-weight:600}
+.recurring-calendar-dots-300{display:flex;gap:3px;flex-wrap:wrap;min-height:6px}
+.recurring-calendar-dot-300{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.recurring-calendar-dot-300.income{background:var(--good)}
+.recurring-calendar-dot-300.expense{background:var(--danger)}
+.recurring-calendar-dot-300.savings{background:var(--blue)}
+.recurring-calendar-selected-300{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.recurring-calendar-selected-title-300{font-size:14px;font-weight:600;margin-bottom:8px}
+.recurring-calendar-empty-300{text-align:center;color:var(--muted);font-size:12px;padding:22px 8px}
+body.dark .recurring-calendar-day-300{background:var(--panel)}
+body.dark .recurring-calendar-day-300.selected-300{background:var(--primary-soft)}
+
+@media(max-width:640px){
+  html,body,
+  button,input,select,textarea{
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important
+  }
+  body{font-size:13px;letter-spacing:-.12px}
+  .app{padding:10px 8px 92px}
+  .topbar{margin-bottom:11px}
+  .brand h1{font-size:19px}
+  .brand-heart{font-size:25px}
+  .active-view-bar{padding:8px 10px;margin-bottom:9px;border-radius:11px}
+  .active-view-title{font-size:13px}
+  .month-row{margin-bottom:10px}
+
+  .section{
+    padding:11px 9px;margin-bottom:9px;border:1px solid var(--line);
+    border-radius:14px;box-shadow:none
+  }
+  .section .section{
+    padding:9px 8px!important;margin-bottom:8px!important;
+    border-radius:11px;box-shadow:none
+  }
+  .section-head{margin-bottom:8px;gap:7px}
+  .section h2{font-size:15px;letter-spacing:-.25px}
+  .section h3{font-size:13px}
+  .subtle,.hint,.meta,.account-note,.settings-box p,.preview,.period-note{
+    font-size:10.5px;line-height:1.45
+  }
+  .notice{font-size:11px;line-height:1.48;padding:9px 10px;margin-bottom:9px;border-radius:10px}
+  .badge{font-size:9.5px;padding:3px 6px}
+  .small-btn{font-size:10.5px;padding:6px 8px;min-height:38px!important;border-radius:8px}
+  .primary-btn,.ghost-btn,.danger-btn{font-size:12px}
+  .section-head .actions{gap:5px}
+  .section-head .actions .small-btn{flex:1 1 auto}
+  .empty{font-size:11px;padding:23px 8px}
+
+  /* 모바일 필터도 두 칸씩 정돈 */
+  .panel .filters{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;margin-bottom:9px
+  }
+  .panel .filters>input,.panel .filters>select,.panel .filters>button{
+    width:100%!important;min-width:0!important
+  }
+  .panel .filters>button:only-child{grid-column:1/-1}
+
+  /* 공통 줄형식 목록 */
+  .panel .line-list:not(:empty),
+  #paymentGroups:not(:empty),#debtList:not(:empty),#cardList:not(:empty),
+  #favoriteQuickList:not(:empty),#favoriteManager:not(:empty),
+  #assetAssistant:not(:empty),.settings-grid,.category-columns,.stats-layout,
+  #globalSearchResults:not(:empty),#statsDetail:not(:empty),
+  .monthly-spending-summary-275:not(:empty),
+  .projection-grid-279:not(:empty),.overdraft-metrics-280:not(:empty),
+  .daily-balance-list-280:not(:empty),.purpose-receipt-list-290:not(:empty){
+    display:flex!important;flex-direction:column!important;gap:0!important;
+    border:1px solid var(--line);border-radius:11px;overflow:hidden;
+    background:var(--panel);box-shadow:none
+  }
+
+  /* 모든 카드형 항목을 한 줄씩 이어지는 목록으로 통일 */
+  .panel .line-list>.card-box,
+  #paymentGroups>.card-box,#debtList>.card-box,#cardList>.card-box,
+  #favoriteQuickList>.favorite-card,#favoriteManager>.favorite-card,
+  .settings-grid>.settings-box,.category-columns>.category-column,
+  .stats-layout>.chart-card,#globalSearchResults>.search-result,
+  #statsDetail>.card-box,#statsDetail>.chart-card,
+  #assetAssistant>.assistant-card{
+    margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+    border-radius:0!important;box-shadow:none!important;background:transparent!important;
+    padding:10px 9px!important
+  }
+  .panel .line-list>*:last-child,
+  #paymentGroups>*:last-child,#debtList>*:last-child,#cardList>*:last-child,
+  #favoriteQuickList>*:last-child,#favoriteManager>*:last-child,
+  .settings-grid>*:last-child,.category-columns>*:last-child,
+  .stats-layout>*:last-child,#globalSearchResults>*:last-child,
+  #statsDetail>*:last-child,#assetAssistant>*:last-child{
+    border-bottom:0!important
+  }
+  #assetAssistant>.assistant-card.good{border-left:4px solid var(--good)!important}
+  #assetAssistant>.assistant-card.warn{border-left:4px solid var(--warn)!important}
+  #assetAssistant>.assistant-card.danger{border-left:4px solid var(--danger)!important}
+  #assetAssistant>.assistant-card.info{border-left:4px solid var(--primary)!important}
+
+  .panel .card-box .top{align-items:center}
+  .panel .card-box strong,.favorite-card b,.assistant-card b{font-size:12.5px}
+  .panel .money{font-size:17px;margin:7px 0 3px}
+  .panel .card-box .actions,.favorite-card .actions{margin-top:7px!important;gap:5px}
+  .favorite-icon{font-size:17px!important;margin-bottom:3px}
+  .settings-box h3{font-size:12.5px;margin-bottom:4px}
+  .settings-box p{margin:3px 0 7px}
+
+  /* 기존 줄형식 요소의 글자와 간격 축소 */
+  .two-line-row,.line-row,.detail-edit-row-277,.dashboard-detail-row-276,.next-recurring-click-277{
+    padding:9px 8px!important
+  }
+  .two-line-row .row-top,.line-row-title{font-size:12.5px;gap:7px}
+  .two-line-row .row-top>span:last-child,.line-row-value{font-size:14px}
+  .two-line-row .row-sub,.line-row-meta,.spending-meta-275{
+    font-size:10.5px;line-height:1.4
+  }
+  .two-line-row .row-sub{margin-top:3px}
+  .two-line-row .row-sub>span:last-child{gap:4px}
+  .line-row{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px}
+  .line-row-meta{padding-left:13px}
+
+  /* 요약값도 카드 대신 줄 */
+  .summary-strip{margin-bottom:9px;border-radius:11px}
+  .summary-item{padding:9px 10px;gap:9px}
+  .summary-item span{font-size:11.5px;gap:7px}
+  .summary-item span::before{width:6px;height:6px}
+  .summary-item b{font-size:14.5px}
+  .cards-grid{border-radius:11px;margin-bottom:9px}
+  .stat{padding:9px 10px}
+  .stat .label{font-size:11.5px}
+  .stat .label::before{width:6px;height:6px}
+  .stat .value{font-size:15px}
+  .stat .sub{font-size:10px;padding-left:13px}
+
+  /* 월 소비 요약 칩도 세로 줄형식 */
+  .monthly-spending-summary-275{margin:8px 0 10px}
+  .monthly-spending-summary-275 .summary-chip-275{
+    width:100%;justify-content:space-between;margin:0;border:0!important;
+    border-bottom:1px solid var(--line)!important;border-radius:0!important;
+    padding:8px 9px;font-size:10.5px;background:transparent
+  }
+  .monthly-spending-summary-275 .summary-chip-275:last-child{border-bottom:0!important}
+  .monthly-spending-summary-275 .summary-chip-275 b{font-size:12.5px}
+
+  /* 모바일 표는 둥근 카드 여러 개 대신 연결된 줄 목록 */
+  .table-wrap{border:1px solid var(--line)!important;border-radius:11px!important;overflow:hidden!important}
+  tbody{display:block}
+  tr{
+    border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
+    padding:8px 9px!important;margin:0!important;background:transparent!important
+  }
+  tr:last-child{border-bottom:0!important}
+  td{font-size:11px;padding:3px 0}
+  td[data-label]::before{font-size:9.5px}
+
+  /* 세부 카드·예상잔액도 연결된 줄 */
+  .projection-card-279,.overdraft-metric-280,.daily-balance-row-280,
+  .purpose-receipt-row-290,.search-result{
+    margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+    border-radius:0!important;box-shadow:none!important;background:transparent!important;
+    padding:9px!important
+  }
+  .projection-card-279:last-child,.overdraft-metric-280:last-child,
+  .daily-balance-row-280:last-child,.purpose-receipt-row-290:last-child,
+  .search-result:last-child{border-bottom:0!important}
+  .projection-card-279 span,.overdraft-metric-280 span{font-size:10px}
+  .projection-card-279 b,.overdraft-metric-280 b{font-size:13px}
+  .daily-balance-top-280{font-size:12px}
+  .daily-balance-sub-280{font-size:10px}
+
+  .category-group{
+    margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0
+  }
+  .category-group:last-child{border-bottom:0}
+  .category-chip{font-size:10px;padding:4px 6px}
+  .period-box{border:1px solid var(--line);border-radius:11px;padding:9px;margin-bottom:9px}
+
+  /* 모바일 하단 메뉴 글자 축소 */
+  .bottom-nav button{min-width:76px;font-size:10px;padding-left:7px;padding-right:7px}
+  .mobile-label{font-size:15px}
+
+  /* 입력창은 아이폰 자동 확대 방지를 위해 16px 유지 */
+  dialog input,dialog select,dialog textarea{font-size:16px}
+
+  /* 고정항목 달력 */
+  .recurring-calendar-section-300{margin-top:10px!important}
+  .recurring-calendar-weekdays-300,.recurring-calendar-grid-300{gap:3px}
+  .recurring-calendar-weekdays-300 span{font-size:9px;padding:2px 0}
+  .recurring-calendar-day-300{
+    min-height:50px;border-radius:8px;padding:5px 4px;gap:2px
+  }
+  .recurring-calendar-date-300{font-size:10.5px}
+  .recurring-calendar-count-300{font-size:8.5px}
+  .recurring-calendar-dot-300{width:4px;height:4px}
+  .recurring-calendar-selected-300{margin-top:9px;padding-top:9px}
+  .recurring-calendar-selected-title-300{font-size:12.5px;margin-bottom:6px}
+}
+/* ---- [7] v310-all-tabs-layout ---- */
+/* ===== 35차: 홈 제거·All 통합·탭 구성 개편 ===== */
+.legacy-hidden-310,.legacy-compat-310{display:none!important}
+.all-calendar-modes-310{display:flex;gap:6px;flex-wrap:wrap}
+.all-calendar-modes-310 .small-btn{min-width:82px}
+.all-flow-positive-310{color:var(--good)!important}
+.all-flow-negative-310{color:var(--danger)!important}
+.all-calendar-values-310{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.all-calendar-income-310{color:var(--good);font-size:10px;font-weight:600}
+.all-calendar-expense-310{color:var(--danger);font-size:10px;font-weight:600}
+.all-calendar-net-310{color:var(--muted);font-size:9px;font-weight:600}
+.all-calendar-day-empty-310{opacity:.62}
+@media(max-width:640px){
+  .all-calendar-modes-310{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .all-calendar-modes-310 .small-btn{min-width:0;padding-left:4px;padding-right:4px}
+  #purchases .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #purchases .filters #purchaseSearch{grid-column:1/-1}
+  .all-calendar-income-310,.all-calendar-expense-310{font-size:8.5px}
+  .all-calendar-net-310{font-size:8px}
+}
+/* ---- [8] v312-ui-refinement ---- */
+/* ===== 35차: 필터·접기·설명·목록·통계·달력 개선 ===== */
+:root{--info-yellow:#ffd84d;--info-yellow-soft:#fff9d7}
+
+/* 모든 접기/펴기 버튼은 오른쪽 상단 + / - */
+.section.collapsible-274,.settings-box.collapsible-274{position:relative}
+.section.collapsible-274>.section-head,
+.settings-box.collapsible-274>.settings-box-head{
+  position:relative!important;padding-right:48px!important;min-height:34px
+}
+.collapse-toggle-274{
+  position:absolute!important;right:10px!important;top:10px!important;
+  width:32px!important;height:32px!important;min-width:32px!important;
+  padding:0!important;border-radius:9px!important;font-size:20px!important;
+  line-height:30px!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;z-index:12
+}
+.settings-box .collapse-toggle-274{right:9px!important;top:9px!important}
+.recurring-calendar-head-300{position:relative!important;padding-right:48px!important}
+#recurringCalendarToggle300{right:10px!important;top:10px!important}
+
+/* 설명 접기용 노란 원형 버튼 */
+.info-toggle-312{
+  position:absolute;right:50px;top:10px;width:32px;height:32px;min-width:32px;
+  border:1px solid #e9bd18;border-radius:50%;background:var(--info-yellow);
+  color:#5a4600;font-size:15px;font-weight:600;cursor:pointer;z-index:11;
+  display:inline-flex;align-items:center;justify-content:center
+}
+.info-toggle-312:hover,.info-toggle-312.active-312{filter:brightness(.96);box-shadow:0 0 0 3px rgba(255,216,77,.25)}.section .info-description-312{display:none!important}
+.section.info-open-312 .info-description-312{display:block!important}
+.section.info-open-312>.collapse-body-274>.notice.info-description-312,
+.section.info-open-312>.notice.info-description-312{display:block!important}
+.section-head .subtle.info-description-312{margin-top:7px!important}
+.notice.info-description-312{background:var(--info-yellow-soft);border-color:#f0d872}
+
+/* All 필터 */
+#purchaseAccountFilter312:disabled,#purchaseCardFilter:disabled{opacity:.42;cursor:not-allowed}
+.all-calendar-modes-310 .small-btn{
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease
+}
+.all-calendar-modes-310 .calendar-mode-active-312{
+  background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;
+  box-shadow:0 4px 12px rgba(91,109,246,.25)!important
+}
+
+/* 통계 그래프 클릭 */
+.chart-title-row-312{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.chart-title-row-312 h3{margin:0}
+.stats-major-button-312{
+  width:100%;border:0;background:transparent;color:inherit;font:inherit;
+  padding:0;margin:0;text-align:left;cursor:pointer;border-radius:9px
+}
+.stats-major-button-312:hover,.stats-major-button-312:focus-visible{
+  background:var(--primary-soft);outline:none
+}
+.stats-major-button-312 .bar-row{padding:5px 6px;margin:0}
+.stats-major-button-312.selected-312{background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.stats-pie-wrap-312{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.stats-pie-svg-312{width:190px;height:190px;flex:0 0 190px;transform:rotate(-90deg)}
+.stats-pie-bg-312{fill:none;stroke:var(--soft);stroke-width:22}
+.stats-pie-segment-312{
+  fill:none;stroke-width:22;cursor:pointer;transition:stroke-width .15s ease,opacity .15s ease
+}
+.stats-pie-segment-312:hover,.stats-pie-segment-312.selected-312{stroke-width:28;opacity:.9}
+.stats-pie-center-312{
+  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  text-align:center;pointer-events:none
+}
+.stats-pie-container-312{position:relative;width:190px;height:190px}
+.stats-pie-center-312 span{display:block;color:var(--muted);font-size:11px}
+.stats-pie-center-312 b{display:block;margin-top:4px;font-size:16px}
+.stats-legend-312{flex:1;min-width:220px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.stats-legend-row-312{
+  border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;
+  padding:9px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:8px;text-align:left;cursor:pointer
+}
+.stats-legend-row-312:last-child{border-bottom:0}
+.stats-legend-row-312:hover,.stats-legend-row-312.selected-312{background:var(--primary-soft)}
+.stats-detail-list-312{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.stats-detail-row-312{
+  padding:10px;border-bottom:1px solid var(--line);display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center
+}
+.stats-detail-row-312:last-child{border-bottom:0}
+.stats-detail-title-312{font-weight:600}
+.stats-detail-amount-312{font-weight:700;font-size:15px}
+.stats-detail-meta-312{color:var(--muted);font-size:11px;grid-column:1/-1}
+
+/* 카드값 카드별 접기 */
+.payment-group-312{position:relative;border-bottom:1px solid var(--line);padding:11px 48px 11px 10px}
+.payment-group-312:last-child{border-bottom:0}
+.payment-toggle-312{
+  position:absolute;right:9px;top:9px;width:32px;height:32px;border:1px solid var(--line);
+  border-radius:9px;background:var(--soft);font-size:20px;font-weight:600;cursor:pointer
+}
+.payment-summary-312{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}
+.payment-summary-312 strong{font-size:14px}
+.payment-total-312{font-size:17px;font-weight:700}
+.payment-meta-312{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.4}
+.payment-detail-312{display:none;margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.payment-group-312.open-312 .payment-detail-312{display:block}
+.payment-line-312{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:11px}
+.payment-line-312:last-child{border-bottom:0}
+
+/* 간결한 공통 줄목록 */
+.compact-list-312{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+.compact-row-312{
+  position:relative;padding:10px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center
+}
+.compact-row-312:last-child{border-bottom:0}
+.compact-row-title-312{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.compact-row-value-312{font-weight:700;font-size:15px;white-space:nowrap}
+.compact-row-meta-312{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.4;min-width:0}
+.compact-row-actions-312{grid-column:1/-1;display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap}
+.compact-row-actions-312 .small-btn{min-height:34px}
+.compact-all-row-312{
+  position:relative;padding:10px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:center;
+  cursor:pointer
+}
+.compact-all-row-312:last-child{border-bottom:0}
+.compact-all-date-312{color:var(--muted);font-size:10.5px}
+.compact-all-main-312{min-width:0;font-weight:600;overflow-wrap:anywhere}
+.compact-all-amount-312{font-weight:700;font-size:15px;white-space:nowrap}
+.compact-all-meta-312{grid-column:1/3;color:var(--muted);font-size:10.5px;line-height:1.35}
+.compact-all-actions-312{grid-column:3;display:flex;gap:4px;justify-content:flex-end}
+.compact-all-actions-312 .small-btn{min-height:32px;padding:5px 7px}
+
+/* 전체 고정 달력 모드 */
+.recurring-calendar-mode-312{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.recurring-calendar-mode-btn-312.active-312{
+  background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important
+}
+
+/* 검색·설정 줄 형식 강화 */
+#globalSearchResults,#assetAssistant,#favoriteManager,.settings-grid{
+  border:1px solid var(--line);border-radius:11px;overflow:hidden;gap:0!important
+}
+#globalSearchResults>*,
+#assetAssistant>*,
+#favoriteManager>*,
+.settings-grid>.settings-box{
+  margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+  border-radius:0!important;box-shadow:none!important
+}
+#globalSearchResults>*:last-child,
+#assetAssistant>*:last-child,
+#favoriteManager>*:last-child,
+.settings-grid>.settings-box:last-child{border-bottom:0!important}
+
+@media(max-width:640px){
+  /* Safari 월 입력칸이 옆 칸을 침범하지 않도록 강제 */
+  #purchases .filters>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important}
+  #purchaseMonthFilter{
+    -webkit-appearance:none!important;appearance:none!important;
+    padding-left:8px!important;padding-right:6px!important;font-size:13px!important
+  }
+  #purchases .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+
+  /* 접기·설명 버튼 오른쪽 상단 고정 */
+  .collapse-toggle-274{right:7px!important;top:7px!important;width:30px!important;height:30px!important}
+  .info-toggle-312{right:43px;top:7px;width:30px;height:30px}
+  .section.collapsible-274>.section-head,.settings-box.collapsible-274>.settings-box-head{padding-right:42px!important}
+  .section.has-info-312>.section-head{padding-right:78px!important}
+
+  /* All 목록 세로 길이 최소화 */
+  .compact-all-row-312{padding:8px 7px;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 6px}
+  .compact-all-date-312{font-size:9.5px}
+  .compact-all-main-312{font-size:12px}
+  .compact-all-amount-312{font-size:13.5px}
+  .compact-all-meta-312{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .compact-all-actions-312{gap:3px}
+  .compact-all-actions-312 .small-btn{font-size:9.5px;min-height:29px!important;padding:4px 6px!important}
+
+  /* 통장·카드, 금전거래 등 줄 높이 단축 */
+  .compact-row-312{padding:8px 7px;gap:3px 6px}
+  .compact-row-title-312{font-size:12px}
+  .compact-row-value-312{font-size:13.5px}
+  .compact-row-meta-312{font-size:9.5px;line-height:1.3}
+  .compact-row-actions-312{
+    position:absolute;right:7px;bottom:7px;grid-column:auto;gap:3px
+  }
+  .compact-row-actions-312 .small-btn{font-size:9.5px;min-height:29px!important;padding:4px 6px!important}
+  .compact-row-312.has-actions-312{padding-right:112px;min-height:68px}
+
+  /* 카드값 */
+  #paymentGroups{display:block!important}
+  .payment-group-312{padding:8px 42px 8px 7px}
+  .payment-toggle-312{right:6px;top:6px;width:30px;height:30px}
+  .payment-summary-312 strong{font-size:12px}
+  .payment-total-312{font-size:14px}
+  .payment-meta-312{font-size:9.5px}
+  .payment-line-312{font-size:9.5px;padding:5px 0}
+
+  /* 통계 */
+  .chart-title-row-312{align-items:center}
+  .chart-title-row-312 .small-btn{font-size:9px!important;padding:5px 6px!important;min-height:29px!important}
+  .stats-major-button-312 .bar-row{
+    display:grid!important;grid-template-columns:80px minmax(0,1fr) auto!important;
+    gap:5px!important;padding:4px 3px!important
+  }
+  .stats-major-button-312 .bar-label{font-size:9.5px!important}
+  .stats-major-button-312 .bar-value{font-size:9.5px!important}
+  .stats-pie-wrap-312{display:block}
+  .stats-pie-container-312{width:150px;height:150px;margin:0 auto 10px}
+  .stats-pie-svg-312{width:150px;height:150px}
+  .stats-legend-312{min-width:0}
+  .stats-legend-row-312{padding:7px;font-size:10px}
+  .stats-detail-row-312{padding:7px;gap:3px 6px}
+  .stats-detail-title-312{font-size:11px}
+  .stats-detail-amount-312{font-size:13px}
+  .stats-detail-meta-312{font-size:9.5px}
+
+  /* 고정 달력 */
+  .recurring-calendar-mode-312{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .recurring-calendar-mode-312 .small-btn{font-size:9.5px!important;padding:5px!important;min-height:31px!important}
+
+  /* 검색·설정 */
+  #smart .section,#settings .section{padding:8px 7px}
+  #globalSearchResults>*,
+  #assetAssistant>*,
+  #favoriteManager>*,
+  .settings-grid>.settings-box{padding:8px 7px!important}
+  .settings-box h3{font-size:11.5px!important}
+  .settings-box p{font-size:9.5px!important;line-height:1.35!important;margin:3px 0 6px!important}
+}
+/* ---- [9] v313-layout-interaction-fixes ---- */
+/* ===== 35차: PC 단일 줄, 모바일 버튼 축소, 통계·달력·분류 UI 보정 ===== */
+
+/* PC에서도 카드/안내가 한 줄에 하나씩 */
+/* 설명/접기 버튼은 반드시 헤더를 기준으로 배치 */
+.section-head,
+.settings-box-head,
+.recurring-calendar-head-300{
+  position:relative!important
+}
+.collapse-toggle-274,
+#recurringCalendarToggle300{
+  z-index:2!important
+}
+
+/* 작고 덜 눈에 띄는 노란 확성기 */
+.info-toggle-312,
+.info-toggle-313{
+  position:absolute!important;  border:1px solid #e7c95b!important;  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  cursor:pointer;
+  z-index:2!important
+}
+.info-toggle-312:hover,
+.info-toggle-312.active-312,
+.info-toggle-313:hover,
+.info-toggle-313.active-313{
+  background:#ffe987!important;
+  box-shadow:none!important;
+  filter:none!important
+}
+
+/* 모드 선택 버튼은 눌린 상태가 확실히 보이도록 */
+.mode-selected-313,
+.all-calendar-modes-310 .mode-selected-313,
+.recurring-calendar-mode-312 .mode-selected-313{
+  background:#5868f5!important;
+  border-color:#5868f5!important;
+  color:#fff!important;
+  font-weight:600!important;
+  box-shadow:0 3px 9px rgba(88,104,245,.28)!important
+}
+/* 고정 달력 월별 선택 */
+.recurring-calendar-mode-312{
+  align-items:center
+}
+.recurring-calendar-month-313{
+  display:none;
+  min-width:150px;
+  width:auto;
+  padding:7px 9px
+}
+.recurring-calendar-mode-312.month-mode-313 .recurring-calendar-month-313{
+  display:block
+}
+
+/* 통계 그래프: 클릭 가능한 영역 명확화 */
+.stats-major-button-313{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:inherit;
+  padding:0;
+  margin:0;
+  text-align:left;
+  cursor:pointer;
+  border-radius:9px
+}
+.stats-major-button-313:hover,
+.stats-major-button-313:focus-visible,
+.stats-major-button-313.selected-313{
+  background:var(--primary-soft);
+  outline:none;
+  box-shadow:inset 0 0 0 1px var(--primary)
+}
+.stats-pie-segment-313{
+  fill:none;
+  stroke-width:22;
+  cursor:pointer;
+  pointer-events:stroke;
+  transition:stroke-width .15s ease,opacity .15s ease
+}
+.stats-pie-segment-313:hover,
+.stats-pie-segment-313.selected-313{
+  stroke-width:29;
+  opacity:.9
+}
+.stats-legend-row-313{
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  color:inherit;
+  padding:9px 10px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  text-align:left;
+  cursor:pointer
+}
+.stats-legend-row-313:last-child{border-bottom:0}
+.stats-legend-row-313:hover,
+.stats-legend-row-313.selected-313{background:var(--primary-soft)}
+
+/* 분류 관리: 대분류 가로 탭 + 선택된 소분류 */
+.category-columns{
+  grid-template-columns:1fr!important
+}
+.category-tab-strip-313{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 0 8px;
+  scroll-snap-type:x proximity
+}
+.category-tab-strip-313::-webkit-scrollbar{display:none}
+.category-major-tab-313{
+  flex:0 0 auto;
+  white-space:nowrap;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:999px;
+  padding:7px 11px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  scroll-snap-align:start
+}
+.category-major-tab-313.active-313{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary)
+}
+.category-selected-panel-313{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden
+}
+.category-selected-head-313{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px;
+  border-bottom:1px solid var(--line)
+}
+.category-selected-name-313{font-weight:600}
+.category-selected-actions-313{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  justify-content:flex-end
+}
+.category-sub-list-313{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:10px
+}
+.category-sub-list-313::-webkit-scrollbar{display:none}
+.category-sub-item-313{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 9px;
+  background:var(--soft);
+  white-space:nowrap;
+  font-size:11px
+}
+
+/* 고정항목 목록 버튼을 오른쪽 한 줄에 짧게 */
+.recurring-row-actions-313{
+  display:flex;
+  gap:4px;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:nowrap
+}
+
+/* 하단 메뉴가 내용 버튼에 가려지지 않도록 */
+.bottom-nav{z-index:100!important}
+@media(max-width:640px){
+  .app{
+    padding-bottom:calc(126px + env(safe-area-inset-bottom))!important
+  }
+
+  /* 접기/펴기 및 설명 버튼을 더 작게 */
+  .collapse-toggle-274,
+  #recurringCalendarToggle300{
+    right:6px!important;
+    top:6px!important;
+    width:25px!important;
+    height:25px!important;
+    min-width:25px!important;
+    min-height:25px!important;
+    padding:0!important;
+    border-radius:7px!important;
+    font-size:16px!important;
+    line-height:23px!important
+  }
+  .info-toggle-312,
+  .info-toggle-313{
+    right:35px!important;
+    top:6px!important;
+    width:21px!important;
+    height:21px!important;
+    min-width:21px!important;
+    min-height:21px!important;
+    border-radius:6px!important;
+    font-size:11px!important
+  }
+  .section.collapsible-274>.section-head,
+  .settings-box.collapsible-274>.settings-box-head,
+  .recurring-calendar-head-300{
+    padding-right:36px!important;
+    min-height:28px!important
+  }
+  .section.has-info-312>.section-head,
+  .section.has-info-313>.section-head{
+    padding-right:64px!important
+  }
+
+  /* 수정/삭제/ON 등 작은 동작 버튼 높이 축소 */
+  .two-line-row .small-btn,
+  .compact-row-actions-312 .small-btn,
+  .compact-all-actions-312 .small-btn,
+  .category-selected-actions-313 .small-btn,
+  .payment-detail-312 .small-btn,
+  .settings-box .small-btn,
+  .assistant-card .small-btn{
+    min-height:25px!important;
+    height:auto!important;
+    padding:3px 6px!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+    border-radius:7px!important
+  }
+
+  /* 고정항목: 메타와 버튼이 겹치지 않게 2단, 버튼은 짧게 */
+  .two-line-row .row-sub{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:4px 6px!important;
+    align-items:center!important
+  }
+  .two-line-row .row-sub>span:first-child{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap
+  }
+  .two-line-row .row-sub>span:last-child{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:3px!important;
+    justify-content:flex-end!important
+  }
+  .recurring-row-actions-313{gap:3px}
+
+  /* 달력 헤더의 버튼 겹침 방지 */
+  .recurring-calendar-head-300{
+    display:block!important
+  }
+  .recurring-calendar-mode-312{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:5px!important;
+    padding-right:0!important
+  }
+  .recurring-calendar-month-313{
+    grid-column:1/-1;
+    width:100%!important;
+    min-width:0!important;
+    font-size:13px!important;
+    padding:6px 8px!important
+  }
+  .recurring-calendar-mode-312 .small-btn{
+    min-height:29px!important;
+    padding:4px 5px!important;
+    font-size:9px!important
+  }
+
+  /* PC용 단일 행 구조를 모바일에서도 유지 */
+  .settings-grid,
+  .assistant-grid{
+    display:flex!important;
+    flex-direction:column!important
+  }
+
+  /* 분류 탭 및 버튼 축소 */
+  .category-column{padding:8px!important}
+  .category-column-head{margin-bottom:7px!important}
+  .category-major-tab-313{padding:5px 8px;font-size:10px}
+  .category-selected-head-313{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    padding:7px;
+    gap:5px
+  }
+  .category-selected-name-313{font-size:12px}
+  .category-selected-actions-313{gap:3px}
+  .category-sub-list-313{padding:7px;gap:5px}
+  .category-sub-item-313{padding:5px 7px;font-size:9.5px}
+
+  /* 하단 탭과 떠 있는 버튼의 레이어 충돌 방지 */
+  .bottom-nav{
+    z-index:100!important;
+  }
+  .section-head .info-toggle-312,
+  .section-head .info-toggle-313,
+  .section-head .collapse-toggle-274{
+    z-index:2!important
+  }
+}
+/* ---- [10] v320-stability-style ---- */
+/* ===== 35차 안정화: 공통 접기 시스템·월 버튼 정렬·누적 보정 통합 ===== */
+
+.collapsible-320{position:relative}
+.section.collapsible-320 > .section-head,
+.settings-box.collapsible-320 > .settings-title-row-315{
+  position:relative!important;
+  padding-right:42px!important
+}
+.collapse-toggle-320{
+  position:absolute!important;
+  right:8px!important;
+  top:8px!important;
+  width:29px!important;
+  height:29px!important;
+  min-width:29px!important;
+  min-height:29px!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid var(--line)!important;
+  border-radius:8px!important;
+  background:var(--panel)!important;
+  color:var(--text)!important;
+  font-size:18px!important;
+  line-height:1!important;
+  font-weight:600!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  z-index:4!important
+}
+.collapse-toggle-320:hover{background:var(--soft)!important}
+.collapsible-320.collapsed-320 > .collapse-body-320{display:none!important}
+.section.collapsible-320.collapsed-320 > .section-head,
+.settings-box.collapsible-320.collapsed-320 > .settings-title-row-315{
+  margin-bottom:0!important
+}
+.collapse-body-320{min-width:0}
+
+#settings .settings-title-row-315{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:34px!important;
+  margin:0 0 6px!important
+}
+#settings .settings-title-row-315 h3{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important
+}
+#settings .settings-title-actions-315{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex:0 0 auto!important;
+  gap:5px!important;
+  max-width:calc(72% - 34px)!important;
+  margin-right:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  white-space:nowrap!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important
+}
+#settings .settings-title-actions-315::-webkit-scrollbar{display:none!important}
+#settings .settings-title-actions-315 button{
+  flex:0 0 auto!important;
+  margin:0!important
+}
+
+.info-toggle-312,
+.info-toggle-313{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+  border-radius:0!important;
+  width:21px!important;
+  height:21px!important;
+  min-width:21px!important;
+  min-height:21px!important;
+  padding:0!important;
+  color:#c69200!important;
+  font-size:13px!important;
+  line-height:21px!important;
+  right:38px!important;
+  top:8px!important
+}
+.section.has-info-312 > .section-head{padding-right:69px!important}
+
+.mode-selected-313{
+  background:#5868f5!important;
+  border-color:#5868f5!important;
+  color:#fff!important;
+  font-weight:600!important;
+  box-shadow:0 3px 10px rgba(88,104,245,.28)!important
+}
+.mode-unselected-313{
+  background:var(--panel)!important;
+  border-color:var(--line)!important;
+  color:var(--text)!important;
+  box-shadow:none!important
+}
+
+.category-major-tab-313,
+.category-sub-item-313{border-radius:7px!important}
+
+/* 파란 이번 달 버튼을 부모 높이와 정확히 같게 맞추고 중앙 정렬 */
+.month-picker-276{  align-items:stretch!important
+}
+.month-picker-276 input{  box-sizing:border-box!important
+}
+.month-today-icon-276{  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  align-self:stretch!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  transform:none!important
+}
+
+#purchaseCalendar,
+#recurringCalendarBody300,
+#recurringCalendarGrid300{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box
+}
+#purchaseCalendar .calendar-grid,
+.recurring-calendar-weekdays-300,
+.recurring-calendar-grid-300{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important
+}
+#purchaseCalendar .calendar-grid > *,
+.recurring-calendar-weekdays-300 > *,
+.recurring-calendar-grid-300 > *{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important
+}
+
+.settings-grid,
+.assistant-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--panel)
+}
+.settings-grid > .settings-box,
+.assistant-grid > .assistant-card{
+  width:100%!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid var(--line)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  box-sizing:border-box
+}
+.settings-grid > .settings-box:last-child,
+.assistant-grid > .assistant-card:last-child{border-bottom:0!important}
+
+@media(max-width:640px){
+  .section.collapsible-320 > .section-head,
+  .settings-box.collapsible-320 > .settings-title-row-315{
+    padding-right:34px!important;
+    min-height:27px!important
+  }
+  .collapse-toggle-320{
+    right:5px!important;
+    top:5px!important;
+    width:24px!important;
+    height:24px!important;
+    min-width:24px!important;
+    min-height:24px!important;
+    border-radius:7px!important;
+    font-size:15px!important
+  }
+  .info-toggle-312,
+  .info-toggle-313{
+    right:31px!important;
+    top:5px!important;
+    width:18px!important;
+    height:18px!important;
+    min-width:18px!important;
+    min-height:18px!important;
+    font-size:11px!important
+  }
+  .section.has-info-312 > .section-head{padding-right:56px!important}
+
+  #settings .settings-title-row-315{
+    gap:5px!important;
+    min-height:27px!important;
+    margin-bottom:4px!important
+  }
+  #settings .settings-title-row-315 h3{font-size:11.5px!important}
+  #settings .settings-title-actions-315{
+    gap:3px!important;
+    max-width:calc(68% - 26px)!important
+  }
+  #settings .settings-title-actions-315 button{
+    min-height:23px!important;
+    padding:3px 6px!important;
+    font-size:8.5px!important;
+    line-height:1.1!important;
+    border-radius:6px!important
+  }
+
+  .panel .section-head > .actions:not(.all-calendar-modes-310){
+    width:100%!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    margin-top:6px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    flex-wrap:nowrap!important;
+    scrollbar-width:none!important
+  }
+  .panel .section-head > .actions:not(.all-calendar-modes-310)::-webkit-scrollbar{
+    display:none!important
+  }
+  .panel .section-head > .actions:not(.all-calendar-modes-310) > *{
+    flex:0 0 auto!important
+  }
+
+  .month-picker-276{height:42px!important}
+  .month-today-icon-276{
+    height:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important
+  }
+
+  #purchases .section:has(#purchaseCalendar),
+  #recurringCalendarSection300,
+  #purchaseCalendar,
+  #recurringCalendarBody300{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-x:hidden!important
+  }
+  #purchaseCalendar .calendar-grid,
+  .recurring-calendar-weekdays-300,
+  .recurring-calendar-grid-300{
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    gap:3px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important
+  }
+  #purchaseCalendar .calendar-head{
+    min-width:0!important;
+    width:auto!important;
+    padding:3px 0!important;
+    font-size:9.5px!important;
+    text-align:center!important
+  }
+  #purchaseCalendar .calendar-day{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:69px!important;
+    padding:6px 4px!important;
+    border-radius:10px!important;
+    overflow:hidden!important
+  }
+  #purchaseCalendar .all-calendar-income-310,
+  #purchaseCalendar .all-calendar-expense-310,
+  #purchaseCalendar .all-calendar-net-310,
+  #purchaseCalendar .calendar-count{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    font-size:8px!important;
+    line-height:1.22!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    overflow:hidden!important
+  }
+  .recurring-calendar-day-300{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:5px 3px!important;
+    overflow:hidden!important
+  }
+
+  .category-major-tab-313,
+  .category-sub-item-313{border-radius:6px!important}
+}

@@ -1,0 +1,1173 @@
+/*! 가계부 스타일: 04-recurring-filters — 고정 필터·조회월/일·대출내역·이체 알림·카드 대신 결제(v360~v368) */
+/* ---- [18] v360-fixed-filter-style ---- */
+/* ===== 36차: All 고정 필터 구조 ===== */
+.legacy-all-filters-360{
+  display:none!important;
+}
+.all-fixed-filters-360{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(130px,1fr)) repeat(4,minmax(125px,1fr));
+  gap:8px;
+  align-items:end;
+  margin-bottom:9px;
+}
+.all-fixed-month-field-360{
+  display:flex;
+  flex-direction:column;  min-width:0;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:600;
+}
+.all-fixed-month-field-360 input{
+  width:100%;
+  min-width:0;
+}
+.all-month-optional-360{
+  min-height:11px;
+  color:var(--muted);
+  font-size:7.5px;
+  font-weight:500;
+}
+.all-fixed-filter-button-360{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  padding:8px 11px!important;
+  border:1px solid var(--line)!important;
+  border-radius:11px!important;
+  background:var(--panel)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  font-size:11px!important;
+  font-weight:500!important;
+}
+.all-fixed-filter-button-360.active-360{
+  border-color:#9ba5ff!important;
+  background:#f2f3ff!important;
+  color:#4350d5!important;
+}
+.all-fixed-filter-label-360{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.all-fixed-filter-arrow-360{
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:8px;
+}
+.all-fixed-filter-button-360.active-360 .all-fixed-filter-arrow-360{
+  color:#4350d5;
+}
+.all-fixed-search-360{
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+}
+.all-fixed-filter-menu-360{
+  position:fixed;
+  z-index:10020;
+  width:min(290px,calc(100vw - 24px));
+  max-height:min(430px,70vh);
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--panel);
+  box-shadow:0 18px 52px rgba(25,32,68,.24);
+  overflow:auto;
+}
+.all-fixed-filter-menu-360[hidden]{
+  display:none!important;
+}
+.all-fixed-filter-menu-head-360{
+  position:sticky;
+  top:-10px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:-10px -10px 8px;
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.all-fixed-filter-menu-close-360{
+  width:27px;
+  height:27px;
+  min-width:27px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:17px;
+}
+.all-fixed-filter-options-360{
+  display:grid;
+  gap:4px;
+}
+.all-fixed-filter-option-360{
+  display:grid!important;  align-items:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-height:36px!important;
+  padding:7px 8px!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  text-align:left!important;
+  box-shadow:none!important;
+}
+.all-fixed-filter-option-360:hover:not(:disabled){
+  border-color:var(--line)!important;
+  background:var(--soft)!important;
+}
+.all-fixed-filter-option-360.selected-360{
+  border-color:#b4bbff!important;
+  background:#f2f3ff!important;
+  color:#3f4dd0!important;
+  font-weight:500!important;
+}
+.all-fixed-filter-option-360:disabled{
+  opacity:.34!important;
+  cursor:not-allowed!important;
+}
+.all-fixed-filter-check-360{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:var(--panel);
+  font-size:11px;
+}
+.selected-360 .all-fixed-filter-check-360{
+  border-color:#6f7af2;
+  background:#6f7af2;
+  color:#fff;
+}
+.all-fixed-filter-count-360{
+  color:var(--muted);
+  font-size:9px;
+}
+.all-fixed-filter-menu-footer-360{
+  position:sticky;
+  bottom:-10px;
+  display:flex;
+  justify-content:flex-end;
+  margin:8px -10px -10px;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+  background:var(--panel);
+}
+.all-range-chip-360{
+  border-color:#cfd4e5!important;
+  color:var(--muted)!important;
+}
+.all-filter-empty-note-360{
+  padding:10px;
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+}
+
+@media(max-width:1100px){
+  .all-fixed-filters-360{
+    grid-template-columns:repeat(4,minmax(125px,1fr));
+  }
+}
+@media(max-width:720px){
+  .all-fixed-filters-360{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  .all-fixed-filter-button-360,
+  .all-fixed-search-360{
+    min-height:39px!important;
+    font-size:10px!important;
+  }
+  .all-fixed-filter-menu-360{
+    left:12px!important;
+    right:12px!important;
+    bottom:84px!important;
+    top:auto!important;
+    width:auto!important;
+    max-height:62vh;
+  }
+}
+/* ---- [19] v361-month-day-style ---- */
+/* ===== 36.1차: 조회 월 + 선택 일 ===== */
+.month-field-label-line-361{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:6px!important;
+  min-height:12px;
+}
+.month-field-inline-hint-361{
+  color:var(--muted);
+  font-size:7.5px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.all-fixed-month-field-360{
+  gap:4px!important;
+}
+.month-day-control-361{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel);
+  overflow:hidden;
+}
+.month-day-control-361 input[type="month"]{
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  padding:7px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.month-day-button-361{
+  min-width:60px!important;
+  min-height:40px!important;
+  padding:5px 8px!important;
+  border:0!important;
+  border-left:1px solid var(--line)!important;
+  border-radius:0!important;
+  background:var(--soft)!important;
+  color:var(--muted)!important;
+  box-shadow:none!important;
+  font-size:9px!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+}
+.month-day-button-361:disabled{
+  opacity:.42!important;
+  cursor:not-allowed!important;
+}
+.month-day-button-361.selected-361{
+  background:#f0f2ff!important;
+  color:#4654d9!important;
+}
+.month-day-menu-361{
+  position:fixed;
+  z-index:10040;
+  width:min(286px,calc(100vw - 24px));
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--panel);
+  box-shadow:0 18px 52px rgba(25,32,68,.24);
+}
+.month-day-menu-361[hidden]{
+  display:none!important;
+}
+.month-day-menu-head-361{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.month-day-menu-close-361{
+  width:27px;
+  height:27px;
+  min-width:27px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:17px;
+}
+.month-day-whole-361{
+  width:100%!important;
+  min-height:35px!important;
+  margin-bottom:7px!important;
+  padding:6px 8px!important;
+  border:1px solid var(--line)!important;
+  border-radius:9px!important;
+  background:var(--soft)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  font-size:10px!important;
+  font-weight:600!important;
+}
+.month-day-whole-361.selected-361{
+  border-color:#9ba5ff!important;
+  background:#f0f2ff!important;
+  color:#4654d9!important;
+}
+.month-day-weekdays-439{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;
+  margin:1px 0 3px;
+  color:var(--muted);
+  font-size:8.5px;
+  font-weight:600;
+  text-align:center;
+  line-height:1.2;
+}
+.month-day-weekdays-439 span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:18px;
+}
+.month-day-grid-361{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;
+}
+.month-day-blank-439{
+  min-width:0;
+  min-height:31px;
+}
+.month-day-option-361{
+  min-width:0!important;
+  min-height:31px!important;
+  padding:3px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  font-size:9.5px!important;
+}
+.month-day-option-361:hover{
+  border-color:var(--line)!important;
+  background:var(--soft)!important;
+}
+.month-day-option-361.selected-361{
+  border-color:#8792f5!important;
+  background:#6572eb!important;
+  color:#fff!important;
+  font-weight:600!important;
+}
+.month-day-precision-note-361{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:8px;
+}
+.month-picker-276.month-day-ready-361{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto!important;
+  align-items:stretch!important;
+}
+.month-picker-276.month-day-ready-361 > input[type="month"]{
+  min-width:0!important;
+}
+.month-picker-276.month-day-ready-361 .month-day-button-361{
+  border-left:1px solid var(--line)!important;
+}
+.payment-range-field-340 .month-day-control-361,
+.filters .month-day-control-361,
+.period-fields .month-day-control-361,
+.recurring-calendar-mode-312 .month-day-control-361{
+  min-width:145px;
+}
+.recurring-calendar-mode-312 .month-day-control-361{
+  display:none;
+}
+.recurring-calendar-mode-312.month-mode-313 .month-day-control-361{
+  display:grid;
+}
+.period-fields .month-day-control-361{
+  display:none;
+}
+.period-fields:has(#statsPeriodMode option:checked[value="month"])
+  .month-day-control-361{
+  display:grid;
+}
+.all-fixed-month-field-360 .month-day-control-361{
+  min-height:42px;
+}
+
+@media(max-width:720px){
+  .month-day-control-361{
+    min-height:39px;
+  }
+  .month-day-control-361 input[type="month"],
+  .month-day-button-361{
+    min-height:37px!important;
+  }
+  .month-day-button-361{
+    min-width:55px!important;
+    padding:4px 6px!important;
+    font-size:8.5px!important;
+  }
+  .month-day-menu-361{
+    left:12px!important;
+    right:12px!important;
+    bottom:84px!important;
+    top:auto!important;
+    width:auto!important;
+  }
+  .month-day-grid-361{
+    gap:3px;
+  }
+}
+/* ---- [20] v363-korean-ime-style ---- */
+/* ===== 36.3차: 통장거래 항목·메모 한글 IME ===== */
+#cashflowDescription,
+#cashflowMemo{  text-transform:none!important;
+  unicode-bidi:plaintext;
+  ime-mode:active;
+}
+/* ---- [21] v364-loan-account-history-style ---- */
+/* ===== 36.4차: 대출내역·통장 전체장부·항상 이체예정 ===== */
+
+/* 35.3차에서 모바일 summary-strip의 flex 방향을 바꾸지 않아
+   각 칸의 124px flex-basis가 높이로 적용되던 오류 수정 */
+@media(max-width:640px){
+  #loans .summary-strip{
+    flex-direction:row!important;
+    align-items:stretch!important;
+    gap:0!important;
+  }
+  #loans .summary-item{
+    flex:0 0 150px!important;
+    min-height:0!important;
+    padding:10px 11px!important;
+  }
+}
+
+.loan-list-clickable-364{
+  cursor:pointer;
+}
+.loan-list-clickable-364:hover,
+.loan-list-clickable-364:focus-visible{
+  background:var(--soft);
+  outline:none;
+}
+.loan-history-hint-364{
+  color:var(--primary);
+  font-size:10px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.loan-history-filters-364,
+.account-history-filters-364{
+  display:grid;
+  grid-template-columns:minmax(130px,1fr) repeat(2,minmax(130px,1fr)) minmax(150px,1.2fr) auto;
+  gap:7px;
+  align-items:end;
+  margin-bottom:9px;
+}.loan-history-filters-364 label,
+.account-history-filters-364 label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:500;
+}
+.account-history-summary-364{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:9px;
+}
+.account-history-chip-364{
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--muted);
+  font-size:9px;
+}
+.account-history-chip-364 b{
+  margin-left:3px;
+  color:var(--text);
+}
+.account-history-group-364{
+  margin-bottom:11px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.account-history-group-head-364{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  background:var(--soft);
+}
+.account-history-group-head-364 strong{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.account-history-group-meta-364{
+  color:var(--muted);
+  font-size:9px;
+  text-align:right;
+}
+.account-history-row-364,
+.loan-history-row-364{
+  display:grid;
+  grid-template-columns:86px 86px minmax(0,1fr) 105px 120px;
+  gap:8px;
+  align-items:center;
+  padding:9px 11px;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+}
+.account-history-row-364:last-child,
+.loan-history-row-364:last-child{
+  border-bottom:0;
+}
+.account-history-title-364{
+  min-width:0;
+}
+.account-history-title-364 b{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.account-history-title-364 small{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.account-history-change-364,
+.account-history-balance-364{
+  text-align:right;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.account-history-change-364.positive{
+  color:var(--good);
+}
+.account-history-change-364.negative{
+  color:var(--danger);
+}
+.account-history-empty-364{
+  padding:14px;
+  color:var(--muted);
+  text-align:center;
+  font-size:10px;
+}
+.loan-history-row-364{
+  grid-template-columns:90px minmax(0,1fr) 115px 120px;
+}
+.planned-transfer-button-364{
+  border-color:#c9cff8!important;
+  color:#4b58d5!important;
+}
+
+@media(max-width:760px){
+  .loan-history-filters-364,
+  .account-history-filters-364{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .account-history-filters-364>select,
+  .account-history-filters-364>#accountHistorySearch364{
+    grid-column:1/-1;
+  }
+  .account-history-row-364,
+  .loan-history-row-364{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 8px;
+    padding:9px 10px;
+  }
+  .account-history-row-364>span:nth-child(1),
+  .loan-history-row-364>span:nth-child(1){
+    grid-column:1;
+    color:var(--muted);
+    font-size:8.5px;
+  }
+  .account-history-row-364>span:nth-child(2){
+    grid-column:2;
+    grid-row:1;
+    text-align:right;
+  }
+  .account-history-title-364{
+    grid-column:1/-1;
+  }
+  .account-history-change-364{
+    grid-column:1;
+    text-align:left;
+  }
+  .account-history-balance-364{
+    grid-column:2;
+  }
+  .loan-history-row-364 .account-history-title-364{
+    grid-column:1/-1;
+  }
+  .loan-history-row-364 .account-history-change-364{
+    grid-column:1;
+  }
+  .loan-history-row-364 .account-history-balance-364{
+    grid-column:2;
+  }
+}
+/* ---- [22] v365-transfer-reminder-style ---- */
+/* ===== 36.5차: 앱 실행 시 미완료 이체 예정 알림 ===== */
+.transfer-reminder-365{
+  margin:0 0 12px;
+  padding:12px;
+  border:1px solid #aeb8ff;
+  border-radius:15px;
+  background:#f3f5ff;
+  box-shadow:0 5px 18px rgba(56,72,170,.09);
+}
+.transfer-reminder-365[hidden]{
+  display:none!important;
+}
+.transfer-reminder-365.overdue-365{
+  border-color:#efaaaa;
+  background:#fff3f3;
+  box-shadow:0 5px 18px rgba(177,46,63,.09);
+}
+.transfer-reminder-head-365{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+}
+.transfer-reminder-icon-365{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:#e2e6ff;
+  font-size:17px;
+}
+.overdue-365 .transfer-reminder-icon-365{
+  background:#ffe0e2;
+}
+.transfer-reminder-head-365 b{
+  display:block;
+  color:#3443c5;
+  font-size:13px;
+}
+.overdue-365 .transfer-reminder-head-365 b{
+  color:#b42337;
+}
+.transfer-reminder-head-365 #transferReminderSub365{
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+  font-size:10px;
+}
+.transfer-reminder-count-365{
+  padding:5px 8px;
+  border-radius:999px;
+  background:#e1e5ff;
+  color:#3f4dcc;
+  font-size:9px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.overdue-365 .transfer-reminder-count-365{
+  background:#ffdadd;
+  color:#a51d32;
+}
+.transfer-reminder-rows-365{
+  display:grid;
+  gap:7px;
+  margin-top:10px;
+}
+.transfer-reminder-row-365{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 12px;
+  align-items:center;
+  padding:10px 11px;
+  border:1px solid rgba(117,128,223,.25);
+  border-radius:12px;
+  background:rgba(255,255,255,.88);
+}
+.transfer-reminder-row-365.overdue-row-365{
+  border-color:rgba(211,78,94,.30);
+}
+.transfer-reminder-main-365{
+  min-width:0;
+}
+.transfer-reminder-route-365{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  font-size:11px;
+  font-weight:600;
+}
+.transfer-reminder-route-365 span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.transfer-reminder-arrow-365{
+  flex:0 0 auto;
+  color:var(--muted);
+}
+.transfer-reminder-meta-365{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 8px;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+.transfer-reminder-date-365{
+  font-weight:500;
+}
+.transfer-reminder-date-365.today-365{
+  color:#4050d4;
+}
+.transfer-reminder-date-365.overdue-365{
+  color:#b42337;
+}
+.transfer-reminder-memo-365{
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.transfer-reminder-amount-365{
+  margin-top:5px;
+  color:var(--text);
+  font-size:13px;
+  font-weight:700;
+}
+.transfer-reminder-actions-365{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.transfer-reminder-actions-365 .small-btn{
+  min-height:30px!important;
+  padding:5px 8px!important;
+  font-size:9px!important;
+}
+.transfer-reminder-complete-365{
+  border-color:#7884ee!important;
+  background:#6572eb!important;
+  color:#fff!important;
+}
+.overdue-row-365 .transfer-reminder-complete-365{
+  border-color:#c94256!important;
+  background:#c94256!important;
+}
+.transfer-reminder-view-365{
+  background:#fff!important;
+}
+
+@media(max-width:640px){
+  .transfer-reminder-365{
+    margin-bottom:9px;
+    padding:10px;
+    border-radius:12px;
+  }
+  .transfer-reminder-icon-365{
+    width:29px;
+    height:29px;
+    font-size:15px;
+  }
+  .transfer-reminder-row-365{
+    grid-template-columns:1fr;
+    padding:9px;
+  }
+  .transfer-reminder-actions-365{
+    justify-content:flex-start;
+  }
+  .transfer-reminder-actions-365 .small-btn{
+    flex:1 1 100px;
+  }
+}
+/* ---- [23] v366-transfer-reminder-groups-style ---- */
+/* ===== 36.6차: 미완료·오늘 완료 알림 접기/펴기 ===== */
+.transfer-reminder-group-366{
+  margin-top:10px;
+  border:1px solid rgba(117,128,223,.25);
+  border-radius:12px;
+  overflow:hidden;
+  background:rgba(255,255,255,.62);
+}
+.transfer-reminder-group-366.completed-group-366{
+  border-color:rgba(52,155,105,.27);
+  background:rgba(246,255,250,.80);
+}
+.transfer-reminder-group-366[hidden]{
+  display:none!important;
+}
+.transfer-reminder-group-toggle-366{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:9px!important;
+  width:100%!important;
+  min-height:39px!important;
+  padding:8px 10px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  text-align:left!important;
+}
+.transfer-reminder-group-toggle-366:hover{
+  background:rgba(232,235,255,.58)!important;
+}
+.completed-group-366 .transfer-reminder-group-toggle-366:hover{
+  background:rgba(222,247,233,.62)!important;
+}
+.transfer-reminder-group-title-366{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+}
+.transfer-reminder-group-title-366 b{
+  color:#3443c5;
+  font-size:11px;
+}
+.completed-group-366 .transfer-reminder-group-title-366 b{
+  color:#21794e;
+}
+.transfer-reminder-group-count-366{
+  padding:3px 6px;
+  border-radius:999px;
+  background:#e1e5ff;
+  color:#3f4dcc;
+  font-size:8px;
+  font-weight:600;
+}
+.completed-group-366 .transfer-reminder-group-count-366{
+  background:#dff5e8;
+  color:#21794e;
+}
+.transfer-reminder-group-arrow-366{
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:16px;
+  font-weight:600;
+  line-height:1;
+}
+.transfer-reminder-group-body-366{
+  padding:0 8px 8px;
+}
+.transfer-reminder-group-366.collapsed-366
+  .transfer-reminder-group-body-366{
+  display:none!important;
+}
+.transfer-reminder-group-366.collapsed-366
+  .transfer-reminder-group-arrow-366{
+  transform:none;
+}
+.transfer-reminder-group-body-366
+  .transfer-reminder-rows-365{
+  margin-top:0;
+}
+.transfer-reminder-completed-row-366{
+  border-color:rgba(52,155,105,.26)!important;
+  background:rgba(255,255,255,.92)!important;
+}
+.transfer-reminder-completed-status-366{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:4px 7px;
+  border-radius:999px;
+  background:#dff5e8;
+  color:#21794e;
+  font-size:8px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.transfer-reminder-completed-date-366{
+  color:#21794e;
+  font-weight:500;
+}
+.transfer-reminder-empty-366{
+  padding:10px;
+  color:var(--muted);
+  font-size:9px;
+  text-align:center;
+}
+.transfer-reminder-365.completed-only-366{
+  border-color:#9ed6b6;
+  background:#f2fbf6;
+}
+.transfer-reminder-365.completed-only-366
+  .transfer-reminder-icon-365{
+  background:#dff5e8;
+}
+.transfer-reminder-365.completed-only-366
+  .transfer-reminder-head-365 b{
+  color:#21794e;
+}
+.transfer-reminder-365.completed-only-366
+  .transfer-reminder-count-365{
+  background:#dff5e8;
+  color:#21794e;
+}
+
+@media(max-width:640px){
+  .transfer-reminder-group-366{
+    margin-top:8px;
+  }
+  .transfer-reminder-group-toggle-366{
+    min-height:36px!important;
+    padding:7px 8px!important;
+  }
+  .transfer-reminder-group-body-366{
+    padding:0 6px 6px;
+  }
+}
+/* ---- [24] v367-card-reimbursement-style ---- */
+/* ===== 36.7차: 카드 대신 결제·받을 돈 연동 ===== */
+.purchase-reimbursement-toggle-367{
+  padding:10px 11px;
+  border:1px solid #c9cff8;
+  border-radius:12px;
+  background:#f6f7ff;
+}
+.purchase-reimbursement-check-367{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  color:#3443c5!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  cursor:pointer;
+}
+.purchase-reimbursement-check-367 input{
+  width:17px!important;
+  height:17px!important;
+  min-height:17px!important;
+  margin:0!important;
+  padding:0!important;
+  accent-color:#6572eb;
+}
+.purchase-reimbursement-fields-367{
+  padding:11px;
+  border:1px solid #d8dcf7;
+  border-radius:12px;
+  background:#fbfbff;
+}
+.purchase-reimbursement-fields-367[hidden]{
+  display:none!important;
+}
+.purchase-reimbursement-grid-367{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.purchase-reimbursement-grid-367>div{
+  min-width:0;
+}
+.purchase-reimbursement-preview-wrap-367{
+  grid-column:1/-1;
+}
+.purchase-reimbursement-preview-367{
+  min-height:45px;
+  line-height:1.55;
+}
+.purchase-reimbursement-preview-367 strong{
+  color:#4654d9;
+}
+.card-reimbursement-note-367{
+  display:block;
+  margin-top:4px;
+  color:#4654d9;
+  font-size:9px;
+  font-weight:500;
+}
+.card-reimbursement-note-367.done-367{
+  color:#16855a;
+}
+.debt-card-reimbursement-badge-367{
+  display:inline-flex;
+  align-items:center;
+  margin-left:5px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#eef0ff;
+  color:#4654d9;
+  font-size:8px;
+  font-weight:500;
+}
+@media(max-width:640px){
+  .purchase-reimbursement-grid-367{
+    grid-template-columns:1fr;
+  }
+  .purchase-reimbursement-preview-wrap-367{
+    grid-column:auto;
+  }
+}
+/* ---- [25] v368-budget-transfer-layout-style ---- */
+/* ===== 36.8차: 예산·수기 이체 예정·통장 카드 배열 수정 ===== */
+
+/* 바로가기 버튼 삭제 후 남는 빈 열 제거 */
+.loan-history-filters-364{
+  grid-template-columns:repeat(2,minmax(135px,1fr))!important;
+}
+.account-history-filters-364{
+  grid-template-columns:
+    minmax(130px,1fr)
+    repeat(2,minmax(130px,1fr))
+    minmax(150px,1.2fr)!important;
+}
+
+/* 통장목록 상단 버튼은 줄바꿈 가능 */
+#accounts [data-collapse-title320="통장목록"]
+  >.section-head>.actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+}
+
+/* 통장 카드의 메타정보와 버튼을 별도 줄에 배치해 세로 글자 현상 방지 */
+#accountCards .line-row-title,
+#accountCards .line-row-meta{
+  word-break:keep-all!important;
+  overflow-wrap:anywhere;
+}
+#accountCards .line-row-title{
+  flex-wrap:wrap;
+}
+#accountCards .line-row-title .badge{
+  flex:0 0 auto;
+  white-space:nowrap!important;
+}
+#accountCards .account-quick-actions-355{
+  min-width:0!important;
+}
+#accountCards .account-quick-group-355{
+  min-width:0!important;
+}
+
+/* 카드 대신 결제의 예산 제외 안내 */
+.card-reimbursement-budget-note-368{
+  display:inline-flex;
+  align-items:center;
+  margin-left:5px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#e8f7ef;
+  color:#187248;
+  font-size:8px;
+  font-weight:500;
+}
+
+/* 알림이 없는 날도 상단 안내 유지 */
+.transfer-reminder-365.no-transfer-alert-368{
+  border-color:var(--line)!important;
+  background:var(--panel)!important;
+  box-shadow:none!important;
+}
+.transfer-reminder-365.no-transfer-alert-368
+  .transfer-reminder-icon-365{
+  background:var(--soft)!important;
+  filter:grayscale(1);
+  opacity:.75;
+}
+.transfer-reminder-365.no-transfer-alert-368
+  .transfer-reminder-head-365 b{
+  color:var(--text)!important;
+}
+.transfer-reminder-365.no-transfer-alert-368
+  .transfer-reminder-count-365{
+  background:var(--soft)!important;
+  color:var(--muted)!important;
+}
+
+/* 수기 이체 예정 입력 */
+#manualTransferModal368 .modal-card{
+  width:min(560px,calc(100vw - 24px));
+}
+#manualTransferPreview368{
+  line-height:1.55;
+}
+#manualTransferPreview368 b{
+  color:var(--primary);
+}
+
+@media(max-width:760px){
+  .account-history-filters-364{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .account-history-filters-364>select,
+  .account-history-filters-364>#accountHistorySearch364{
+    grid-column:1/-1;
+  }
+}
+
+@media(max-width:640px){
+  #accountCards .line-row{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:
+      "title value"
+      "meta meta"
+      "actions actions"!important;
+    align-items:start!important;
+    column-gap:8px!important;
+    row-gap:7px!important;
+  }
+  #accountCards .line-row-meta{
+    grid-area:meta!important;
+    width:100%!important;
+    padding-left:13px!important;
+    white-space:normal!important;
+  }
+  #accountCards .line-row-actions{
+    grid-area:actions!important;
+    width:100%!important;
+    justify-content:flex-start!important;
+    margin-top:2px!important;
+  }
+  #accountCards .account-quick-group-355{
+    display:flex!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    flex-wrap:wrap!important;
+    margin:0!important;
+  }
+  #accountCards .account-quick-group-355 .small-btn,
+  #accountCards .account-quick-actions-355>.small-btn{
+    white-space:nowrap!important;
+  }
+  #accounts [data-collapse-title320="통장목록"]
+    >.section-head{
+    align-items:flex-start;
+  }
+  #accounts [data-collapse-title320="통장목록"]
+    >.section-head>.actions{
+    justify-content:flex-start!important;
+  }
+}

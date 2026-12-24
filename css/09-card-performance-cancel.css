@@ -1,0 +1,873 @@
+/*! 가계부 스타일: 09-card-performance-cancel — 카드 실적·청구할인·받을돈·카드취소·자동충전·상품권(v464~v4780) */
+/* ---- [101] v464-card-performance-style ---- */
+.card-performance-toolbar-464{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.card-performance-toolbar-464 label{display:grid;gap:5px;min-width:160px}
+.card-performance-toolbar-464 label>span{font-size:11px;color:var(--muted);font-weight:500}
+.card-performance-summary-464{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.card-performance-summary-chip-464{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:var(--panel);font-size:11px;color:var(--muted)}
+.card-performance-summary-chip-464 b{color:var(--text)}
+.card-performance-list-464{display:grid;gap:10px}
+.card-performance-card-464{border:1px solid var(--line);border-radius:15px;padding:13px;background:var(--panel)}
+.card-performance-head-464{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-performance-name-464{display:flex;align-items:center;gap:7px;font-weight:600}
+.card-performance-metrics-464{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}
+.card-performance-metric-464{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--soft)}
+.card-performance-metric-464 span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.card-performance-metric-464 b{font-size:15px}
+.card-performance-forecast-464 b{color:var(--primary)}
+.card-performance-fixed-464{margin-top:10px;border-top:1px solid var(--line);padding-top:9px;display:grid;gap:5px}
+.card-performance-fixed-line-464{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.card-performance-fixed-line-464 b{color:var(--text);font-weight:600}
+.card-performance-fixed-line-464.excluded-464{opacity:.58}
+.card-performance-check-464{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text)!important;cursor:pointer}
+.card-performance-check-464 input{width:18px;height:18px;accent-color:var(--primary)}
+@media(max-width:640px){
+  .card-performance-metrics-464{grid-template-columns:1fr}
+  .card-performance-head-464{align-items:center}
+  .card-performance-card-464{padding:11px}
+}
+/* ---- [102] v465-reimbursement-budget-difference-style ---- */
+.reimbursement-budget-diff-465{
+  grid-column:1/-1;
+  margin-top:2px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--soft);
+}
+.reimbursement-budget-diff-check-465{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.reimbursement-budget-diff-check-465 input{
+  flex:0 0 auto;
+  margin-top:2px;
+}
+.reimbursement-budget-diff-hint-465{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.45;
+}
+.reimbursement-budget-diff-preview-465{
+  margin-top:7px;
+  font-size:11px;
+  line-height:1.45;
+}
+.reimbursement-budget-diff-preview-465.plus-465{color:#16855a}
+.reimbursement-budget-diff-preview-465.minus-465{color:#c2410c}
+/* ---- [103] v468-manual-card-performance-toggle-style ---- */
+.purchase-performance-toggle-468{
+  border:1px solid #cfd7ff;
+  border-radius:12px;
+  padding:10px 12px;
+  background:#f7f8ff;
+}
+.purchase-performance-check-468{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  color:var(--text)!important;
+  font-weight:600!important;
+  cursor:pointer;
+}
+.purchase-performance-check-468 input{
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  flex:0 0 18px!important;
+  margin:0!important;
+  accent-color:var(--primary);
+}
+.purchase-performance-toggle-468 .hint{margin-top:5px}
+/* ---- [104] v470-card-performance-detail-style ---- */
+.card-performance-metric-button-470{
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px;
+  background:var(--soft);color:inherit;text-align:left;cursor:pointer;font:inherit;
+  -webkit-tap-highlight-color:transparent;transition:border-color .15s ease,background .15s ease,transform .08s ease;
+}
+.card-performance-metric-button-470:active{transform:translateY(1px)}
+.card-performance-metric-button-470.open-470{border-color:#b9c2ff;background:#f6f7ff}
+.card-performance-metric-button-470 span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.card-performance-metric-button-470 b{font-size:15px}
+.card-performance-metric-button-470.card-performance-forecast-464 b{color:var(--primary)}
+.card-performance-detail-470{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.card-performance-detail-head-470{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:var(--soft);font-size:11px;font-weight:600}
+.card-performance-detail-head-470 span:last-child{white-space:nowrap;color:var(--primary)}
+.card-performance-detail-list-470{display:grid}
+.card-performance-detail-row-470{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 10px;border-top:1px solid var(--line)}
+.card-performance-detail-row-470:first-child{border-top:0}
+.card-performance-detail-main-470{min-width:0}
+.card-performance-detail-title-470{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;font-weight:600}
+.card-performance-detail-title-470 strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-performance-detail-meta-470{margin-top:3px;font-size:10px;color:var(--muted)}
+.card-performance-detail-amount-470{align-self:center;font-size:11px;font-weight:700;white-space:nowrap}
+.card-performance-detail-badge-470{display:inline-flex;align-items:center;padding:2px 5px;border-radius:999px;background:#eef3ff;color:#4f5fd1;font-size:9px;font-weight:500;white-space:nowrap}
+.card-performance-detail-badge-470.pending{background:#fff5df;color:#a96700}
+.card-performance-excluded-title-470{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;font-weight:600;color:var(--muted)}
+@media(max-width:640px){
+  .card-performance-detail-row-470{padding:9px}
+  .card-performance-detail-title-470{font-size:10.5px}
+}
+/* ---- [105] v471-card-performance-amount-style ---- */
+#recurringCardPerformanceAmountWrap471[hidden],#recurringCardSettlePerformanceWrap471[hidden]{display:none!important}
+.card-performance-amount-note-471{margin-top:7px;font-size:10px;color:var(--muted)}
+/* ---- [106] v4746-future-balance-fixed-transfer-style ---- */
+.fixed-transfer-list-4746{display:grid;gap:0}
+.fixed-transfer-route-4746{color:var(--muted);font-size:11px}
+.fixed-transfer-badge-4746{background:#eef2ff;color:#4658d6}
+.fixed-transfer-form-note-4746{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}
+.future-projection-note-4746{font-size:10px;color:var(--muted);margin-top:3px}
+.fixed-transfer-list-4746 .fixed-transfer-actions-47482{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.fixed-transfer-skipped-47482 .row-top{opacity:.57}
+.fixed-transfer-skipped-47482 .row-sub>span:first-child{opacity:.65}
+@media(max-width:760px){.fixed-transfer-form-note-4746{font-size:10px}}
+/* ---- [107] v4748-loan-interest-link-style ---- */
+#cashflowLoanWrap4748[hidden],#recurringSettleLoanWrap4748[hidden]{display:none!important}
+/* ---- [108] v4751-wallet-giftcard-style ---- */
+/* ===== 47.76차: 현금·상품권 잔액 + 상품권 지출수단 ===== */
+.cash-gift-summary-4751{
+  margin:10px 0 12px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--soft);
+}
+.cash-gift-summary-title-4751{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;font-weight:600;font-size:13px;color:var(--text);
+}
+.cash-gift-summary-grid-4751{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+.cash-gift-item-4751{
+  min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+}
+.cash-gift-label-4751{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.cash-gift-value-4751{font-size:16px;line-height:1.25;font-weight:700;color:var(--text)}
+.cash-gift-value-4751.negative{color:var(--danger)}
+.cash-gift-meta-4751{margin-top:4px;font-size:10px;line-height:1.4;color:var(--muted)}
+@media(max-width:640px){
+  .cash-gift-summary-4751{padding:10px 11px;border-radius:12px}
+  .cash-gift-summary-grid-4751{gap:7px}
+  .cash-gift-item-4751{padding:9px 10px}
+  .cash-gift-value-4751{font-size:15px}
+}
+/* ---- [109] v4754-statement-change-history-style ---- */
+.statement-change-button-4754{margin-left:4px}
+.statement-change-dialog-4754{width:min(680px,calc(100vw - 24px));max-height:min(82vh,760px);padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;color:var(--text);box-shadow:0 24px 70px rgba(15,23,42,.25)}
+.statement-change-dialog-4754::backdrop{background:rgba(15,23,42,.36)}
+.statement-change-head-4754{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.statement-change-head-4754 h3{margin:0;font-size:18px}
+.statement-change-body-4754{padding:16px 20px 22px;overflow:auto;max-height:calc(82vh - 66px)}
+.statement-change-summary-4754{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);margin-bottom:14px}
+.statement-change-summary-4754 div{min-width:0}.statement-change-summary-4754 small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.statement-change-summary-4754 b{font-size:15px}.statement-change-arrow-4754{color:var(--muted);font-weight:600}.statement-change-diff-4754{margin:-4px 0 14px;text-align:right;font-size:12px;font-weight:600}.statement-change-list-4754{display:grid;gap:8px}
+.statement-change-row-4754{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.statement-change-tag-4754{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:4px 7px;border-radius:999px;font-size:10px;font-weight:600;background:var(--soft);white-space:nowrap}
+.statement-change-tag-4754.add{background:#eef9f3;color:#16855a}.statement-change-tag-4754.remove{background:#fff1f2;color:#be123c}.statement-change-tag-4754.change{background:#fff7ed;color:#b45309}.statement-change-tag-4754.move{background:#eef2ff;color:#4f46e5}
+.statement-change-main-4754{min-width:0}.statement-change-main-4754 b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.statement-change-main-4754 small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.statement-change-money-4754{text-align:right;font-size:12px;font-weight:600;white-space:nowrap}
+.statement-change-legacy-4754{padding:14px;border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;color:#9a3412;font-size:12px;line-height:1.55}.statement-change-empty-4754{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}
+@media(max-width:600px){.statement-change-dialog-4754{width:calc(100vw - 16px);border-radius:20px}.statement-change-head-4754{padding:16px}.statement-change-body-4754{padding:14px 16px 18px}.statement-change-summary-4754{grid-template-columns:1fr auto 1fr}.statement-change-row-4754{grid-template-columns:auto 1fr}.statement-change-money-4754{grid-column:2;text-align:left}}
+/* ---- [110] v4759-noto-compact-ui-style ---- */
+/* ===== 47.76차: Noto Sans KR + 전체 컴팩트 UI ===== */
+html,body,button,input,select,textarea{
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important;
+}
+body{font-size:12px!important;letter-spacing:-.14px!important}
+.app{padding:14px 14px 92px!important}
+.topbar{margin-bottom:13px!important;gap:9px!important}
+.brand-title{gap:8px!important}
+.brand h1{font-size:20px!important;letter-spacing:-.3px!important}
+.brand p{font-size:11px!important;margin-top:3px!important}
+.brand-heart{font-size:25px!important}
+.version-pill{padding:2px 6px!important;margin-left:5px!important}
+.section{padding:14px!important;border-radius:16px!important;margin-bottom:12px!important;box-shadow:0 5px 18px rgba(30,40,80,.055)!important}
+.section .section{padding:11px!important;border-radius:12px!important;margin-bottom:9px!important}
+.section-head{gap:8px!important;margin-bottom:9px!important}
+.section h2,.section-head h2{font-size:15px!important;letter-spacing:-.22px!important}
+.section h3,.section-head h3{font-size:12.5px!important}
+.subtle,.hint,.meta,.account-note,.settings-box p,.period-note{font-size:10.5px!important;line-height:1.45!important}
+.notice{font-size:11px!important;line-height:1.48!important;padding:9px 11px!important;margin-bottom:10px!important;border-radius:10px!important}
+.empty{font-size:10.5px!important;padding:24px 8px!important}
+
+.primary-btn,.ghost-btn,.danger-btn{
+  font-size:11px!important;min-height:34px!important;padding:7px 11px!important;border-radius:9px!important;font-weight:500!important
+}
+.small-btn{
+  font-size:10px!important;min-height:30px!important;padding:5px 8px!important;border-radius:7px!important;font-weight:500!important;line-height:1.15!important
+}
+.icon-btn{font-size:20px!important;padding:3px 6px!important;border-radius:7px!important}
+.tabs{gap:6px!important;padding-bottom:6px!important;margin-bottom:9px!important}
+.tab{font-size:10.5px!important;padding:7px 10px!important;font-weight:500!important}
+.actions,.filters,.desktop-actions,.month-row,.period-fields{gap:6px!important}
+
+label{font-size:10.5px!important;margin-bottom:4px!important;font-weight:500!important}
+input,select,textarea{font-size:11.5px!important;padding:8px 9px!important;border-radius:9px!important;line-height:1.25!important}
+input:not([type="checkbox"]):not([type="radio"]),select{min-height:34px!important}
+textarea{min-height:68px!important}
+.form-grid{gap:9px!important}
+.form-actions{gap:6px!important;margin-top:12px!important}
+dialog{border-radius:16px!important}
+.modal{padding:16px!important}
+.modal-head{margin-bottom:12px!important}
+.modal-head h2{font-size:16px!important}
+.preview{font-size:11px!important;line-height:1.5!important;padding:9px 11px!important;border-radius:10px!important}
+.preview b{font-size:12px!important}
+
+.card-box{padding:12px!important;border-radius:13px!important;box-shadow:0 3px 12px rgba(30,40,80,.035)!important}
+.card-box strong{font-size:13.5px!important}
+.money{font-size:19px!important;margin:8px 0 3px!important}
+.badge{font-size:9px!important;padding:3px 6px!important;font-weight:500!important}
+.account-note{padding:7px 8px!important;margin-top:7px!important;border-radius:8px!important}
+
+.cards-grid,.summary-strip{border-radius:13px!important;margin-bottom:10px!important}
+.stat{padding:10px 13px!important;column-gap:11px!important;row-gap:3px!important}
+.stat .label{font-size:12px!important;gap:6px!important}
+.stat .label::before{width:6px!important;height:6px!important}
+.stat .value{font-size:15.5px!important}
+.stat .sub{font-size:10px!important;padding-left:12px!important;line-height:1.4!important}
+.summary-item{padding:10px 13px!important;gap:10px!important}
+.summary-item span{font-size:12px!important;gap:6px!important}
+.summary-item span::before{width:6px!important;height:6px!important}
+.summary-item b{font-size:15.5px!important}
+
+.two-line-row{padding:8px 2px!important}
+.two-line-row .row-top{font-size:11.5px!important;gap:8px!important}
+.two-line-row .row-sub{font-size:10px!important;margin-top:3px!important;gap:6px!important;line-height:1.4!important}
+th,td{padding:9px 8px!important;font-size:11px!important}
+.category-chip{font-size:10px!important;padding:4px 6px!important}
+.monthly-spending-summary-275 .summary-chip-275{font-size:10px!important;padding:5px 8px!important}
+.monthly-spending-summary-275 .summary-chip-275 b{font-size:11px!important}
+.source-badge-275{font-size:9px!important;padding:3px 6px!important}
+.spending-meta-275{font-size:10px!important}
+.global-search-summary-4757{font-size:11px!important;padding:8px 10px!important;border-radius:9px!important}
+.global-search-summary-4757 b{font-size:12px!important}
+.global-search-summary-amount-4757 b{font-size:13.5px!important}
+
+.month-row{margin-bottom:11px!important}
+.month-picker-276{height:36px!important;border-radius:9px!important;grid-template-columns:minmax(0,1fr) 31px!important}
+.month-picker-276 input{height:34px!important;padding:6px 7px!important;font-size:11px!important}
+.month-today-icon-276{width:31px!important;height:34px!important;font-size:10px!important}
+
+/* 이번 달 납부·입금·저축 박스도 더 촘촘하게 */
+#recurringMonthlyStatus .recurring-status-groups-4758{gap:8px!important}
+#recurringMonthlyStatus .recurring-status-group-4758{border-radius:10px!important}
+#recurringMonthlyStatus .recurring-status-group-head-4758{padding:8px 9px!important;gap:6px!important}
+#recurringMonthlyStatus .recurring-status-group-title-4758{font-size:11.5px!important;font-weight:500!important}
+#recurringMonthlyStatus .recurring-status-group-count-4758{font-size:9px!important;font-weight:500!important}
+#recurringMonthlyStatus .recurring-status-group-body-4758{padding:0 8px!important}
+#recurringMonthlyStatus .recurring-status-group-empty-4758{font-size:10px!important;padding:14px 8px!important}
+/* 완료 항목은 버튼까지 비활성 느낌으로 톤다운 */
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .small-btn{
+  opacity:1!important;background:#f7f8fa!important;color:#a8afb9!important;border-color:#eceef2!important;box-shadow:none!important
+}
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .small-btn.primary,
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .small-btn.danger{
+  background:#f7f8fa!important;color:#a8afb9!important;border-color:#eceef2!important
+}
+
+@media(max-width:640px){
+  body{font-size:11.5px!important}
+  .app{padding:8px 7px 78px!important}
+  .brand h1{font-size:18px!important}.brand p{font-size:10px!important}.brand-heart{font-size:22px!important}
+  .section{padding:9px 8px!important;margin-bottom:8px!important;border-radius:12px!important}
+  .section .section{padding:8px 7px!important;margin-bottom:7px!important;border-radius:10px!important}
+  .section h2,.section-head h2{font-size:13.5px!important}.section h3,.section-head h3{font-size:12px!important}
+  button,.primary-btn,.ghost-btn,.danger-btn,.small-btn{min-height:32px!important}
+  .small-btn{font-size:9.5px!important;padding:4px 7px!important}
+  .primary-btn,.ghost-btn,.danger-btn{font-size:10.5px!important;padding:6px 9px!important}
+  input:not([type="checkbox"]):not([type="radio"]),select{min-height:33px!important;font-size:11px!important}
+  .bottom-nav{min-height:auto!important}
+  .bottom-nav button{min-height:50px!important;font-size:10px!important;padding:5px 3px!important}
+  .stat{padding:9px 10px!important}.stat .label{font-size:11.5px!important}.stat .value{font-size:14.5px!important}.stat .sub{font-size:9.5px!important}
+  #recurringMonthlyStatus .recurring-status-groups-4758{gap:7px!important}
+  #recurringMonthlyStatus .recurring-status-group-head-4758{padding:7px 8px!important}
+}
+/* ---- [111] 기본 스타일(초기) ---- */
+.debt-receipt-undo-4761{border-color:#cbd5e1!important;background:#f8fafc!important;color:#475569!important}
+/* ---- [112] v4763-cancel-visual-style ---- */
+/* 관리 버튼은 칸 폭보다 많아져도 본문과 겹치지 않고 다음 줄로 흐릅니다. */
+#purchaseTable .table-wrap td[data-label="관리"],
+.table-wrap td[data-label="관리"],
+.compact-row-actions-312{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  white-space:normal!important;
+  overflow:visible!important;
+}
+#purchaseTable .table-wrap td[data-label="관리"] .small-btn,
+.table-wrap td[data-label="관리"] .small-btn,
+.compact-row-actions-312 .small-btn{
+  flex:0 0 auto!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+#debtList .compact-row-actions-312{justify-content:flex-start!important}
+
+.card-cancel-amount-4763{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:5px;
+  white-space:normal;
+}
+.card-cancel-status-4763{
+  display:inline-flex;
+  align-items:center;
+  min-height:20px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#fff1f2;
+  color:#d9485f;
+  border:1px solid #ffd8de;
+  font-size:9px;
+  font-weight:500;
+  line-height:1.1;
+}
+.card-cancel-original-4763{
+  color:#9ca3af!important;
+  text-decoration:line-through!important;
+  text-decoration-thickness:1.4px!important;
+  text-decoration-color:#d9485f!important;
+}
+.card-cancel-remain-4763{font-weight:600;color:var(--text)}
+.card-cancel-arrow-4763{color:var(--muted);font-size:.9em}
+
+@media(max-width:720px){
+  /* 모바일에서는 관리버튼을 상단 좁은 칸에 몰지 않고 독립 한 줄로 둡니다. */
+  #purchaseTable .table-wrap > table > tbody > tr{
+    grid-template-areas:
+      "date status status"
+      "source source source"
+      "title title amount"
+      "category category amount"
+      "actions actions actions"
+      "memo memo memo"!important;
+  }
+  #purchaseTable .table-wrap > table > tbody > tr > td[data-label="관리"]{
+    grid-area:actions!important;
+    justify-self:stretch!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    padding-top:2px!important;
+  }
+  .card-cancel-amount-4763{justify-content:flex-end;gap:4px}
+  .card-cancel-status-4763{font-size:8.5px;padding:2px 5px}
+}
+/* ---- [113] v4776-recurring-ended-style ---- */
+/* ===== 47.76차: 종료월이 지난 고정항목 목록 상태 표시 ===== */
+.recurring-ended-4776{opacity:.58;background:#fafbfc!important}
+.recurring-ended-4776 .row-top>span:first-child,.recurring-ended-4776 .row-sub>span:first-child{color:var(--muted)}
+.recurring-ended-4776 .row-top>span:last-child{color:var(--muted)}
+.recurring-ended-badge-4776{background:#eef0f3!important;color:#727887!important}
+.recurring-ending-badge-4776{background:#fff2df!important;color:#9a5c00!important}
+.recurring-period-4776{font-weight:500}
+/* ---- [114] v473-activity-budget-card-target-style ---- */
+.card-performance-target-473{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.card-performance-target-chip-473{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 8px;background:var(--soft);font-size:10px;color:var(--muted);font-weight:500}
+.card-performance-target-chip-473 b{color:var(--text)}
+.card-performance-target-status-473{display:inline-flex;align-items:center;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:500}
+.card-performance-target-status-473.done{background:#eaf8f1;color:#16855a}
+.card-performance-target-status-473.pending{background:#fff5df;color:#a96700}
+.card-performance-target-status-473.none{background:var(--soft);color:var(--muted)}
+.card-performance-target-note-473{font-size:10px;color:var(--muted);line-height:1.35;margin-top:5px}
+#cardPerformanceTargetWrap473 .hint{margin-top:5px}
+@media(max-width:640px){
+  .card-performance-target-473{gap:5px}
+  .card-performance-target-chip-473,.card-performance-target-status-473{font-size:9.5px;padding:5px 7px}
+}
+/* ---- [115] v478-debt-partial-style ---- */
+#debtPaymentRemainderWrap478{border:1px solid #dfe5f2;border-radius:12px;padding:12px;background:#f8faff}
+#debtPaymentRemainderWrap478 .hint{margin-top:7px;line-height:1.5}
+/* ---- [116] v4716-loan-repayment-style ---- */
+  #loanRepaymentPreview4716{margin-top:6px;line-height:1.55}
+  .loan-repayment-balance4716{font-weight:700}
+  .loan-repayment-note4716{font-size:12px;color:var(--muted);margin-top:5px}
+/* ---- [117] v4723-multi-card-reimbursement-style ---- */
+.purchase-reimbursement-entries-4723{
+  grid-column:1/-1;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.purchase-reimbursement-entry-4723{
+  border:1px solid #d8defc;
+  border-radius:12px;
+  padding:10px;
+  background:#fff;
+}
+.purchase-reimbursement-entry-head-4723{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--text);
+}
+.purchase-reimbursement-entry-grid-4723{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.purchase-reimbursement-entry-grid-4723>div{min-width:0}
+.purchase-reimbursement-add-row-4723{
+  grid-column:1/-1;
+  display:flex;
+  justify-content:flex-start;
+  margin-top:1px;
+}
+.purchase-reimbursement-add-4723,
+.purchase-reimbursement-remove-4723{
+  appearance:none;
+  border:1px solid #cfd7ff;
+  border-radius:9px;
+  background:#f7f8ff;
+  color:#4154d9;
+  font-weight:600;
+  cursor:pointer;
+}
+.purchase-reimbursement-add-4723{
+  padding:8px 11px;
+}
+.purchase-reimbursement-remove-4723{
+  padding:5px 8px;
+  font-size:11px;
+}
+.purchase-reimbursement-summary-4723{
+  grid-column:1/-1;
+  border:1px dashed #cfd7ff;
+  border-radius:10px;
+  padding:9px 10px;
+  background:#fafbff;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+.purchase-reimbursement-summary-4723 b{color:var(--primary)}
+@media(max-width:720px){
+  .purchase-reimbursement-entry-grid-4723{grid-template-columns:1fr}
+}
+/* ---- [118] v4724-cashflow-reimbursement-style ---- */
+.cashflow-reimbursement-toggle-4724{
+  border:1px solid #c7d2fe;border-radius:14px;padding:12px 14px;background:#f8faff;
+}
+.cashflow-reimbursement-check-4724{display:flex;align-items:center;gap:9px;font-weight:600;color:#3446a8;cursor:pointer}
+.cashflow-reimbursement-check-4724 input{width:18px;height:18px;accent-color:var(--primary);margin:0}
+.cashflow-reimbursement-fields-4724{border:1px solid #dbe1ff;border-radius:14px;padding:12px;background:#fbfcff}
+.cashflow-reimbursement-fields-4724[hidden],.cashflow-reimbursement-toggle-4724[hidden]{display:none!important}
+.cashflow-reimbursement-entries-4724{display:grid;gap:10px}
+.cashflow-reimbursement-entry-4724{border:1px solid #e1e5f5;border-radius:13px;padding:11px;background:#fff}
+.cashflow-reimbursement-entry-head-4724{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:13px;font-weight:600;color:#4b5563}
+.cashflow-reimbursement-entry-grid-4724{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cashflow-reimbursement-entry-grid-4724>div{min-width:0}
+.cashflow-reimbursement-add-row-4724{display:flex;justify-content:flex-start;margin-top:10px}
+.cashflow-reimbursement-add-4724,.cashflow-reimbursement-remove-4724{border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:7px 10px;font-weight:600;cursor:pointer}
+.cashflow-reimbursement-add-4724{color:var(--primary);border-color:#b9c4ff}
+.cashflow-reimbursement-remove-4724{color:#c2410c;padding:5px 9px;font-size:12px}
+.cashflow-reimbursement-summary-4724{margin-top:10px;padding:10px 12px;border-radius:11px;background:#eef2ff;color:#40519b;font-size:12px;line-height:1.65}
+.cashflow-reimbursement-summary-4724 b{color:var(--primary)}
+.cashflow-reimbursement-budget-4724{margin-top:10px;padding:10px 12px;border:1px solid #e1e5f5;border-radius:11px;background:#fff}
+.cashflow-reimbursement-budget-check-4724{display:flex;align-items:flex-start;gap:8px;font-weight:600;color:#374151;cursor:pointer}
+.cashflow-reimbursement-budget-check-4724 input{width:17px;height:17px;margin-top:2px;accent-color:var(--primary)}
+.cashflow-reimbursement-budget-hint-4724,.cashflow-reimbursement-budget-preview-4724{font-size:12px;line-height:1.55;margin-top:6px;color:#6b7280}
+.cashflow-reimbursement-budget-preview-4724.plus-4724{color:#16855a}.cashflow-reimbursement-budget-preview-4724.minus-4724{color:#c2410c}
+.debt-expense-reimbursement-badge-4724{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border-radius:999px;background:#eef2ff;color:#4f46e5;font-size:11px;font-weight:500;vertical-align:middle}
+@media(max-width:720px){.cashflow-reimbursement-entry-grid-4724{grid-template-columns:1fr}}
+/* ---- [119] v4725-statement-discount-style ---- */
+/* ===== 47.33차: 카드값 화면 원거래 수정 + 청구할인 관리 ===== */
+.statement-discount-month-4725{
+  display:block;
+  margin-top:2px;
+  color:#d97706;
+  font-size:8.5px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.statement-discount-range-4725{
+  color:#d97706;
+  font-weight:600;
+}
+.statement-discount-detail-4725{
+  display:block;
+  margin-top:2px;
+  color:#d97706;
+  font-size:8.5px;
+  font-weight:600;
+  white-space:normal;
+}
+.statement-line-meta-row-4725{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.statement-line-actions-4725{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+}
+.statement-line-actions-4725 .small-btn{
+  min-height:24px!important;
+  padding:3px 6px!important;
+  font-size:8.5px!important;
+}
+.statement-adjust-summary-4725{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:6px;
+}
+.statement-adjust-summary-4725>div{
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--soft);
+}
+.statement-adjust-summary-4725 span{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:600;
+  margin-bottom:3px;
+}
+.statement-adjust-summary-4725 b{
+  font-size:12px;
+}
+.statement-adjust-warning-4725{
+  color:#b45309;
+  font-size:9px;
+  line-height:1.45;
+}
+@media(max-width:720px){
+  .statement-adjust-summary-4725{grid-template-columns:1fr;}
+  .statement-line-actions-4725{width:100%;justify-content:flex-start;}
+}
+/* ---- [120] v4726-discount-budget-compare-style ---- */
+/* ===== 47.33차: 청구할인 예산 반영 + 할인 전/후 비교 ===== */
+.statement-compare-4726{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin:8px 0 10px;
+  padding:8px;
+  border:1px solid #fde7bd;
+  border-radius:11px;
+  background:#fffaf0;
+}
+.statement-compare-4726>div{min-width:0;padding:5px 7px;border-radius:8px;background:#fff}
+.statement-compare-4726 span{display:block;color:var(--muted);font-size:8.5px;font-weight:600;margin-bottom:2px}
+.statement-compare-4726 b{display:block;font-size:11px;white-space:nowrap}
+.statement-compare-4726 .discount-4726 b{color:#d97706}
+.statement-compare-4726 .final-4726 b{color:#16855a}
+.budget-discount-credit-4726{color:#d97706!important;font-weight:600!important}
+.budget-discount-credit-note-4726{display:block;margin-top:2px;color:#d97706;font-size:8.5px;font-weight:500}
+@media(max-width:720px){
+  .statement-compare-4726{grid-template-columns:1fr 1fr}
+  .statement-compare-4726 .final-4726{grid-column:1/-1}
+}
+/* ---- [121] v4729-debt-uncollectible-style ---- */
+/* ===== 47.33차: 받을 돈 회수불가 + 개인지출 전환 ===== */
+.debt-uncollectible-btn-4729{border-color:#f3c7cd!important;color:#c43b50!important;background:#fff7f8!important}
+.debt-uncollectible-badge-4729{display:inline-flex;align-items:center;margin-left:6px;padding:2px 7px;border-radius:999px;background:#fff0f2;color:#c43b50;font-size:10px;font-weight:500;vertical-align:middle}
+#debtUncollectibleModal4729 .uncollectible-summary-4729{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px}
+#debtUncollectibleModal4729 .uncollectible-summary-4729 strong{display:block;font-size:20px;margin-top:4px}
+#debtUncollectibleModal4729 .uncollectible-note-4729{padding:10px 12px;border-radius:10px;background:var(--primary-soft);font-size:12px;line-height:1.55;color:var(--muted);margin-top:8px}
+#debtUncollectibleModal4729 .uncollectible-warning-4729{color:#c43b50;font-weight:600}
+/* ---- [122] v4731-calendar-shortcut-style ---- */
+.topbar-actions-4731{display:flex;align-items:center;gap:8px;margin-left:auto}
+.calendar-shortcut-4731{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);text-decoration:none;font-size:21px;line-height:1;box-shadow:0 2px 8px rgba(31,41,55,.05)}
+.calendar-shortcut-4731:hover,.calendar-shortcut-4731:focus-visible{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 30%,var(--line));outline:none}
+@media(max-width:640px){.topbar-actions-4731{gap:6px}.calendar-shortcut-4731{width:44px;height:44px;flex-basis:44px;border-radius:13px}}
+/* ---- [123] v4731-budget-adjustment-style ---- */
+.budget-rollover-note-401.budget-rollover-click-4731{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.budget-adjustment-card-4731{border:1px solid #c9c2ff;background:#f7f5ff;border-radius:16px;padding:14px 16px;margin-top:10px}
+.budget-adjustment-head-4731{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.budget-adjustment-head-4731 b{font-size:15px}.budget-adjustment-amount-4731{font-weight:700;color:#5b5ce2}
+.budget-adjustment-reason-4731{font-size:12px;color:#666;margin-top:6px;line-height:1.55}
+.budget-adjustment-actions-4731{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.budget-adjustment-history-4731{display:grid;gap:8px;margin-top:12px}
+.budget-adjustment-history-row-4731{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:start;padding:10px;border:1px solid #e8e8ef;border-radius:12px;background:#fff;font-size:13px}
+.budget-adjustment-history-row-4731 .meta{color:#777;font-size:11px;margin-top:3px}.budget-adjustment-history-row-4731 .amount{font-weight:700;white-space:nowrap}
+.budget-adjustment-summary-4731{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.budget-adjustment-summary-4731>div{padding:10px 12px;border-radius:12px;background:#f5f6ff}.budget-adjustment-summary-4731 span{display:block;font-size:11px;color:#777}.budget-adjustment-summary-4731 b{display:block;margin-top:4px;font-size:16px}
+.budget-adjustment-choice-4731{border:1px solid #e4e5ee;border-radius:14px;padding:12px;margin-top:10px}.budget-adjustment-choice-4731 label{display:block;font-weight:500;margin-bottom:7px}.budget-adjustment-choice-4731 select{width:100%}
+@media(max-width:640px){.budget-adjustment-history-row-4731{grid-template-columns:72px 1fr}.budget-adjustment-history-row-4731 .amount{grid-column:2}.budget-adjustment-summary-4731{grid-template-columns:1fr}}
+/* ---- [124] v4734-auto-funding-style ---- */
+/* ===== 47.37차: 모든 예정출금 후 목표잔액 유지 ===== */
+.auto-funding-section-4734{margin:14px 0}
+.auto-funding-toolbar-4734{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.auto-funding-toolbar-4734 .meta{font-size:9px;color:var(--muted);line-height:1.45}
+.auto-funding-list-4734{display:grid;gap:10px}
+.auto-funding-card-4734{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
+.auto-funding-head-4734{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.auto-funding-account-4734{display:flex;align-items:center;gap:7px;font-weight:600}
+.auto-funding-total-4734{text-align:right;font-size:11px;font-weight:700;white-space:nowrap}
+.auto-funding-controls-4734{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.auto-funding-controls-4734 label{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.auto-funding-controls-4734 select,.auto-funding-controls-4734 input{width:100%}
+.auto-funding-reserve-note-4734{margin-top:5px;font-size:8.5px;color:var(--muted);line-height:1.4}
+.auto-funding-reserve-note-4734.low{color:#b45309;font-weight:500}
+.auto-funding-obligations-4734{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:5px}
+.auto-funding-obligation-4734,.auto-funding-plan-row-4734{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px}
+.auto-funding-obligation-4734 span:first-child,.auto-funding-plan-row-4734 span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auto-funding-plan-4734{margin-top:9px;background:var(--soft);border-radius:10px;padding:8px;display:grid;gap:5px}
+.auto-funding-plan-title-4734{font-size:9px;font-weight:600;margin-bottom:1px}
+.auto-funding-status-4734{margin-top:8px;font-size:9px;line-height:1.45;color:var(--muted)}
+.auto-funding-status-4734.ready{color:#047857;font-weight:500}
+.auto-funding-status-4734.need{color:#b45309;font-weight:500}
+.auto-funding-save-row-4736{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.auto-funding-save-row-4736 span{font-size:8.5px;color:var(--muted)}
+.auto-funding-save-btn-4736{font-weight:600}
+@media(max-width:720px){.auto-funding-controls-4734{grid-template-columns:1fr}.auto-funding-head-4734{align-items:center}.auto-funding-total-4734{font-size:10px}}
+/* ---- [125] v4747-future-income-autofunding-version-style ---- */
+/* 옛 버전 타이머가 텍스트를 바꿔도 화면에는 현재 버전만 보이게 합니다. */
+.version-pill{font-size:0!important}
+.version-pill::after{content:"49차";font-size:11px!important}
+/* ---- [126] v4752-split-payment-style ---- */
+/* ===== 47.76차: 복합결제(상품권+카드+통장) ===== */
+.split-pay-grid-4752{display:grid;gap:10px}
+.split-pay-row-4752{display:grid;grid-template-columns:130px minmax(0,1fr) 130px 92px auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.split-pay-row-4752 .split-field-4752{min-width:0}
+.split-pay-row-4752 label{display:block;margin-bottom:4px;font-size:11px;font-weight:500;color:var(--muted)}
+.split-pay-row-4752 select,.split-pay-row-4752 input{width:100%}
+.split-pay-remove-4752{height:40px;min-width:40px;padding:0 10px}
+.split-pay-summary-4752{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.split-pay-summary-4752>div{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.split-pay-summary-4752 span{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.split-pay-summary-4752 b{font-size:15px}
+.split-pay-summary-4752 .remaining.negative b{color:var(--danger)}
+.split-pay-toolbar-4752{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.split-pay-note-4752{font-size:10px;color:var(--muted);line-height:1.45}
+@media(max-width:760px){
+  .split-pay-row-4752{grid-template-columns:1fr 1fr;gap:7px;padding:9px}
+  .split-pay-row-4752 .split-amount-wrap-4752{grid-column:1/2}
+  .split-pay-row-4752 .split-installment-wrap-4752{grid-column:2/3}
+  .split-pay-remove-4752{grid-column:1/-1;height:34px}
+  .split-pay-summary-4752{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .split-pay-summary-4752>div{padding:8px 9px}
+  .split-pay-summary-4752 b{font-size:13px}
+}
+/* ---- [127] v4753-giftcard-wallets-style ---- */
+.gift-wallet-list-4753{display:grid;gap:7px;margin-top:9px}
+.gift-wallet-row-4753{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.gift-wallet-main-4753{min-width:0}.gift-wallet-name-4753{cursor:pointer;font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gift-wallet-meta-4753{font-size:10px;color:var(--muted);margin-top:2px}
+.gift-wallet-side-4753{display:flex;align-items:center;gap:7px;flex-shrink:0}.gift-wallet-amount-4753{font-size:13px;font-weight:700}.gift-wallet-actions-4753{display:flex;gap:4px}
+.gift-wallet-empty-4753{padding:10px;border:1px dashed var(--line);border-radius:10px;font-size:11px;color:var(--muted);text-align:center}
+.gift-register-inline-4753{margin-top:7px;display:flex;justify-content:flex-end}
+@media(max-width:640px){.gift-wallet-row-4753{align-items:flex-start}.gift-wallet-side-4753{align-items:flex-end;flex-direction:column}.gift-wallet-actions-4753{display:flex;gap:4px;flex-wrap:nowrap}.gift-wallet-actions-4753 .small-btn{min-height:28px;padding:4px 8px;font-size:10px}}
+/* ---- [128] v4758-recurring-monthly-status-groups-style ---- */
+#recurringMonthlyStatus .recurring-status-groups-4758{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
+}
+#recurringMonthlyStatus .recurring-status-group-4758{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--panel,#fff);
+}
+#recurringMonthlyStatus .recurring-status-group-head-4758{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  background:#fafbfe;
+}
+#recurringMonthlyStatus .recurring-status-group-title-4758{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text);
+}
+#recurringMonthlyStatus .recurring-status-group-count-4758{
+  font-size:10.5px;
+  font-weight:500;
+  color:var(--muted);
+  white-space:nowrap;
+}
+#recurringMonthlyStatus .recurring-status-group-body-4758{
+  padding:0 10px;
+}
+#recurringMonthlyStatus .recurring-status-group-empty-4758{
+  padding:18px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758{
+  background:#fbfcfd;
+}
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .row-top>span,
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .row-sub>span:first-child{
+  color:#9aa2ad!important;
+}
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .badge{
+  opacity:.62;
+  filter:saturate(.55);
+}
+#recurringMonthlyStatus .recurring-monthly-row-complete-4758 .small-btn{
+  opacity:.78;
+}
+body.dark #recurringMonthlyStatus .recurring-status-group-head-4758,
+body.dark #recurringMonthlyStatus .recurring-monthly-row-complete-4758{
+  background:rgba(255,255,255,.025);
+}
+body.dark #recurringMonthlyStatus .recurring-monthly-row-complete-4758 .row-top>span,
+body.dark #recurringMonthlyStatus .recurring-monthly-row-complete-4758 .row-sub>span:first-child{
+  color:#78818e!important;
+}
+@media(max-width:900px){
+  #recurringMonthlyStatus .recurring-status-groups-4758{grid-template-columns:1fr;gap:10px}
+}
+/* ---- [129] v4760-receivable-undo-card-cancel-style ---- */
+/* ===== 47.76차: 받을 돈 받음 취소 + 카드 결제취소 기록 ===== */
+.card-cancel-note-4760{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 6px;border-radius:999px;background:#fff3e8;color:#b45309;font-size:10px;font-weight:500;vertical-align:middle}
+.card-cancel-history-4760{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.card-cancel-history-row-4760{display:grid;gap:8px;align-items:center;padding:6px 0;font-size:11px;color:var(--muted)}
+.card-cancel-history-row-4760 b{color:#16855a;font-size:11px}
+.card-cancel-summary-4760{margin-top:5px;color:#16855a;font-size:10.5px;font-weight:600}
+.card-cancel-line-4760 .payment-purchase-amount-340{color:#16855a!important}
+.card-cancel-budget-credit-4760{color:#16855a!important;font-weight:600}
+/* ---- [130] v4762-receipt-undo-style ---- */
+.debt-receipt-undo-4762{border-color:#cbd5e1!important;background:#f8fafc!important;color:#475569!important}
+/* ---- [131] v4764-actions-receivable-cancel-style ---- */
+@media(min-width:721px){
+  #purchaseTable .table-wrap > table{min-width:1230px!important}
+  #purchaseTable .table-wrap th:nth-child(7),
+  #purchaseTable .table-wrap td:nth-child(7){width:170px!important;min-width:170px!important}
+  #purchaseTable .table-wrap th:nth-child(8),
+  #purchaseTable .table-wrap td:nth-child(8){width:150px!important;min-width:150px!important}
+  #purchaseTable .table-wrap td[data-label="관리"]{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:4px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+  }
+  #purchaseTable .table-wrap td[data-label="관리"] .small-btn{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    white-space:nowrap!important;
+  }
+}
+.card-cancel-recv-box-4765{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbff}
+.card-cancel-recv-head-4765{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.card-cancel-recv-head-4765 b{font-size:12px}.card-cancel-recv-head-4765 span{font-size:10.5px;color:var(--muted)}
+.card-cancel-recv-row-4765{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.card-cancel-recv-row-4765:first-of-type{border-top:0}.card-cancel-recv-name-4765{font-size:11px;font-weight:600}.card-cancel-recv-meta-4765{font-size:10px;color:var(--muted);margin-top:2px}
+.card-cancel-recv-input-4765 label{display:block;font-size:9.5px;color:var(--muted);margin-bottom:3px}.card-cancel-recv-input-4765 input{height:32px!important;text-align:right}
+.card-cancel-recv-total-4765{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted);text-align:right}.card-cancel-recv-total-4765 b{color:var(--text)}
+@media(max-width:720px){.card-cancel-recv-row-4765{grid-template-columns:1fr}.card-cancel-recv-input-4765 input{width:100%}}
+/* ---- [132] v4766-table-purpose-skip-style ---- */
+@media(min-width:721px){
+  #purchaseTable .table-wrap>table{
+    min-width:1280px!important;
+    border-collapse:collapse!important;
+    border-spacing:0!important;
+  }
+  #purchaseTable .table-wrap th:nth-child(7),
+  #purchaseTable .table-wrap td:nth-child(7){width:220px!important;min-width:220px!important}
+  #purchaseTable .table-wrap th:nth-child(8),
+  #purchaseTable .table-wrap td:nth-child(8){width:160px!important;min-width:160px!important}
+  #purchaseTable .table-wrap>table>tbody>tr>td{
+    display:table-cell!important;
+    vertical-align:middle!important;
+    box-sizing:border-box!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    border-left:0!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  #purchaseTable .table-wrap>table>tbody>tr:last-child>td{border-bottom:0!important}
+  #purchaseTable .table-wrap td[data-label="관리"]{
+    display:table-cell!important;
+    width:220px!important;
+    min-width:220px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+    background:transparent!important;
+  }
+  #purchaseTable .table-wrap td[data-label="관리"] .small-btn{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    vertical-align:middle!important;
+    margin:0 3px 0 0!important;
+    flex:none!important;
+  }
+  #purchaseTable .table-wrap td[data-label="메모"]{background:transparent!important}
+  #purchaseTable .table-wrap>table>tbody>tr.editable-row-277:hover>td{
+    background:var(--primary-soft)!important;
+  }
+}
+.purpose-receipt-head-290{flex-wrap:wrap!important}
+.purpose-receipt-head-290 .purpose-month-skip-4766{margin-left:auto}
+@media(max-width:720px){
+  .purpose-receipt-head-290 .purpose-month-skip-4766{margin-left:0}
+}
+/* ---- [133] v4777-card-cancel-cash-refund-style ---- */
+#cardCancelRefundAccountWrap4777[hidden],#cardCancelRefundDepositDateWrap4778[hidden],#cardCancelBillingMonthWrap4777[hidden]{display:none!important}
+#cardCancelRefundModeWrap4777{grid-column:1/-1}
+.card-cancel-refund-options-4778{border:0;margin:0;padding:0;min-width:0}
+.card-cancel-refund-options-4778 legend{font-size:12px;font-weight:600;color:var(--text);margin-bottom:9px}
+.card-cancel-refund-choice-grid-4778{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card-cancel-refund-choice-4778{display:flex;align-items:flex-start;gap:8px;padding:12px 13px;min-width:0;margin:0;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:11px;cursor:pointer;line-height:1.4}
+.card-cancel-refund-choice-4778 input{flex:0 0 auto;margin:2px 0 0;accent-color:#5666e9;width:16px;height:16px}
+.card-cancel-refund-choice-4778 strong{display:block;font-size:13px;font-weight:600;color:var(--text)}
+.card-cancel-refund-choice-4778 small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.card-cancel-refund-choice-4778:has(input:checked){border-color:#5267e9;background:rgba(82,103,233,.075);box-shadow:inset 0 0 0 1px rgba(82,103,233,.18)}
+.card-cancel-refund-hidden-select-4778{display:none!important}
+#cardCancelRefundGuide4778{font-size:11px;color:var(--muted);padding:7px 1px 0;line-height:1.5}
+#cardCancelRefundDepositDateWrap4778 label,#cardCancelRefundAccountWrap4777 label{font-weight:500}
+@media(max-width:460px){.card-cancel-refund-choice-grid-4778{gap:7px}.card-cancel-refund-choice-4778{padding:10px 8px;gap:6px}.card-cancel-refund-choice-4778 strong{font-size:12px}.card-cancel-refund-choice-4778 small{font-size:10px}}
+.card-cancel-refund-note-4777{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
+.card-cancel-history-row-4760.cash-refund-4777 b{color:var(--good)}
+@media(max-width:640px){
+  #cardCancelForm4760 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 12px!important}
+  #cardCancelForm4760 .form-grid>*{min-width:0!important}
+  #cardCancelForm4760 select,#cardCancelForm4760 input{max-width:100%!important}
+}
+/* ---- [134] v4777-card-cancel-edit-style ---- */
+.card-cancel-history-row-4760{grid-template-columns:minmax(0,1fr) auto auto auto;}
+.card-cancel-history-row-4760.editing-4778{background:var(--soft);border-radius:8px;padding:7px;}
+.card-cancel-history-row-4760 span{min-width:0;overflow-wrap:anywhere;}
+.card-cancel-edit-note-4778{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--soft);font-size:11px;}
+#cardCancelStopEdit4778[hidden]{display:none!important;}
+@media(max-width:640px){.card-cancel-history-row-4760{gap:5px;font-size:10px}.card-cancel-history-row-4760 .small-btn{padding:5px 7px!important;}}
+/* ---- [135] v4780-card-due-source-style ---- */
+#cardDueSourcesModal4780{border:0;background:transparent;padding:0;max-width:min(690px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 24px);color:var(--text)}
+#cardDueSourcesModal4780::backdrop{background:rgba(15,23,42,.55)}
+#cardDueSourcesModal4780 .card-due-source-modal-4780{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:15px;max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 15px 50px rgba(0,0,0,.16)}
+#cardDueSourcesModal4780 .card-due-source-title-4780{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cardDueSourcesModal4780 .card-due-source-title-4780 h2{margin:0;font-size:16px}
+#cardDueSourcesModal4780 .card-due-source-note-4780{font-size:11px;line-height:1.65;color:var(--muted);margin:10px 0 12px}
+#cardDueSourcesModal4780 .card-due-source-item-4780{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;background:var(--card)}
+#cardDueSourcesModal4780 .card-due-source-top-4780{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#cardDueSourcesModal4780 .card-due-source-top-4780 strong{font-size:12px}
+#cardDueSourcesModal4780 .card-due-source-top-4780 b{font-size:13px}
+#cardDueSourcesModal4780 .card-due-source-meta-4780{font-size:10px;line-height:1.6;color:var(--muted);margin:5px 0 9px}
+#cardDueSourcesModal4780 .card-due-source-actions-4780{display:flex;flex-wrap:wrap;gap:6px}
+#cardDueSourcesModal4780 .card-due-source-bottom-4780{display:flex;justify-content:flex-end;margin-top:10px}
+@media(max-width:640px){#cardDueSourcesModal4780 .card-due-source-modal-4780{padding:12px}#cardDueSourcesModal4780 .card-due-source-item-4780{padding:9px}}

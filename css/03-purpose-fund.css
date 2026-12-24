@@ -1,0 +1,911 @@
+/*! 가계부 스타일: 03-purpose-fund — 카드값 기간·목적자금 필터·투자 시작(v340~v356) */
+/* ---- [11] v340-card-range-style ---- */
+/* ===== 35차: 카드값 기간 조회·월별 상세 ===== */
+.payment-range-form-340{
+  display:grid;
+  grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto auto;
+  gap:8px;
+  align-items:end;
+  margin-bottom:11px;
+}
+.payment-range-field-340{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.payment-range-field-340>span{
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:600;
+}
+.payment-range-field-340 input{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.payment-range-search-340,
+.payment-range-current-340{
+  min-height:42px!important;
+  white-space:nowrap;
+}
+.payment-range-summary-340{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.payment-range-summary-item-340{
+  padding:10px;
+  border-right:1px solid var(--line);
+}
+.payment-range-summary-item-340:last-child{
+  border-right:0;
+}
+.payment-range-summary-item-340 span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+.payment-range-summary-item-340 b{
+  display:block;
+  margin-top:4px;
+  font-size:15px;
+}
+.payment-range-list-340{
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.payment-card-range-340{
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.payment-card-range-340:last-child{
+  border-bottom:0;
+}
+.payment-card-head-340{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 12px;
+  align-items:center;
+  padding:11px 44px 11px 10px;
+  position:relative;
+}
+.payment-card-name-340{
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.payment-card-name-340:hover{
+  color:var(--primary);
+}
+.payment-card-total-340{
+  font-size:17px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.payment-card-meta-340{
+  grid-column:1/-1;
+  color:var(--muted);
+  font-size:10.5px;
+  line-height:1.4;
+}
+.payment-card-toggle-340{
+  position:absolute;
+  top:9px;
+  right:8px;
+  width:29px;
+  height:29px;
+  min-width:29px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+}
+.payment-card-months-340{
+  display:none;
+  border-top:1px solid var(--line);
+  background:var(--soft);
+}
+.payment-card-range-340.open-340 .payment-card-months-340{
+  display:block;
+}
+.payment-month-block-340{
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.payment-month-block-340:last-child{
+  border-bottom:0;
+}
+.payment-month-head-340{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:8px;
+  align-items:center;
+  padding:9px 10px;
+}
+.payment-month-name-340{
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+.payment-month-amount-340{
+  font-weight:700;
+  white-space:nowrap;
+}
+.payment-month-status-340{
+  min-width:74px;
+  text-align:right;
+  color:var(--muted);
+  font-size:9.5px;
+  white-space:nowrap;
+}
+.payment-month-detail-340{
+  display:none;
+  padding:0 10px 10px;
+}
+.payment-month-block-340.open-340 .payment-month-detail-340{
+  display:block;
+}
+.payment-month-actions-340{
+  display:flex;
+  justify-content:flex-end;
+  gap:5px;
+  flex-wrap:wrap;
+  padding:7px 0;
+  border-top:1px dashed var(--line);
+}
+.payment-purchase-line-340{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:6px 10px;
+  padding:7px 0;
+  border-top:1px dashed var(--line);
+  font-size:10.5px;
+}
+.payment-purchase-line-340:first-of-type{
+  border-top:0;
+}
+.payment-purchase-main-340{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.payment-purchase-amount-340{
+  font-weight:700;
+  white-space:nowrap;
+}
+.payment-purchase-meta-340{
+  grid-column:1/-1;
+  color:var(--muted);
+  font-size:9.5px;
+}
+.payment-empty-month-340{
+  padding:12px 10px;
+  color:var(--muted);
+  font-size:10.5px;
+}
+
+@media(max-width:640px){
+  .payment-range-form-340{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:6px;
+  }
+  .payment-range-field-340>span{
+    font-size:9px;
+  }
+  .payment-range-form-340 input{
+    min-height:36px!important;
+    padding:6px 7px!important;
+    font-size:12px!important;
+  }
+  .payment-range-search-340,
+  .payment-range-current-340{
+    min-height:31px!important;
+    padding:5px 7px!important;
+    font-size:9.5px!important;
+  }
+  .payment-range-summary-340{
+    display:flex;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .payment-range-summary-340::-webkit-scrollbar{
+    display:none;
+  }
+  .payment-range-summary-item-340{
+    flex:0 0 116px;
+    padding:8px;
+  }
+  .payment-range-summary-item-340 span{
+    font-size:8.5px;
+  }
+  .payment-range-summary-item-340 b{
+    font-size:12.5px;
+  }
+  .payment-card-head-340{
+    padding:9px 38px 9px 8px;
+    gap:4px 7px;
+  }
+  .payment-card-name-340{
+    font-size:12px;
+  }
+  .payment-card-total-340{
+    font-size:14px;
+  }
+  .payment-card-meta-340{
+    font-size:9px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .payment-card-toggle-340{
+    top:7px;
+    right:6px;
+    width:25px;
+    height:25px;
+    min-width:25px;
+    font-size:15px;
+  }
+  .payment-month-head-340{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:3px 7px;
+    padding:8px;
+  }
+  .payment-month-name-340{
+    font-size:10.5px;
+  }
+  .payment-month-amount-340{
+    font-size:12.5px;
+  }
+  .payment-month-status-340{
+    grid-column:1/-1;
+    min-width:0;
+    text-align:left;
+    font-size:8.5px;
+  }
+  .payment-month-detail-340{
+    padding:0 8px 8px;
+  }
+  .payment-month-actions-340{
+    justify-content:flex-start;
+    gap:3px;
+    padding:5px 0;
+  }
+  .payment-month-actions-340 .small-btn{
+    min-height:25px!important;
+    padding:3px 6px!important;
+    font-size:8.5px!important;
+  }
+  .payment-purchase-line-340{
+    padding:6px 0;
+    font-size:9.5px;
+  }
+  .payment-purchase-meta-340{
+    font-size:8.5px;
+  }
+}
+/* ---- [12] v350-purpose-font-style ---- */
+/* ===== 35차: All 목적자금 조회 ===== */
+.all-filter-field-350{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.all-filter-field-350>span{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+}
+.all-filter-field-350 input{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.purpose-only-filter-350[hidden]{
+  display:none!important;
+}
+.purpose-usage-summary-350[hidden]{
+  display:none!important;
+}
+.purpose-usage-summary-350{
+  margin:9px 0 10px;
+}
+.purpose-summary-grid-350{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--panel);
+}
+.purpose-summary-item-350{
+  min-width:0;
+  padding:9px 10px;
+  border-right:1px solid var(--line);
+}
+.purpose-summary-item-350:last-child{
+  border-right:0;
+}
+.purpose-summary-item-350 span{
+  display:block;
+  color:var(--muted);
+  font-size:9.5px;
+}
+.purpose-summary-item-350 b{
+  display:block;
+  margin-top:4px;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.purpose-summary-note-350{
+  margin:7px 2px 0;
+  color:var(--muted);
+  font-size:9.5px;
+  line-height:1.45;
+}
+.purpose-monthly-totals-350{
+  display:grid;
+  gap:5px;
+  margin-top:8px;
+}
+.purpose-month-total-350{
+  display:grid;
+  grid-template-columns:minmax(80px,1fr) repeat(3,auto);
+  gap:7px 12px;
+  align-items:center;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel);
+  font-size:10px;
+}
+.purpose-month-total-350 strong{
+  font-size:11px;
+}
+.purpose-month-total-350 span{
+  color:var(--muted);
+  white-space:nowrap;
+}
+.purpose-table-350 .purpose-status-cell-350{
+  white-space:nowrap;
+}
+.purpose-status-badge-350{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 6px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:500;
+}
+.purpose-status-badge-350.received{
+  background:#eaf7f1;
+  color:#11764e;
+}
+.purpose-status-badge-350.partial{
+  background:#fff4db;
+  color:#986000;
+}
+.purpose-status-badge-350.unreceived{
+  background:#fff0f2;
+  color:#be3048;
+}
+.purpose-receipt-meta-350{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.35;
+}
+@media(max-width:640px){
+  #purchases .filters{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #purchaseSearch{
+    grid-column:1/-1!important;
+  }
+  .all-filter-field-350>span{
+    font-size:8.5px;
+  }
+  .purpose-summary-grid-350{
+    display:flex;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .purpose-summary-grid-350::-webkit-scrollbar{
+    display:none;
+  }
+  .purpose-summary-item-350{
+    flex:0 0 105px;
+    padding:8px;
+  }
+  .purpose-summary-item-350 span{
+    font-size:8px;
+  }
+  .purpose-summary-item-350 b{
+    font-size:11px;
+  }
+  .purpose-month-total-350{
+    grid-template-columns:minmax(70px,1fr) repeat(3,auto);
+    gap:4px 7px;
+    padding:7px 8px;
+    font-size:8.5px;
+  }
+  .purpose-month-total-350 strong{
+    font-size:9.5px;
+  }
+  .purpose-table-350 .purpose-status-cell-350{
+    white-space:normal;
+  }
+}
+/* ---- [13] v351-purpose-header-filter-style ---- */
+/* ===== 35.1차: 목적자금 결과표 분류필터 + All 전용 월 요약 ===== */
+
+/* 월 예산·소득·소비·저축·카드 결제예정은 All 탭에서만 표시 */
+body:not([data-active-tab351="purchases"]) #monthlySummary351{
+  display:none!important;
+}
+
+/* Safari에서 사용할 안정적인 시스템 글꼴 */
+body{
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif!important;
+}
+button,input,select,textarea{
+  font-family:inherit!important;
+}
+
+/* 결과표의 분류 열 안에 표시하는 필터 */
+.purpose-category-head-351{
+  min-width:205px;
+}
+.purpose-category-head-title-351{
+  display:block;
+  margin-bottom:6px;
+}
+.purpose-category-head-filters-351{
+  display:grid;
+  grid-template-columns:minmax(90px,1fr) minmax(90px,1fr);
+  gap:5px;
+}
+.purpose-category-head-filters-351 select{
+  width:100%;
+  min-width:0;
+  height:30px;
+  padding:4px 23px 4px 7px!important;
+  border:1px solid var(--line)!important;
+  border-radius:7px!important;
+  background-color:var(--panel)!important;
+  color:var(--text)!important;
+  font-size:9.5px!important;
+  font-weight:500!important;
+}
+.purpose-category-filter-note-351{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:8px;
+  font-weight:500;
+  white-space:normal;
+  line-height:1.3;
+}
+.purpose-active-category-filter-351{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:0 5px 6px 0;
+  padding:4px 7px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--text);
+  font-size:9px;
+  font-weight:500;
+}
+.purpose-active-category-filter-351 button{
+  width:16px;
+  height:16px;
+  min-width:16px;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  color:var(--muted)!important;
+  font-size:12px!important;
+  line-height:1!important;
+}
+.purpose-result-filter-line-351{
+  margin:0 0 7px;
+}
+
+@media(max-width:640px){
+  .purpose-category-head-351{
+    min-width:0;
+  }
+  .purpose-category-head-title-351{
+    margin-bottom:4px;
+  }
+  .purpose-category-head-filters-351{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+  .purpose-category-head-filters-351 select{
+    height:27px;
+    padding:3px 20px 3px 6px!important;
+    font-size:8.5px!important;
+  }
+  .purpose-category-filter-note-351{
+    font-size:7.5px;
+  }
+
+  /* 모바일 카드형 표에서 분류 필터가 헤더로 정상 노출되도록 */
+  .purpose-table-350 thead{
+    display:table-header-group!important;
+  }
+  .purpose-table-350 thead tr{
+    display:table-row!important;
+  }
+  .purpose-table-350 thead th{
+    display:none!important;
+  }
+  .purpose-table-350 thead th.purpose-category-head-351{
+    display:table-cell!important;
+    width:100%!important;
+    padding:8px!important;
+    border-bottom:1px solid var(--line)!important;
+    text-align:left!important;
+  }
+  .purpose-table-350 thead th.purpose-category-head-351::before{
+    display:none!important;
+  }
+}
+/* ---- [14] v353-investment-deposit-style ---- */
+/* ===== 35.3차: 투자 관리 + 소득 제외 통장 입금 ===== */
+.badge.deposit-353{
+  background:#edf5ff!important;
+  color:#2767b2!important;
+  border-color:#cfe2fa!important;
+}
+.all-flow-deposit-353{
+  color:#2767b2!important;
+}
+.investment-filter-summary-353{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0 0 9px;
+}
+.investment-summary-chip-353{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 8px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--panel);
+  color:var(--muted);
+  font-size:9.5px;
+}
+.investment-summary-chip-353 b{
+  margin-left:4px;
+  color:var(--text);
+}
+.investment-row-353 .investment-profit-positive-353{
+  color:#0b8b5b;
+}
+.investment-row-353 .investment-profit-negative-353{
+  color:#d9485f;
+}
+.investment-row-353 .row-sub{
+  align-items:flex-start!important;
+}
+.investment-detail-353{
+  line-height:1.55;
+}
+.investment-type-auction-353{
+  background:#fff3dd!important;
+  color:#a76400!important;
+}
+.investment-type-stock-353{
+  background:#edf0ff!important;
+  color:#4d5ee7!important;
+}
+.investment-type-other-353{
+  background:#eef1f4!important;
+  color:#5d6675!important;
+}
+#investmentProfit353.positive{
+  color:#0b8b5b;
+}
+#investmentProfit353.negative{
+  color:#d9485f;
+}
+#loans .summary-strip{
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;
+}
+#investmentTypeFilter353,
+#investmentStatusFilter353{
+  min-width:105px;
+}
+#investmentPreview353 strong.positive{
+  color:#0b8b5b;
+}
+#investmentPreview353 strong.negative{
+  color:#d9485f;
+}
+
+@media(max-width:640px){
+  #loans .summary-strip{
+    display:flex!important;
+    overflow-x:auto!important;
+    scrollbar-width:none;
+  }
+  #loans .summary-strip::-webkit-scrollbar{
+    display:none;
+  }
+  #loans .summary-item{
+    flex:0 0 124px;
+  }
+  #investmentTypeFilter353,
+  #investmentStatusFilter353{
+    min-width:91px!important;
+    font-size:9px!important;
+  }
+  .investment-filter-summary-353{
+    gap:4px;
+  }
+  .investment-summary-chip-353{
+    padding:4px 6px;
+    font-size:8.5px;
+  }
+}
+/* ---- [15] v354-cash-investment-link-style ---- */
+/* ===== 35.4차: 통장 입출금·현금계좌·투자거래 연동 ===== */
+.badge.withdrawal-354{
+  background:#fff4e8!important;
+  color:#a45b00!important;
+  border-color:#f4d8b4!important;
+}
+.all-flow-withdrawal-354{
+  color:#b66a00!important;
+}
+.investment-return-grid-354{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.investment-return-preview-354{
+  margin-top:8px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--soft);
+  color:var(--text);
+  font-size:11px;
+  font-weight:600;
+}
+.investment-return-preview-354.negative{
+  border-color:#f0b8c2;
+  background:#fff2f4;
+  color:#bc3048;
+}
+.investment-linked-note-354{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9.5px;
+  line-height:1.45;
+}
+.investment-breakdown-354{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:5px;
+}
+.investment-breakdown-354 span{
+  padding:3px 6px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--muted);
+  font-size:8.5px;
+}
+.cashflow-link-meta-354{
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9px;
+}
+#cashflowAmount[readonly]{
+  background:var(--soft)!important;
+  color:var(--text)!important;
+  font-weight:600;
+}
+
+@media(max-width:640px){
+  .investment-return-grid-354{
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+  .investment-return-preview-354{
+    padding:8px;
+    font-size:9.5px;
+  }
+}
+/* ---- [16] v355-filter-valuation-account-style ---- */
+/* ===== 35.5차: All 열 필터·평가기준일·통장 빠른입력 ===== */
+.all-filter-heading-355{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
+}
+.all-filter-arrow-355{
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  min-height:18px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  color:var(--muted)!important;
+  font-size:9px!important;
+  line-height:18px!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+.all-filter-arrow-355:hover{
+  background:var(--soft)!important;
+  color:var(--text)!important;
+}
+.all-filter-arrow-355.active-355{
+  background:#eef0ff!important;
+  color:#4f5ff0!important;
+  font-weight:500!important;
+}
+.all-column-filter-popover-355{
+  position:fixed;
+  z-index:9999;
+  width:min(250px,calc(100vw - 24px));
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  box-shadow:0 16px 45px rgba(30,38,75,.20);
+}
+.all-column-filter-popover-355[hidden]{
+  display:none!important;
+}
+.all-column-filter-popover-head-355{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.all-column-filter-close-355{
+  width:25px;
+  height:25px;
+  min-width:25px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:17px;
+}
+#allColumnFilterSelect355{
+  width:100%;
+  min-height:38px;
+}
+.all-column-filter-footer-355{
+  display:flex;
+  justify-content:flex-end;
+  gap:5px;
+  margin-top:8px;
+}
+.account-quick-actions-355{
+  display:flex!important;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:4px!important;
+}
+.account-quick-group-355{
+  display:inline-flex;
+  gap:3px;
+  margin-right:3px;
+}
+.account-quick-group-355 .small-btn{
+  min-height:27px!important;
+  padding:4px 7px!important;
+  font-size:9px!important;
+}
+.investment-valuation-date-355{
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:500;
+}
+.investment-valuation-date-355.no-date{
+  color:#a86b00;
+}
+
+@media(max-width:640px){
+  .all-filter-arrow-355{
+    width:17px!important;
+    height:17px!important;
+    min-width:17px!important;
+    min-height:17px!important;
+    font-size:8px!important;
+  }
+  .all-column-filter-popover-355{
+    left:12px!important;
+    right:12px!important;
+    bottom:86px!important;
+    top:auto!important;
+    width:auto!important;
+  }
+  .account-quick-actions-355{
+    justify-content:flex-start!important;
+    width:100%!important;
+    margin-top:4px!important;
+  }
+  .account-quick-group-355{
+    flex-wrap:wrap;
+  }
+  .account-quick-group-355 .small-btn{
+    min-height:24px!important;
+    padding:3px 6px!important;
+    font-size:8px!important;
+  }
+}
+/* ---- [17] v356-investment-tab-style ---- */
+/* ===== 35.6차: 투자 독립 탭 ===== */
+#investments .summary-strip{
+  grid-template-columns:repeat(4,minmax(135px,1fr))!important;
+}
+#investments .investment-row-353{
+  background:var(--panel);
+}
+
+@media(max-width:640px){
+  #investments .summary-strip{
+    display:flex!important;
+    overflow-x:auto!important;
+    scrollbar-width:none;
+  }
+  #investments .summary-strip::-webkit-scrollbar{
+    display:none;
+  }
+  #investments .summary-item{
+    flex:0 0 132px;
+  }
+}
