@@ -730,7 +730,12 @@ async function commitLocalChanges475(localSnapshot,serialAtStart,{reason='자동
           payload[CLOUD_USER_ACTIVITY_FIELD_473]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||'user-action-473'),clientId:CLIENT_ID,email:currentFirebaseUser.email||''};
         }
       }
-      transaction.set(ref,payload,{merge:true});
+      // 48.10: Firestore의 set(...,{merge:true})는 중첩 map을 필드 단위로 병합하므로
+      // state 안에서 삭제한 키(명세서 대조 체크 해제·초기화 등)가 서버에 그대로 남아
+      // 다음 동기화에서 되살아나고 검증 해시가 어긋났습니다. mergeFields로 payload에
+      // 지정한 최상위 필드만 통째로 교체해, state는 병합 없이 통째로 덮어씁니다.
+      // (최근 활동 등 payload에 없는 문서 필드는 그대로 유지됩니다.)
+      transaction.set(ref,payload,{mergeFields:Object.keys(payload)});
       committed={state:merged,revision:nextRevision,hash,clientStamp};
     });
     if(!committed)throw new Error('클라우드 저장 결과를 확인하지 못했습니다.');
