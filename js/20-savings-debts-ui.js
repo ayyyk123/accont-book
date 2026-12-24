@@ -959,6 +959,9 @@
   renderPayments=function(){
     const result=originalRenderPayments4802.apply(this,arguments);
     colorPaidText4802(document.getElementById('paymentGroups'));
+    // 48.10: 다시 그린 카드값 목록에 날짜 정렬 버튼·순서를 곧바로 되돌려 붙입니다.
+    // 80ms 뒤 타이머가 붙기 전까지 월별 정렬 버튼(약 50px)만큼 목록이 잠깐 짧아져 화면이 튀던 현상을 막습니다.
+    try{if(typeof installVisibleDateSort42==='function')installVisibleDateSort42();}catch(error){console.warn('48.10 카드값 날짜 정렬 즉시 복원 오류',error)}
     return result;
   };
   // 48.10: 단순 대조 체크에서 가계부 전체 재렌더(saveState)를 호출하지 않습니다.
@@ -969,6 +972,8 @@
     if(statementSaveTimer4804!==null){clearTimeout(statementSaveTimer4804);statementSaveTimer4804=null;}
     if(!statementPending4804)return;
     statementPending4804=false;
+    // 체크만 바뀐 저장이 끝난 뒤 돌아오는 전체 재렌더(에코)를 건너뛰도록 표시합니다. (파일 끝 48.10 가드)
+    try{window.__statementCheckEchoGuard4810?.arm?.()}catch(_){ }
     // 기존 검증된 Firebase 최신본/충돌검사 경로를 그대로 사용합니다.
     try{scheduleCloudSave();}
     catch(error){
@@ -2592,3 +2597,53 @@ function cardPlanUnpaidMoves4806(newCard,previous){
 })();
 ;
 
+
+/* ---- [227] v4810-statement-check-echo-render-guard ---- */
+// 48.10: 명세서 확인 체크를 누르면 약 0.5초 뒤 구름 저장이 끝나며, 저장 결과를 비교하는
+// 과정에서 version 표시값(12↔13)이 늘 달라 renderAll()이 한 번 더 실행되고 카드값 목록이
+// 통째로 다시 그려졌습니다. 다시 그리는 동안 날짜 정렬 버튼(월별 약 50px)이 잠깐 사라져
+// 체크할 때마다 화면이 위아래로 튀었습니다.
+// 체크 상태만 바뀐 저장의 되돌아온 반영(에코)일 때는 화면을 다시 그리지 않습니다.
+// (체크 표시는 브라우저가 이미 반영했고, 금액·건수는 체크와 무관합니다.)
+// 다른 기기 변경 등 체크 외의 변화가 함께 반영되면 평소처럼 전체를 다시 그립니다.
+(function(){
+  'use strict';
+  if(typeof renderAll!=='function')return;
+  const FIELD='cardStatementItemChecks4802';
+  function withoutGuardNoise(value){
+    if(!value||typeof value!=='object')return value;
+    const copy={...value};
+    delete copy[FIELD];
+    delete copy.version;
+    return copy;
+  }
+  function fingerprint(value){
+    try{
+      const normalized=typeof normalizeState==='function'?normalizeState(value):value;
+      const plain=withoutGuardNoise(normalized);
+      if(typeof stateHash421==='function')return stateHash421(plain);
+      if(typeof stableSerialize411==='function')return stableSerialize411(plain);
+      return null;
+    }catch(error){return null}
+  }
+  let armedFingerprint=null;
+  let disarmTimer=null;
+  function disarm(){if(disarmTimer!==null){clearTimeout(disarmTimer);disarmTimer=null;}armedFingerprint=null;}
+  function arm(){
+    disarm();
+    armedFingerprint=fingerprint(state);
+    if(armedFingerprint!==null)disarmTimer=setTimeout(disarm,8000);
+  }
+  window.__statementCheckEchoGuard4810={arm,disarm,armed:()=>armedFingerprint!==null};
+  const renderAllBeforeEchoGuard4810=renderAll;
+  renderAll=function(...args){
+    if(armedFingerprint!==null){
+      const current=fingerprint(state);
+      const echo=current!==null&&current===armedFingerprint;
+      disarm();
+      if(echo)return;
+    }
+    return renderAllBeforeEchoGuard4810.apply(this,args);
+  };
+})();
+;
