@@ -1,5 +1,44 @@
-const CACHE='household-book-v49-instant-20261224';
-const APP_ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(APP_ASSETS)).then(()=>self.skipWaiting())));
+/* 49차(boot2): 재방문 즉시 로딩 — 로컬 CSS·JS·아이콘·매니페스트를 설치할 때 미리 캐시(Cache-First)합니다.
+   배포할 때는 CACHE 이름과 index.html의 ?v= 쿼리를 함께 올려 주세요. */
+const CACHE='household-book-v49-boot2-20261224';
+const APP_ASSETS=[
+  './index.html','./apple-touch-icon.png?v=pig2','./icon-192.png?v=pig2',
+  './manifest.json?v=pig2','./css/01-base.css?v=pr9','./css/02-household-layout.css?v=suit1',
+  './css/03-purpose-fund.css?v=suit1','./css/04-recurring-filters.css?v=pr9','./css/05-mobile-density.css?v=pr9',
+  './css/06-investments-budget.css?v=pr9','./css/07-entry-forms-boot.css?v=pr9','./css/08-all-filters-runtime42.css?v=pr9',
+  './css/09-card-performance-cancel.css?v=suit1','./css/10-savings-debt-typography.css?v=suit1','./css/11-toss-ui.css?v=boot1',
+  './js/00-boot-hold.js?v=boot2','./js/01-core.js?v=boot2','./js/02-budget-spending.js?v=pr9',
+  './js/03-cashflow-purpose-fund.js?v=pr9','./js/04-recurring-calendar-all-tab.js?v=pr9','./js/05-ui-refinement-purpose.js?v=pr9',
+  './js/06-investments.js?v=pr9','./js/07-filters-loans-reminders.js?v=pr9','./js/08-mobile-all-cards.js?v=pr9',
+  './js/09-investment-expense-budget.js?v=pr9','./js/10-profit-filter-budget42.js?v=pr9','./js/11-recovery-budget-filter.js?v=pr9',
+  './js/12-date-sort-filters-reminders.js?v=pr9','./js/13-loans-debts-reminders.js?v=pr9','./js/14-cloud-sync-card-performance.js?v=pr9',
+  './js/15-card-performance-manual.js?v=pr9','./js/16-card-performance-savings.js?v=pr9','./js/17-debts-loans-recurring.js?v=pr9',
+  './js/18-wallets-cards-savings.js?v=pr9','./js/19-card-cancel-sync.js?v=pr9','./js/20-savings-debts-ui.js?v=pr9',
+  './js/21-privacy-search-settings.js?v=pr9','./js/22-toss-ui.js?v=pr9','./favicon.ico',
+  './favicon-32.png','./favicon.svg','./icon-180.png',
+  './icon-192.svg','./icon-512.svg','./icon-heart.svg',
+];
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await Promise.all(APP_ASSETS.map(url=>cache.add(url).catch(()=>{})));
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin){event.respondWith(fetch(req));return}if(req.mode==='navigate'){event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put('./index.html',copy));return response}).catch(()=>caches.match('./index.html')));return}event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy))}return response})))});
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  if(url.origin!==self.location.origin){event.respondWith(fetch(req));return}
+  if(req.mode==='navigate'){
+    event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{
+      const copy=response.clone();
+      caches.open(CACHE).then(cache=>cache.put('./index.html',copy));
+      return response;
+    }).catch(()=>caches.match('./index.html')));
+    return;
+  }
+  event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{
+    if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy))}
+    return response;
+  })));
+});
