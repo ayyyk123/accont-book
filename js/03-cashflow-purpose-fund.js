@@ -101,20 +101,6 @@ function availableTopupSources281(targetAccountId,date,month){
   return activeAccounts4823().filter(a=>a.id!==targetAccountId&&isOverdraftAccount280(a)&&overdraftLimit280(a)>0).map(a=>({account:a,capacity:topupSourceCapacity281(a.id,date,month)})).filter(x=>x.capacity>0);
 }
 
-accountTimeline280=function(accountId,month){
-  const a=accountById(accountId),current=accountBalance(accountId),pending=pendingAccountItems280(accountId,month),groups=[];let balance=current,minBalance=current;
-  const map=new Map();pending.forEach(r=>{if(!map.has(r.date))map.set(r.date,[]);map.get(r.date).push(r)});
-  [...map.entries()].sort((x,y)=>x[0].localeCompare(y[0])).forEach(([date,items])=>{
-    items.sort((x,y)=>pendingPriority280(x)-pendingPriority280(y));
-    const start=balance,net=items.reduce((sum,r)=>sum+Number(r.amount||0),0);balance+=net;minBalance=Math.min(minBalance,balance);
-    const limit=overdraftLimit280(a),floor=isOverdraftAccount280(a)&&limit>0?-limit:0,shortage=Math.max(0,floor-balance),hasCard=items.some(r=>r.type==='cardDue');
-    // 카드결제통장은 자체 마이너스한도까지 내려간 뒤가 아니라, 0원 아래로 내려가는 순간부터 외부 보충 대상으로 봅니다.
-    const topupNeed=hasCard?Math.max(0,-balance):0;
-    const ownOverdraftUse=isOverdraftAccount280(a)?Math.min(topupNeed,limit):0;
-    groups.push({date,items,start,net,balance,shortage,hasCard,topupNeed,ownOverdraftUse});
-  });
-  return {account:a,current,pending,days:groups,projected:balance,minBalance,firstShortage:groups.find(d=>d.shortage>0)||null,firstTopupNeed:groups.find(d=>d.topupNeed>0)||null};
-};
 
 const overdraftMetrics280Base281=overdraftMetrics280;
 overdraftMetrics280=function(a,p){
@@ -132,14 +118,6 @@ function updateTopupSourcePreview281(){
   amountEl.value=amount.toLocaleString('ko-KR');
   preview.innerHTML=`<b>${esc(target?.name||'카드결제 통장')}의 0원 미만 예상액 ${won(need)}</b><br>선택한 ${esc(opt?.dataset.name||'마이너스통장')}에서 현재 이체 가능한 금액은 ${won(capacity)}입니다.<br>이번 이체 ${won(amount)} 등록 후 남는 보충 필요액은 ${won(Math.max(0,need-amount))}입니다.`;
 }
-openOverdraftTopup280=function(targetAccountId,date,amount,month){
-  const m=month||date.slice(0,7),sources=availableTopupSources281(targetAccountId,date,m),target=accountById(targetAccountId);
-  if(!sources.length){alert('현재 사용 가능한 다른 마이너스통장 한도가 없습니다. 카드결제 통장 자체 한도 또는 별도 입금이 필요합니다.');return}
-  const form=document.getElementById('overdraftTopupForm');form.dataset.need=String(Math.max(0,Number(amount||0)));
-  document.getElementById('topupTargetAccount').value=targetAccountId;document.getElementById('topupBillingMonth').value=m;document.getElementById('topupTargetName').value=target?.name||'';document.getElementById('topupDate').value=date;document.getElementById('topupMemo').value=`${target?.name||'카드결제 통장'} 카드대금 보충`;
-  document.getElementById('topupSourceAccount').innerHTML=sources.map(x=>`<option value="${x.account.id}" data-capacity="${x.capacity}" data-name="${esc(x.account.name)}">${esc(x.account.name)} · 사용 가능 ${won(x.capacity)} · 한도 ${won(overdraftLimit280(x.account))}</option>`).join('');
-  updateTopupSourcePreview281();installMoneyInputs();openDialog('overdraftTopupModal');
-};
 document.getElementById('topupSourceAccount')?.addEventListener('change',updateTopupSourcePreview281);
 document.getElementById('overdraftTopupForm')?.addEventListener('submit',e=>{
   e.preventDefault();e.stopImmediatePropagation();
@@ -380,7 +358,6 @@ function syncAllPurposeReceivables290(){
 
 // 기존 충전 상태 버튼 대신 실제 수령액으로 가용액을 계산한다.
 purposeAvailable=function(f,month){return purposeActualBalance290(f,month)};
-syncAllPurposeReceivables282=function(){syncAllPurposeReceivables290()};
 
 function purposeReceiptCashflow290(receipt){return (state.cashflows||[]).find(f=>f.purposeReceiptId===receipt.id)}
 function upsertPurposeReceiptCashflow290(receipt){

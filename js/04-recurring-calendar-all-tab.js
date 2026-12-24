@@ -253,14 +253,6 @@ function restoreRecurringSavingsMonth296(recurringId,month){
   saveState();
 }
 
-const completeSavingsBefore296=completeSavings;
-completeSavings=function(id,month){
-  if(recurringSavingsSkipped296(id,month)){
-    alert('이번 달 취소된 고정저축입니다. 먼저 취소 해제를 눌러주세요.');
-    return;
-  }
-  return completeSavingsBefore296(id,month);
-};
 
 // 취소된 고정저축은 통장별 예정 출금·입금과 예상잔액에서도 제외합니다.
 const pendingAccountItems280Before296=pendingAccountItems280;

@@ -635,6 +635,7 @@ function renderAll(){if(syncRecurringCashflows(selectedTargetMonth()))safeStateL
     }
     return baseRenderAll4743();
   };
+  window.__gateRenderAll4743=renderAll;
   window.__allowInitialRender4743=function(){
     if(bootReady4743)return;
     bootReady4743=true;

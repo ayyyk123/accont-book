@@ -641,7 +641,7 @@
   // 렌더링이 끝난 뒤 금액칸을 최종 표시형으로 바꿉니다.
   function scheduleDecorate4763(){
     requestAnimationFrame(()=>decorateCancellationRows4763(document));
-  }
+  };window.scheduleDecorate4763=scheduleDecorate4763;
 
   if(typeof renderPurchases==='function'){
     const before=renderPurchases;

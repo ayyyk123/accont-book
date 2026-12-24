@@ -5788,7 +5788,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       </div>`;
     }).join(''):'<div class="empty">이 달에 카드·대출 납부 또는 예정출금으로 자동 보충이 필요한 통장이 없습니다.</div>';
     try{installMoneyInputs()}catch(_){ }
-  }
+  };window.renderAutoFunding4734=renderAutoFunding4734;
 
   function ensureAutoFundingSection4734(){
     if(document.getElementById('autoFundingSection4734'))return;
@@ -6322,7 +6322,7 @@ function runQuickMenuAction4741(action){
       }
     });
     return changed;
-  }
+  };window.migrateDefaults4747=migrateDefaults4747;
 
   // Firebase/로컬 복원 시점에도 자동승계가 적용되게 합니다.
   const normalizeBefore4747=normalizeState;
@@ -6436,7 +6436,7 @@ function runQuickMenuAction4741(action){
       syncQueued4747=false;
       try{saveState()}catch(error){console.warn('47.47 자동보충 동기화 오류',error)}
     },0);
-  }
+  };window.queueAutoFundingSync4747=queueAutoFundingSync4747;
 
   // 클라우드 자료가 반영되어 renderAll만 호출된 경우도 자동보충을 다시 생성합니다.
   const renderAllBefore4747=renderAll;

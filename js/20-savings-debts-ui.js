@@ -279,7 +279,7 @@
       <div class="saving-info-4791"><b>${esc(f.description||'일회성 저축')}</b><span class="saving-date-4791">${esc(f.date||'')} · ${esc(accountById(f.accountId)?.name||'삭제된 통장')}${f.memo?' · '+esc(f.memo):''} · ${f.savingsBudgetExcluded4821===true?'생활비 차감 없음':'생활비 차감'}</span></div>
       <strong>${won(f.amount)}</strong><div class="saving-actions-4791"><button type="button" class="small-btn" onclick='editOneTimeSavings491(${JSON.stringify(f.id)})'>수정</button><button type="button" class="small-btn danger" onclick='deleteOneTimeSavings491(${JSON.stringify(f.id)})'>삭제</button></div>
     </div>`).join(''):'<div class="empty">이 달에 등록한 일회성 저축이 없습니다.</div>';
-  }
+  };window.renderSavings491=renderSavings491;
   window.renderOneTimeSavings491=renderSavings491;
   if(typeof renderAll==='function'){
     const previousRenderAll491=renderAll;
@@ -1051,7 +1051,126 @@
   // 모달을 닫은 다음 프레임에 화면 전체를 *한 번만* 그립니다.
   // 기존 모든 금액 계산/렌더 함수를 그대로 호출하며 데이터를 생략하지 않습니다.
   if(typeof saveState==='function' && typeof renderAll==='function'){
-    const performRender4805=renderAll;
+    const baseRenderChain4805=window.__gateRenderAll4743||renderAll;
+    function performRender4805(...args){
+    /* v4747-future-income-autofunding-version-script */ migrateDefaults4747(state);
+    /* v4746-future-balance-fixed-transfer-script */ clearProjection4746();
+    /* v403-final-fixes-script */ repairInvestmentExpenses403();
+    /* v402-monthly-budget-history-script */ ensureBudgetHistoryPanel402();
+    /* v401-budget-rollover-script */ ensureBudgetRolloverState401();
+    /* v388-investment-expense-balance-script */ ensureInvestmentExpenseState388();
+    /* v364-loan-account-history-script */ installPlannedTransferSubmit364();
+    /* v361-month-day-script */ installAllMonthDayControls361();
+    /* v360-fixed-filter-script */ initializeFixedFilters360();
+    /* v355-filter-valuation-account-script */ installInvestmentSubmit355();
+    /* v354-cash-investment-link-script */ installCashflowSubmit354();
+  installInvestmentSubmit354();
+    /* v353-investment-deposit-script */ ensure353State();
+  installCashflowSubmit353();
+    /* layer4 */ sanitizeState27();
+    /* layer3 */ ensure26State();
+      const result=baseRenderChain4805.apply(this,args);
+    /* layer2 */ ensureV9State();applyTheme();renderFavorites();renderAssetAssistant();const s=document.getElementById('globalSearchInput');if(s&&!s.value)s.value=state.preferences.lastSearch||'';renderGlobalSearch()
+    /* layer4 */ renderRecurringMonthSummary27();renderBackupProof27();installMoneyInputs();bindSummaryClicks()
+    /* v310-all-tab-rebuild */ refreshAll310();
+    /* v312-feature-refinement */ populatePurchaseAccountFilter312();
+  syncAllFilters310();
+
+  renderCards();
+
+  renderStatistics();
+  renderRecurringCalendar300();
+  installInfoToggles312();
+  normalizeCollapseButtons312();
+    /* v313-interaction-layout-fixes */ renderCategoryManager();
+  apply313VisualState();
+    /* v320-stability-script */ normalizeStableUi320();
+    /* v350-purpose-font-script */ populatePurposeFundFilter350();
+  syncAllFilters310();
+    /* v353-investment-deposit-script */ syncAllFilters310();
+    /* v354-cash-investment-link-script */ populateCashCounterparties354();
+
+  syncAllFilters310();
+    /* v360-fixed-filter-script */ initializeFixedFilters360();
+  renderPurchases();
+  renderPurchaseCalendar();
+    /* v361-month-day-script */ installAllMonthDayControls361();
+  MONTH_DAY_FIELDS_361.forEach(
+    clearMonthDayWhenMonthChanges361
+  );
+    /* v364-loan-account-history-script */ fillAccountHistoryAccounts364();
+  renderAccountHistory364();
+  renderLoans();
+    /* v365-transfer-reminder-script */ renderTransferReminder365();
+    /* v379-mobile-layout-fix-script */ ensureAccountTopQuickBar379();
+    /* v386-tab-order-script */ applyTabOrder386();
+  installTabOrderSettings386();
+    /* v388-investment-expense-balance-script */ ensureInvestmentExpenseUI388();
+  updateInvestmentRecoveryBalanceHint388();
+    /* v402-monthly-budget-history-script */ renderBudgetHistory402();
+    /* v403-final-fixes-script */ forceVersion403();
+  ensureInvestmentFilterFinal403();
+  renderInvestments353();
+  renderInvestmentExpenses388();
+  ensureBudgetHistoryYear403();
+
+  if(
+    document.getElementById('budgetHistoryPanel402')
+      ?.classList.contains('active')
+  ){
+    renderBudgetHistory402();
+  }
+
+  renderBudgetRolloverReminder401();
+    /* v404-investment-expense-budget-range-script */ forceVersion404();
+  ensureInvestmentExpenseSection404();
+  renderInvestmentExpenses404();
+  ensureBudgetHistoryRange404();
+
+  if(
+    document.getElementById('budgetHistoryPanel402')
+      ?.classList.contains('active')
+  ){
+    renderBudgetHistory402();
+  }
+    /* v405-investment-profit-expense-year-buttons-script */ forceVersion405();
+  ensureInvestmentExpenseSection404();
+  renderInvestmentExpenses405();
+  ensureBudgetHistoryYearButtons405();
+    /* v406-investment-expense-treatment-script */ forceVersion406();
+  ensureAllInvestmentTreatmentFields406();
+  clarifyInvestmentCostUI406();
+    /* v408-stack-overflow-fix-script */ forceVersion408();
+  ensureBudgetHistoryYearButtons408();
+    /* v409-investment-expense-treatment-filter-script */ forceVersion409();
+  ensureInvestmentExpenseKindFilter409();
+  renderInvestmentExpenses409();
+    /* v410-realized-profit-and-recurring-date-script */ forceVersion410();
+    /* v411-recurring-history-all-status-cloud-safety-script */ forceVersion411();
+  installSyncSafetyBox411();
+    /* v412-requested-features-script */ installBudgetDetailClicks412();
+  updateBudgetSourceFilterUI412();
+    /* v413-corrections-script */ installBudgetOverviewClick413();
+  updatePurposeDetailFilter413();
+    /* v414-investment-filter-installment-budget-script */ ensurePurchaseBudgetInstallmentField414();
+  updateInvestmentDetailFilter414();
+    /* v42-safe-final-script */ forceVersion42();
+  applyInvestmentDisplay42();
+    /* v421-date-sort-complete-script */ forceVersion421();
+    scheduleVisibleDateSort42();
+    /* v422-account-month-recurring-reminder-script */ renderFixedRecurringReminder422();
+    forceVersion422();
+    /* v436-planned-income-script */ installPlannedIncome436();
+    /* v437-planned-income-budget-preview-script */ renderPlannedIncomeBudgetPreview437();
+    /* v448-card-payment-reminder-script */ scheduleCardPaymentReminder448(0);
+    /* v467-card-performance-manual-purchase-fix */ try{renderCardPerformance464()}catch(error){console.warn('46.7 카드 실적 렌더 오류',error)}
+    /* v4746-future-balance-fixed-transfer-script */ try{renderRecurringTransfers4746()}catch(_){ }
+    /* v4763-cancel-visual-script */ scheduleDecorate4763();
+    /* v4734-auto-funding-script */ try{renderAutoFunding4734()}catch(error){}
+    /* v4747-future-income-autofunding-version-script */ queueAutoFundingSync4747();
+    /* v4791-one-time-savings */ renderSavings491();
+      return result;
+    }
     const beforeSave4805=saveState;
     let savingDepth4805=0;
     let queued4805=false;

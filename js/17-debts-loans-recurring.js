@@ -812,7 +812,7 @@
   // 기존 autoFundingPlan4734는 지역 함수라 직접 덮어쓸 수 없으므로, 표시/동기화에 쓰는 원본 코드가
   // 아래 전역 도우미를 사용할 수 있도록 소스에서 훅을 삽입했습니다.
 
-  function clearProjection4746(){futureProjectionCache4746.clear()}
+  function clearProjection4746(){futureProjectionCache4746.clear()};window.clearProjection4746=clearProjection4746;
   const saveBefore4746=saveState;
   saveState=function(...args){clearProjection4746();const result=saveBefore4746.apply(this,args);clearProjection4746();try{renderRecurringTransfers4746()}catch(_){ }return result};
   const renderAllBefore4746=renderAll;
