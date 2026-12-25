@@ -4,6 +4,16 @@
 function isOverdraftAccount280(a){return !!a&&(a.accountType==='overdraft'||Number(a.initialBalance||0)<0)}
 function overdraftLimit280(a){return Math.max(0,Number(a?.overdraftLimit||0))}
 function pendingPriority280(r){return ({income:1,transferIn:2,savingsIn:2,topupIn:2,expense:5,savingsOut:6,transferOut:6,topupOut:6,cardDue:9})[r.type]||7}
+// 미반영 예정항목 행의 '수정·보기 ›'가 열 편집기 종류와 ID. 고정수입·고정지출 흐름은
+// recurringId와 flowId를 함께 가지므로 recurringId를 먼저 써야 고정항목 수정창이 열립니다.
+function pendingRowActionTarget280(r){
+  const row=r||{};
+  if(row.kind==='cardDue')return {kind:'payments',id:row.cardId||''};
+  if(row.kind==='cashflow')return {kind:'cashflow',id:row.flowId||''};
+  if(row.kind==='fixedTransfer4746')return {kind:'fixedTransfer4746',id:row.recurringTransferId4746||''};
+  if(row.kind==='recurring'||row.kind==='recurringSynthetic4747')return row.recurringId?{kind:'recurring',id:row.recurringId}:{kind:'cashflow',id:row.flowId||''};
+  return {kind:'recurring',id:row.recurringId||row.flowId||''};
+}
 
 // 계획 이체는 완료 전 실제 잔액에 반영하지 않습니다.
 accountBalance=function(id){
@@ -57,7 +67,7 @@ function topupSuggestions280(accountId,month,p){const sources=(state.accounts||[
 
 function pendingRowHtml280(r,accountId,month){
   if(r.kind==='topup'){return `<div class="two-line-row pending-topup-280"><div class="row-top"><span><span class="badge transfer">보충 이체</span> ${esc(r.title)}</span><span class="${r.amount<0?'negative':'positive'}">${signedWon279(r.amount)}</span></div><div class="row-sub"><span>${esc(r.date)} · ${esc(r.label)} · 완료 전</span><span><button type="button" class="small-btn primary" onclick="completeTopup280('${r.flowId}')">이체 완료</button> <button type="button" class="small-btn danger" onclick="deleteTopup280('${r.flowId}')">삭제</button></span></div></div>`}
-  const kind=r.kind==='cardDue'?'payments':r.kind==='cashflow'?'cashflow':'recurring',id=r.cardId||r.flowId||r.recurringId||'';return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,kind,id,`<span class="badge ${r.type==='cardDue'?'card':r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}${r.count?` ${r.count}건`:''}</span>`)
+  const target=pendingRowActionTarget280(r);return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,target.kind,target.id,`<span class="badge ${r.type==='cardDue'?'card':r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}${r.count?` ${r.count}건`:''}</span>`)
 }
 function showTimelineDay280(accountId,month,date){const a=accountById(accountId),p=accountProjection279(accountId,month),d=p.days.find(x=>x.date===date);if(!a||!d)return;const body=document.getElementById('monthlyDetailBody'),summary=document.getElementById('monthlyDetailSummary'),title=document.getElementById('monthlyDetailTitle');title.textContent=`${date} ${a.name} 예상내역`;summary.innerHTML=`당일 증감 <b class="${d.net<0?'negative':'positive'}">${signedWon279(d.net)}</b> · 반영 후 <b class="${d.balance<0?'negative':'positive'}">${signedWon279(d.balance)}</b> <button type="button" class="small-btn card-detail-back" onclick='openAccountBalanceProjection279(${JSON.stringify(accountId)},${JSON.stringify(month)})'>← 일별 잔액</button>`;body.innerHTML=d.items.map(r=>pendingRowHtml280(r,accountId,month)).join('');openDialog('monthlyDetailModal')}
 
