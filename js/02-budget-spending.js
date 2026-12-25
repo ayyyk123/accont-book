@@ -173,6 +173,7 @@ function openDetailEditor277(kind,id){
     if(kind==='purchase')editPurchase(id);
     else if(kind==='cashflow')editCashflow(id);
     else if(kind==='recurring')editRecurring(id);
+    else if(kind==='fixedTransfer4746'){if(typeof openRecurringTransfer4746==='function')openRecurringTransfer4746(id);}
     else if(kind==='debt')editDebt(id);
     else if(kind==='purpose')editPurposeFund(id);
     else if(kind==='account')editAccount(id);

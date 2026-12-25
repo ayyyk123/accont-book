@@ -13,7 +13,7 @@ const APP_ASSETS=[
   './js/09-investment-expense-budget.js?v=pr9','./js/10-profit-filter-budget42.js?v=lm2','./js/11-recovery-budget-filter.js?v=pr9',
   './js/12-date-sort-filters-reminders.js?v=pr9','./js/13-loans-debts-reminders.js?v=pr9','./js/14-cloud-sync-card-performance.js?v=pr9',
   './js/15-card-performance-manual.js?v=pr9','./js/16-card-performance-savings.js?v=lm2','./js/17-debts-loans-recurring.js?v=pr9',
-  './js/18-wallets-cards-savings.js?v=pr9','./js/19-card-cancel-sync.js?v=lm2','./js/20-savings-debts-ui.js?v=lm1',
+  './js/18-wallets-cards-savings.js?v=lm2','./js/19-card-cancel-sync.js?v=lm2','./js/20-savings-debts-ui.js?v=lm1',
   './js/21-privacy-search-settings.js?v=pr9','./js/22-toss-ui.js?v=lm2','./favicon.ico',
   './favicon-32.png','./favicon.svg','./icon-180.png',
   './icon-192.svg','./icon-512.svg','./icon-heart.svg',

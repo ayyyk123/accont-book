@@ -494,6 +494,12 @@
       return `<div class="two-line-row pending-topup-280"><div class="row-top"><span><span class="badge transfer">자동보충 완료</span> ${esc(r.title)}</span><span class="${r.amount<0?'negative':'positive'}">${signedWon279(r.amount)}</span></div><div class="row-sub"><span>${esc(r.date)} · ${esc(r.label)} · 이미 잔액 반영</span><span></span></div></div>`;
     }
     if(r.kind==='topup'){return `<div class="two-line-row pending-topup-280"><div class="row-top"><span><span class="badge transfer">보충 이체</span> ${esc(r.title)}</span><span class="${r.amount<0?'negative':'positive'}">${signedWon279(r.amount)}</span></div><div class="row-sub"><span>${esc(r.date)} · ${esc(r.label)} · 완료 전</span><span><button type="button" class="small-btn primary" onclick="completeTopup280('${r.flowId}')">이체 완료</button> <button type="button" class="small-btn danger" onclick="deleteTopup280('${r.flowId}')">삭제</button></span></div></div>`}
+    // 47.46: 고정이체는 수정하면 고정이체 수정창(recurringTransferModal4746)을 바로 엽니다.
+    // (18차 pendingRowHtml4756Original 이 17차 fixedTransfer4746 분기를 덮어쓰면 kind='recurring', id='' 로 가서 수정창이 안 열림)
+    if(r.kind==='fixedTransfer4746'&&r.recurringTransferId4746){
+      const transferBadge=`<span class="badge ${r.amount>=0?'income':'transfer'}">${esc(r.label||'고정이체')}</span>`;
+      return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label||'고정이체'} · 아직 잔액 미반영`,'fixedTransfer4746',r.recurringTransferId4746,transferBadge);
+    }
     const kind=r.kind==='cardDue'?'payments':r.kind==='cashflow'?'cashflow':'recurring',id=r.cardId||r.flowId||r.recurringId||'';
     return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,kind,id,`<span class="badge ${r.type==='cardDue'?'card':r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}${r.count?` ${r.count}건`:''}</span>`);
   }
