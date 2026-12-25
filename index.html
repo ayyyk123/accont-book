@@ -317,7 +317,7 @@ html,body{margin:0;background:#f7f8fa}
 <button class="subtab" data-budget-tab="purpose" onclick="switchBudgetTab('purpose')" type="button">목적자금</button>
 </div><div class="budget-subpanel active" id="budgetPersonalPanel">
 <div class="section-head"><div><h2>월 생활비 예산</h2><div class="subtle" style="margin-top:5px">목적자금으로 결제한 금액은 내 생활비 예산에서 차감되지 않습니다.</div></div><div class="actions"><button class="small-btn" id="budgetAdvance4850Button" type="button">다음 달 예산 당겨쓰기</button><button class="small-btn primary" onclick="setMonthlyBudget()" type="button">월 예산 설정</button></div></div>
-<div class="summary-strip"><div class="summary-item"><span>내 생활비 예산</span><b id="budgetPersonalBase">0원</b></div><div class="summary-item"><span>내 생활비 사용</span><b id="budgetPersonalSpent">0원</b></div><div class="summary-item"><span>저축 배정(고정·일회성)</span><b id="budgetSavingsPlanned">0원</b></div><div class="summary-item"><span>저축 완료(고정·일회성)</span><b id="budgetSavingsCompleted">0원</b></div><div class="summary-item"><span>내 생활비 남음</span><b id="budgetPersonalRemaining">0원</b></div><div class="summary-item"><span>목적자금 남음</span><b id="budgetPurposeSpent">0원</b></div></div>
+<div class="summary-strip"><div class="summary-item"><span>내 생활비 예산</span><b id="budgetPersonalBase">0원</b></div><div class="summary-item"><span>내 생활비 사용</span><b id="budgetPersonalSpent">0원</b></div><div class="summary-item"><span>저축 배정(고정·일회성)</span><b id="budgetSavingsPlanned">0원</b></div><div class="summary-item"><span>저축 완료(고정·일회성)</span><b id="budgetSavingsCompleted">0원</b></div><div class="summary-item"><span>내 생활비 남음</span><b id="budgetPersonalRemaining">0원</b></div><div class="summary-item"><span>목적자금 사용</span><b id="budgetPurposeSpent">0원</b></div></div>
 <div id="budgetAdvance4850Info"></div></div><div class="budget-subpanel" id="budgetPurposePanel">
 <div class="section-head"><div><h2>목적자금</h2><div class="subtle" style="margin-top:5px">데이트비·여행비·교육비·회사경비처럼 별도로 관리할 돈을 여러 개 등록할 수 있습니다.</div></div><button class="small-btn primary" onclick="openPurposeFundModal()" type="button">+ 목적자금</button></div>
 <div class="line-list" id="purposeFundList"></div>
@@ -803,26 +803,26 @@ html,body{margin:0;background:#f7f8fa}
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="js/00-boot-hold.js?v=boot2"></script>
   <script src="js/01-core.js?v=lm1"></script>
-  <script src="js/02-budget-spending.js?v=pr9"></script>
+  <script src="js/02-budget-spending.js?v=lm2"></script>
   <script src="js/03-cashflow-purpose-fund.js?v=pr9"></script>
   <script src="js/04-recurring-calendar-all-tab.js?v=pr9"></script>
   <script src="js/05-ui-refinement-purpose.js?v=pr9"></script>
-  <script src="js/06-investments.js?v=pr9"></script>
-  <script src="js/07-filters-loans-reminders.js?v=pr9"></script>
+  <script src="js/06-investments.js?v=lm2"></script>
+  <script src="js/07-filters-loans-reminders.js?v=lm2"></script>
   <script src="js/08-mobile-all-cards.js?v=pr9"></script>
   <script src="js/09-investment-expense-budget.js?v=pr9"></script>
-  <script src="js/10-profit-filter-budget42.js?v=pr9"></script>
+  <script src="js/10-profit-filter-budget42.js?v=lm2"></script>
   <script src="js/11-recovery-budget-filter.js?v=pr9"></script>
   <script src="js/12-date-sort-filters-reminders.js?v=pr9"></script>
   <script src="js/13-loans-debts-reminders.js?v=pr9"></script>
   <script src="js/14-cloud-sync-card-performance.js?v=pr9"></script>
   <script src="js/15-card-performance-manual.js?v=pr9"></script>
-  <script src="js/16-card-performance-savings.js?v=pr9"></script>
+  <script src="js/16-card-performance-savings.js?v=lm2"></script>
   <script src="js/17-debts-loans-recurring.js?v=pr9"></script>
   <script src="js/18-wallets-cards-savings.js?v=pr9"></script>
-  <script src="js/19-card-cancel-sync.js?v=xfer1"></script>
+  <script src="js/19-card-cancel-sync.js?v=lm2"></script>
   <script src="js/20-savings-debts-ui.js?v=lm1"></script>
   <script src="js/21-privacy-search-settings.js?v=pr9"></script>
-  <script src="js/22-toss-ui.js?v=pr9"></script>
+  <script src="js/22-toss-ui.js?v=lm2"></script>
 </body>
 </html>

@@ -430,7 +430,7 @@ function showBudgetUsageDetail412(type='personal',month=''){
   const title=document.getElementById('monthlyDetailTitle');
   if(type==='purpose'){
     title.textContent=`${Number(m.slice(5,7))}월 목적자금 사용내역`;
-    summary.innerHTML=`목적자금 사용 <b>${won(total)}</b> · 목적자금 남음 <b class="${metrics.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(metrics.purposeAvailableTotal)}</b> · ${rows.length}건`;
+    summary.innerHTML=`목적자금 사용 <b>${won(total)}</b> · 목적자금(장부) <b class="${metrics.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(metrics.purposeAvailableTotal)}</b> · ${rows.length}건`;
   }else{
     title.textContent=`${Number(m.slice(5,7))}월 내 생활비 사용내역`;
     summary.innerHTML=`내 생활비 예산 <b>${won(metrics.budgetBase)}</b> · 사용 <b>${won(total)}</b> · 남음 <b class="${metrics.remainingBudget<0?'negative':'positive'}">${signedWon273(metrics.remainingBudget)}</b> · ${rows.length}건`;
@@ -535,9 +535,10 @@ allTableHtml310=function(rows,{compact=false}={}){
     const isIncome=row.flowType==='income';
     const isDeposit=row.flowType==='deposit';
     const isWithdrawal=row.flowType==='withdrawal';
+    const isCancel=Boolean(row.cardCancellationConsumption4870);
     const editorKind=isCard?'purchase':'cashflow';
-    const badgeClass=isIncome?'income':isDeposit?'deposit-353':isWithdrawal?'withdrawal-354':isCard?'card':'expense';
-    const kindText=isIncome?'소득':isDeposit?'통장입금':isWithdrawal?'통장출금':isCard?'카드지출':'통장지출';
+    const badgeClass=isCancel?'transfer':isIncome?'income':isDeposit?'deposit-353':isWithdrawal?'withdrawal-354':isCard?'card':'expense';
+    const kindText=isCancel?'카드취소':isIncome?'소득':isDeposit?'통장입금':isWithdrawal?'통장출금':isCard?'카드지출':'통장지출';
     const sourceBadge=`<span class="badge ${isCard?'card':'transfer'}" style="border-left:4px solid ${row.sourceColor}">${esc(row.sourceName)}</span>`;
     const status=recurringStatus411(row);
     const recurring=status?`<div class="${status.archived?'recurring-archived-note-411':'generated-note'}">${esc(status.note)}</div>`:'';
@@ -547,12 +548,12 @@ allTableHtml310=function(rows,{compact=false}={}){
     const movementMeta=isDeposit||isWithdrawal?`${row.counterpartyName354||'거래처 미지정'} · ${isDeposit?'소득 제외':'지출 제외'}`:'';
     const sourceMeta=[cardMeta,settleMeta,cardSettleMeta].filter(Boolean).join(' · ');
     const bottomMeta=[movementMeta,row.movementBreakdown354,row.memo].filter(Boolean).join(' · ');
-    const positive=isIncome||isDeposit;
-    const amountClass=isIncome?'all-flow-positive-310':isDeposit?'all-flow-deposit-353':isWithdrawal?'all-flow-withdrawal-354':'all-flow-negative-310';
-    const signedAmount=`${positive?'+':'-'}${won(row.amount)}`;
+    const positive=isCancel||isIncome||isDeposit;
+    const amountClass=isCancel?'all-flow-positive-310':isIncome?'all-flow-positive-310':isDeposit?'all-flow-deposit-353':isWithdrawal?'all-flow-withdrawal-354':'all-flow-negative-310';
+    const signedAmount=isCancel?`+${won(Math.abs(Number(row.amount||0)))}`:`${positive?'+':'-'}${won(row.amount)}`;
     const categoryText=isDeposit||isWithdrawal?`${raw.debtOrigin4848===true?'금전거래':raw.counterpartyType==='investment'?investmentTypeLabel353(raw.investmentType):raw.counterpartyType==='temporary'?'임시계정':raw.counterpartyType==='external'?'외부입금':raw.counterpartyType==='loan'?'대출 원금상환':'현금계좌'} · ${esc(row.counterpartyName354||'미지정')}`:categoryDisplay(row.major,row.sub,row.majorId);
-    const actions=isCard?`<button type="button" class="small-btn" onclick="event.stopPropagation();editPurchase('${row.id}')">수정</button><button type="button" class="small-btn danger" onclick="event.stopPropagation();deletePurchase('${row.id}')">삭제</button>`:`<button type="button" class="small-btn" onclick="event.stopPropagation();editCashflow('${row.id}')">수정</button><button type="button" class="small-btn danger" onclick="event.stopPropagation();deleteCashflow('${row.id}')">삭제</button>`;
-    return `<tr class="editable-row-277" tabindex="0" role="button" onclick='openDetailEditor277(${JSON.stringify(editorKind)},${JSON.stringify(row.id)})' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+    const actions=isCancel?`<button type="button" class="small-btn danger" onclick="event.stopPropagation();deleteCardCancellation4760('${row.cardCancellationId4870||''}')">취소 삭제</button>`:isCard?`<button type="button" class="small-btn" onclick="event.stopPropagation();editPurchase('${row.id}')">수정</button><button type="button" class="small-btn danger" onclick="event.stopPropagation();deletePurchase('${row.id}')">삭제</button>`:`<button type="button" class="small-btn" onclick="event.stopPropagation();editCashflow('${row.id}')">수정</button><button type="button" class="small-btn danger" onclick="event.stopPropagation();deleteCashflow('${row.id}')">삭제</button>`;
+    return `<tr class="editable-row-277" tabindex="0" role="button"${isCancel?` data-card-cancel-credit-4870="1"`:''} onclick='openDetailEditor277(${JSON.stringify(editorKind)},${JSON.stringify(row.id)})' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
       <td data-label="날짜">${esc(row.date)}</td>
       <td data-label="구분·확인"><span class="badge ${badgeClass}">${kindText}</span>${status?` <span class="badge ${status.className} recurring-state-411">${esc(status.label)}</span>`:''}</td>
       <td data-label="카드·통장"><span class="all-source-main-380">${sourceBadge}</span>${sourceMeta?`<span class="all-source-meta-380">${esc(sourceMeta)}</span>`:''}</td>
@@ -617,7 +618,7 @@ function showBudgetUsageDetail413(type='personal',month='',fundId=''){
     const available=fundId
       ?Number((metrics.purposeFundDetails||[]).find(item=>item.id===fundId)?.available||0)
       :Number(metrics.purposeAvailableTotal||0);
-    summary.innerHTML=`사용 <b>${won(total)}</b> · 남음 <b class="${available<0?'negative':'positive'}">${signedWon273(available)}</b> · ${rows.length}건`;
+    summary.innerHTML=`사용 <b>${won(total)}</b> · 목적자금(장부) <b class="${available<0?'negative':'positive'}">${signedWon273(available)}</b> · ${rows.length}건`;
   }else{
     title.textContent=`${Number(m.slice(5,7))}월 내 생활비 사용내역`;
     summary.innerHTML=`예산 <b>${won(metrics.budgetBase)}</b> · 사용 <b>${won(total)}</b> · 남음 <b class="${metrics.remainingBudget<0?'negative':'positive'}">${signedWon273(metrics.remainingBudget)}</b> · ${rows.length}건`;
@@ -638,7 +639,7 @@ function showBudgetOverview413(month=''){
     detailActionRow277('저축 배정(고정·일회성)',-s.savingsPlanned,'저축은 소비와 별도로 내 예산에서 차감','recurringTab',''),
     detailActionRow277('내 생활비 남음',s.remainingBudget,'내 예산 기준 - 생활비 사용 - 저축 배정','personalUsage413',''),
     detailActionRow277('목적자금 사용',-s.purposeSpentTotal,'등록된 모든 목적자금의 이번 달 사용 합계','purposeUsage413',''),
-    detailActionRow277('목적자금 남음',s.purposeAvailableTotal,'등록된 목적자금의 현재 사용 가능 금액 합계','purposeUsage413',''),
+    detailActionRow277('목적자금(장부)',s.purposeAvailableTotal,'등록된 목적자금의 장부 기준 사용 가능 금액 합계','purposeUsage413',''),
     ...(s.purposeFundDetails||[]).map(fund=>detailActionRow277(
       `목적자금 · ${fund.name}`,
       fund.available,
@@ -646,7 +647,7 @@ function showBudgetOverview413(month=''){
       'purposeFundUsage413',fund.id
     ))
   ];
-  summary.innerHTML=`내 생활비 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금 남음 <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
+  summary.innerHTML=`내 생활비 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금(장부) <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
   body.innerHTML=rows.join('');
   openDialog('monthlyDetailModal');
 }

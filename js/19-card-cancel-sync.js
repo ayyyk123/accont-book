@@ -1094,7 +1094,7 @@ function renderMonthlyBudgetCard477(){
     sub.innerHTML=`
       <div class="budget-balance-split">
         <div class="budget-balance-chip"><span>내 예산 남음</span><b class="${remaining<0?'negative':''}">${signedWon273(remaining)}</b></div>
-        <div class="budget-balance-chip"><span>목적자금 남음</span><b class="${purposeAvailable<0?'negative':''}">${signedWon273(purposeAvailable)}</b></div>
+        <div class="budget-balance-chip"><span>목적자금(장부)</span><b class="${purposeAvailable<0?'negative':''}">${signedWon273(purposeAvailable)}</b></div>
       </div>
       <div class="budget-balance-note">
         예산 기준 ${won(budgetBase)} · 생활비 ${won(personalSpent)} · 저축 배정 ${won(savingsPlanned)} · 목적자금 사용 ${won(purposeSpent)}

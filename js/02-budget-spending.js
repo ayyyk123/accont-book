@@ -41,7 +41,7 @@ renderTop=function(){
   document.getElementById('statBudgetSub').innerHTML=`
     <div class="budget-balance-split">
       <div class="budget-balance-chip"><span>내 예산 남음</span><b class="${s.remainingBudget<0?'negative':''}">${signedWon273(s.remainingBudget)}</b></div>
-      <div class="budget-balance-chip"><span>목적자금 남음</span><b class="${s.purposeAvailableTotal<0?'negative':''}">${signedWon273(s.purposeAvailableTotal)}</b></div>
+      <div class="budget-balance-chip"><span>목적자금(장부)</span><b class="${s.purposeAvailableTotal<0?'negative':''}">${signedWon273(s.purposeAvailableTotal)}</b></div>
     </div>
     <div class="budget-balance-note">내 예산 기준 ${won(s.budgetBase)} · 내 생활비 사용 ${won(s.personalSpent)} · 저축 예정 ${won(s.savingsPlanned)} · 목적자금 사용 ${won(s.purposeSpentTotal)} <button type="button" class="mini-link" onclick="setMonthlyBudget()">${s.hasBudget?'기준 수정':'기준 설정'}</button></div>`;
   document.getElementById('statIncome').textContent=won(s.income);
@@ -70,10 +70,10 @@ openMonthlyDetail=function(kind){
     detailRow27('저축 배정(고정·일회성)',-s.savingsPlanned,'저축은 소비와 별도로 내 예산에서 차감'),
     detailRow27('내 예산 남음',s.remainingBudget,'내 예산 기준 - 생활비 사용 - 저축 배정'),
     detailRow27('목적자금 사용',-s.purposeSpentTotal,'목적자금별 이번 달 사용 합계'),
-    detailRow27('목적자금 남음',s.purposeAvailableTotal,'등록된 목적자금의 현재 사용 가능 금액 합계'),
+    detailRow27('목적자금(장부)',s.purposeAvailableTotal,'등록된 목적자금의 장부 기준 사용 가능 금액 합계'),
     ...(s.purposeFundDetails||[]).map(f=>detailRow27(`목적자금 · ${f.name}`,f.available,`${m} 사용 ${won(f.used)} · 매월 ${won(f.monthlyAmount)} · ${f.carryover==='carry'?'잔액 이월':'매월 초기화'}${f.active?'':' · 일시정지'}`))
   ];
-  summary.innerHTML=`내 예산 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금 남음 <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
+  summary.innerHTML=`내 예산 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금(장부) <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
   body.innerHTML=rows.join('');
   openDialog('monthlyDetailModal');
 };
@@ -255,10 +255,10 @@ openMonthlyDetail=function(kind){
       detailActionRow277('저축 배정(고정·일회성)',-s.savingsPlanned,'저축은 소비와 별도로 내 예산에서 차감','recurringTab',''),
       detailActionRow277('내 예산 남음',s.remainingBudget,'내 예산 기준 - 생활비 사용 - 저축 배정','budgetTab',''),
       detailActionRow277('목적자금 사용',-s.purposeSpentTotal,'목적자금별 이번 달 사용 합계','budgetTab',''),
-      detailActionRow277('목적자금 남음',s.purposeAvailableTotal,'등록된 목적자금의 현재 사용 가능 금액 합계','budgetTab',''),
+      detailActionRow277('목적자금(장부)',s.purposeAvailableTotal,'등록된 목적자금의 장부 기준 사용 가능 금액 합계','budgetTab',''),
       ...(s.purposeFundDetails||[]).map(f=>detailActionRow277(`목적자금 · ${f.name}`,f.available,`${m} 사용 ${won(f.used)} · 매월 ${won(f.monthlyAmount)} · ${f.carryover==='carry'?'잔액 이월':'매월 초기화'}${f.active?'':' · 일시정지'}`,'purpose',f.id))
     ];
-    summary.innerHTML=`내 예산 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금 남음 <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
+    summary.innerHTML=`내 예산 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금(장부) <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
   }else return openMonthlyDetailBefore277(kind);
   body.innerHTML=rows.length?rows.join(''):'<div class="empty">해당 월 내역이 없습니다.</div>';
   openDialog('monthlyDetailModal');

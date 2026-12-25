@@ -1,4 +1,184 @@
 /*! 가계부 스크립트: 22-toss-ui — 49차 토스 UI 최종 주입 레이어(시각·모바일 5탭 쉘·PR3~8 보정) */
+/* ==========================================================================
+   49차 PR #20 후속 2-② — 카드 결제취소를 소비 통계에도 반영
+   - 카드대금 차감형(refundMode4777 !== 'cash')과 통장 현금환급형 모두, 취소일이 속한 달의
+     소비 통계에서 취소금액을 차감합니다. (예산 personalMonthExpense 와 같은 '취소일 귀속')
+   - 현금환급형은 통장 입금(excludeFromIncome)으로 들어와 소득에 잡히지 않으므로,
+     소비 통계에서도 빼야 '소비'와 '남은 예산'이 같은 금액이 됩니다.
+   - 취소 건이 없으면 기존 계산·표시와 0원 차이입니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__cancelConsumption4870) return;
+  window.__cancelConsumption4870 = true;
+
+  var CANCEL_ID_PREFIX_4870 = 'cardcancel4760:'; // 47.60 CANCEL_PREFIX4760 과 같은 값(그 블록 안의 const 라 여기서는 문자열로 사용)
+  function num(v) { var n = Number(v || 0); return isFinite(n) ? n : 0; }
+  function monthOf(d) { return String(d || '').slice(0, 7); }
+  function purchaseOf(c) { try { return (typeof purchaseById === 'function' && c && c.purchaseId) ? purchaseById(c.purchaseId) : null; } catch (e) { return null; } }
+  function amountOf(c) { return Math.max(0, num(c && c.amount)); }
+  function countsForConsumption(c, p) { return !!c && !!c.id && !!p && !p.excludeFromExpense388 && amountOf(c) > 0; }
+
+  // 취소일이 이 달인 결제취소 중, 소비 통계에 잡혀 있던 원결제의 취소만
+  function consumptionCancels(month) {
+    var list = (state && state.cardCancellations4760) || [];
+    var out = [];
+    if (!month) return out;
+    for (var i = 0; i < list.length; i += 1) {
+      var c = list[i];
+      if (!c || monthOf(c.date) !== month) continue;
+      var p = purchaseOf(c);
+      if (!countsForConsumption(c, p)) continue;
+      out.push({ cancel: c, purchase: p, amount: amountOf(c), mode: c.refundMode4777 === 'cash' ? 'cash' : 'card' });
+    }
+    return out;
+  }
+  function consumptionCancelTotal(month) {
+    return consumptionCancels(month).reduce(function (s, x) { return s + x.amount; }, 0);
+  }
+  function consumptionCancelTotalUpTo(month, exact) {
+    return consumptionCancels(month).filter(function (x) { return String(x.cancel.date || '') <= exact; })
+      .reduce(function (s, x) { return s + x.amount; }, 0);
+  }
+
+  function categoryIconOf(p) {
+    try { return (typeof categoryById === 'function' && categoryById(p.majorCategoryId)?.icon) || (typeof iconForCategory === 'function' ? iconForCategory('expense', p.majorCategory) : '📌'); }
+    catch (e) { return '📌'; }
+  }
+
+  // All 목록·달력·날짜 상세·결제수단별 팝업이 함께 쓰는 '결제취소' 차감 행(음수 금액)
+  function cancelConsumptionRows(month) {
+    return consumptionCancels(month).map(function (x) {
+      var c = x.cancel, p = x.purchase;
+      var card = null;
+      try { card = typeof cardById === 'function' ? cardById(p.cardId) : null; } catch (e) {}
+      return {
+        kind: 'card', flowType: 'expense',
+        id: CANCEL_ID_PREFIX_4870 + c.id,
+        date: c.date || '',
+        title: (p.merchant || '카드 사용') + ' · 결제취소',
+        amount: -x.amount,
+        sourceId: p.cardId || '',
+        sourceName: card ? (card.name || '카드') : '카드',
+        sourceColor: typeof safeColor === 'function' ? safeColor(card && card.color, '#6b7280') : '#6b7280',
+        majorId: p.majorCategoryId || '', subId: p.subCategoryId || '',
+        major: p.majorCategory || '미분류', sub: p.subCategory || '미분류',
+        memo: '결제취소 ' + (x.mode === 'cash' ? '현금환급' : '카드대금 차감') + (c.memo ? ' · ' + c.memo : '') + ' · 소비 통계에서 차감',
+        raw: {
+          budgetSource: p.budgetSource || 'personal',
+          cardCancellationConsumptionRow4870: true,
+          cardCancellationId4870: c.id,
+          cardCancellationPurchaseId4870: p.id,
+          cardCancellationMode4870: x.mode
+        },
+        cardCancellationConsumption4870: true,
+        cardCancellationId4870: c.id,
+        cardCancellationPurchaseId4870: p.id
+      };
+    });
+  }
+
+  window.consumptionCancels4870 = consumptionCancels;
+  window.consumptionCancelTotal4870 = consumptionCancelTotal;
+  window.cancelConsumptionRows4870 = cancelConsumptionRows;
+
+  // 1) All 목록·달력·날짜 상세·결제수단별 팝업 (allMonthlyRows310 과 allMonthlySpendingRows275 는 같은 함수)
+  var baseRows4870 = window.allMonthlyRows310;
+  if (typeof baseRows4870 === 'function') {
+    var withCancelRows4870 = function (month) {
+      var rows = baseRows4870.apply(this, arguments) || [];
+      if (!month) return rows;
+      var extra = cancelConsumptionRows(month);
+      if (!extra.length) return rows;
+      return rows.concat(extra).sort(function (a, b) {
+        return String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || ''));
+      });
+    };
+    window.allMonthlyRows310 = withCancelRows4870;
+    if (window.allMonthlySpendingRows275 === baseRows4870) window.allMonthlySpendingRows275 = withCancelRows4870;
+  }
+
+  // 2) 분류,통계 (기간 합계·차트·상세·CSV·자산비서 monthExpense)
+  var baseStatsEntries4870 = window.statsEntries;
+  if (typeof baseStatsEntries4870 === 'function') {
+    window.statsEntries = function (type, start, end) {
+      var rows = baseStatsEntries4870.apply(this, arguments);
+      if (type !== 'expense' || !Array.isArray(rows)) return rows;
+      var list = (state && state.cardCancellations4760) || [];
+      if (!list.length) return rows;
+      // statsEntries('expense') 는 state.purchases(기간·제외 필터) → state.cashflows(지출) 순서라 앞쪽이 원결제 행입니다.
+      var purchases = (state.purchases || []).filter(function (p) {
+        return !p.excludeFromExpense388 && p.date >= start && p.date <= end;
+      });
+      var rowIndexByPurchase = {};
+      for (var i = 0; i < purchases.length && i < rows.length; i += 1) rowIndexByPurchase[purchases[i].id] = i;
+      var next = rows.slice(), extra = [], drop = {}, changed = false;
+      for (var j = 0; j < list.length; j += 1) {
+        var c = list[j];
+        var d = String((c && c.date) || '');
+        if (!(d >= start && d <= end)) continue;
+        var p = purchaseOf(c);
+        if (!countsForConsumption(c, p)) continue;
+        var amount = amountOf(c);
+        var idx = rowIndexByPurchase[p.id];
+        if (idx !== undefined) {
+          // 같은 기간 안의 원결제 행에서 취소액을 덜어냅니다. (0원이 되면 건수에서도 빠짐)
+          var left = num(next[idx].amount) - amount;
+          next[idx] = Object.assign({}, next[idx], { amount: left });
+          if (left <= 0) drop[idx] = true;
+          changed = true;
+        } else {
+          // 다른 달 원결제의 취소: 취소일이 속한 기간에 음수 항목으로 차감합니다.
+          extra.push({ date: d, major: p.majorCategory || '미분류', sub: p.subCategory || '미분류', icon: categoryIconOf(p), amount: -amount, title: (p.merchant || '카드 사용') + ' · 결제취소' });
+        }
+      }
+      if (!changed && !extra.length) return rows;
+      var out = next.filter(function (_, k) { return !drop[k]; });
+      return out.concat(extra);
+    };
+  }
+
+  // 3) monthSummary.consumption / cardConsumption
+  var baseMonthSummary4870 = window.monthSummary;
+  if (typeof baseMonthSummary4870 === 'function') {
+    window.monthSummary = function (month) {
+      var res = baseMonthSummary4870.apply(this, arguments);
+      if (!res) return res;
+      var adj = consumptionCancelTotal(month);
+      if (!adj) return res;
+      return Object.assign({}, res, {
+        consumption: num(res.consumption) - adj,
+        cardConsumption: num(res.cardConsumption) - adj
+      });
+    };
+  }
+
+  // 4) 날짜를 선택했을 때 상단 '소비' · 생활비 사용 · 남은 예산 (날짜 보정 레이어는 원결제 금액으로 다시 계산하므로 여기서 최종 차감)
+  var baseDateMetrics4870 = window.mainDateMetrics361;
+  if (typeof baseDateMetrics4870 === 'function') {
+    window.mainDateMetrics361 = function () {
+      var res = baseDateMetrics4870.apply(this, arguments);
+      if (!res || !res.month || !res.exact) return res;
+      var cancels = consumptionCancels(res.month).filter(function (x) { return String(x.cancel.date || '') <= res.exact; });
+      if (!cancels.length) return res;
+      var adj = 0, personalAdj = 0, purposeAdj = 0;
+      cancels.forEach(function (x) {
+        adj += x.amount;
+        if ((x.purchase.budgetSource || 'personal') === 'personal') personalAdj += x.amount; else purposeAdj += x.amount;
+      });
+      var personalSpent = num(res.personalSpent) - personalAdj;
+      var purposeSpentTotal = num(res.purposeSpentTotal) - purposeAdj;
+      return Object.assign({}, res, {
+        consumption: num(res.consumption) - adj,
+        personalSpent: personalSpent,
+        purposeSpentTotal: purposeSpentTotal,
+        remainingBudget: num(res.budgetBase) - personalSpent - num(res.savingsPlanned)
+      });
+    };
+  }
+})();
+;
+
 /* ---- [226] toss-ui-shell-4852 ---- */
 /* ==========================================================================
    49차 토스풍 모바일 5탭 쉘 (네비게이션 래퍼 전용)
@@ -1238,7 +1418,8 @@
       if (!isConsumedExpenseFlow(f)) return;
       direct += num(f.amount);
     });
-    return card + direct;
+    var cancelCredit = (typeof window.consumptionCancelTotal4870 === 'function' ? window.consumptionCancelTotal4870(month) : 0);
+    return card + direct - cancelCredit;
   }
 
   /* ---------- ③ 목적자금 자동 받을 돈 연결 수입의 소득 포함 규칙 ---------- */

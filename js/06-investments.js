@@ -3001,11 +3001,14 @@ openAllDayDetail310=function(date){
         const isDeposit=row.flowType==='deposit';
         const isWithdrawal=
           row.flowType==='withdrawal';
+        const isCancel=Boolean(row.cardCancellationConsumption4870);
 
         const signed=
           isIncome||isDeposit
             ?Number(row.amount||0)
-            :-Number(row.amount||0);
+            :isCancel
+              ?Number(row.amount||0)
+              :-Number(row.amount||0);
 
         const label=isIncome
           ?'소득'
@@ -3013,9 +3016,11 @@ openAllDayDetail310=function(date){
             ?'통장입금'
             :isWithdrawal
               ?'통장출금'
-              :row.kind==='card'
-                ?'카드지출'
-                :'통장지출';
+              :isCancel
+                ?'카드취소'
+                :row.kind==='card'
+                  ?'카드지출'
+                  :'통장지출';
 
         const badge=isIncome
           ?'income'
@@ -3023,9 +3028,11 @@ openAllDayDetail310=function(date){
             ?'deposit-353'
             :isWithdrawal
               ?'withdrawal-354'
-              :row.kind==='card'
-                ?'card'
-                :'expense';
+              :isCancel
+                ?'transfer'
+                :row.kind==='card'
+                  ?'card'
+                  :'expense';
 
         const detail=
           isDeposit||isWithdrawal
@@ -3130,7 +3137,7 @@ renderPurchaseCalendar=function(){
         :'';
 
       const expenseHtml=value.expenseCount
-        ?`<div class="all-calendar-expense-310">소비 -${won(value.expense)} · ${value.expenseCount}건</div>`
+        ?`<div class="all-calendar-expense-310">소비 ${value.expense<0?'+':value.expense>0?'-':''}${won(Math.abs(value.expense))} · ${value.expenseCount}건</div>`
         :'';
 
       const positiveCount=
