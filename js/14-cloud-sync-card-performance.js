@@ -1315,7 +1315,7 @@ renderInvestments353=function(){
   if(changed){
     clearTimeout(investmentStatusSaveTimer463);
     investmentStatusSaveTimer463=setTimeout(()=>{
-      try{saveState()}catch(_){ }
+      try{saveState()}catch(error){console.warn('46.3 투자 상태 저장 오류',error)}
     },0);
   }
   return result;

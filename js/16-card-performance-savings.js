@@ -940,7 +940,7 @@ showBudgetUsageDetail413=function(type='personal',month='',fundId=''){
     const details=metrics.purposeFundDetails||metrics.purposeDetails||[];
     const available=fundId?Number(details.find(item=>item.id===fundId)?.available||0):Number(metrics.purposeAvailableTotal||0);
     title.textContent=`${prefix} ${fund?.name||'목적자금'} 사용내역`;
-    summary.innerHTML=`사용 <b>${won(total)}</b> · 남음 <b class="${available<0?'negative':'positive'}">${signedWon273(available)}</b> · ${rows.length}건`;
+    summary.innerHTML=`사용 <b>${won(total)}</b> · 목적자금(장부) <b class="${available<0?'negative':'positive'}">${signedWon273(available)}</b> · ${rows.length}건`;
   }else{
     title.textContent=`${prefix} 내 생활비 사용내역`;
     summary.innerHTML=`예산 <b>${won(metrics.budgetBase)}</b> · 사용 <b>${won(total)}</b> · 남음 <b class="${metrics.remainingBudget<0?'negative':'positive'}">${signedWon273(metrics.remainingBudget)}</b> · ${rows.length}건`;
@@ -964,10 +964,10 @@ showBudgetOverview413=function(month=''){
     detailActionRow277('저축 배정(고정·일회성)',-s.savingsPlanned,exact?'선택일까지 예정된 고정저축':'저축은 소비와 별도로 내 예산에서 차감','recurringTab',''),
     detailActionRow277('내 생활비 남음',s.remainingBudget,'내 예산 기준 - 생활비 사용 - 저축 배정','personalUsage413',''),
     detailActionRow277('목적자금 사용',-s.purposeSpentTotal,exact?'선택일까지 목적자금 사용 합계':'등록된 모든 목적자금의 이번 달 사용 합계','purposeUsage413',''),
-    detailActionRow277('목적자금 남음',s.purposeAvailableTotal,'등록된 목적자금의 현재 사용 가능 금액 합계','purposeUsage413',''),
+    detailActionRow277('목적자금(장부)',s.purposeAvailableTotal,'등록된 목적자금의 장부 기준 사용 가능 금액 합계','purposeUsage413',''),
     ...details.map(fund=>detailActionRow277(`목적자금 · ${fund.name}`,fund.available,`${prefix} 사용 ${won(fund.used)} · 매월 ${won(fund.monthlyAmount)} · ${fund.carryover==='carry'?'잔액 이월':'매월 초기화'}${fund.active?'':' · 일시정지'}`,'purposeFundUsage413',fund.id))
   ];
-  summary.innerHTML=`내 생활비 남음 <b class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금 남음 <b class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
+  summary.innerHTML=`내 생활비 남음 <b style="white-space:nowrap" class="${s.remainingBudget<0?'negative':'positive'}">${signedWon273(s.remainingBudget)}</b> · 목적자금(장부) <b style="white-space:nowrap" class="${s.purposeAvailableTotal<0?'negative':'positive'}">${signedWon273(s.purposeAvailableTotal)}</b>`;
   body.innerHTML=rows.join('');
   openDialog('monthlyDetailModal');
 };

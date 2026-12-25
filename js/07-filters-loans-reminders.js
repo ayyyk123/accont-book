@@ -792,7 +792,7 @@ renderPurchaseCalendar=function(){
         ?`<div class="all-calendar-expense-310 all-flow-withdrawal-354">출금 -${won(value.withdrawal)} · ${value.withdrawalCount}건</div>`
         :'';
       const expenseHtml=value.expenseCount
-        ?`<div class="all-calendar-expense-310">소비 -${won(value.expense)} · ${value.expenseCount}건</div>`
+        ?`<div class="all-calendar-expense-310">소비 ${value.expense<0?'+':value.expense>0?'-':''}${won(Math.abs(value.expense))} · ${value.expenseCount}건</div>`
         :'';
 
       const positiveCount=
@@ -1987,7 +1987,7 @@ renderTop=function(){
         </b>
       </div>
       <div class="budget-balance-chip">
-        <span>목적자금 남음</span>
+        <span>목적자금(장부)</span>
         <b class="${purposeAvailableTotal<0?'negative':''}">
           ${signedWon273(purposeAvailableTotal)}
         </b>

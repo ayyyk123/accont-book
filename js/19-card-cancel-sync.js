@@ -1094,7 +1094,7 @@ function renderMonthlyBudgetCard477(){
     sub.innerHTML=`
       <div class="budget-balance-split">
         <div class="budget-balance-chip"><span>내 예산 남음</span><b class="${remaining<0?'negative':''}">${signedWon273(remaining)}</b></div>
-        <div class="budget-balance-chip"><span>목적자금 남음</span><b class="${purposeAvailable<0?'negative':''}">${signedWon273(purposeAvailable)}</b></div>
+        <div class="budget-balance-chip"><span>목적자금(장부)</span><b class="${purposeAvailable<0?'negative':''}">${signedWon273(purposeAvailable)}</b></div>
       </div>
       <div class="budget-balance-note">
         예산 기준 ${won(budgetBase)} · 생활비 ${won(personalSpent)} · 저축 배정 ${won(savingsPlanned)} · 목적자금 사용 ${won(purposeSpent)}
@@ -5852,9 +5852,9 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   };
 
   const renderAccountsBefore4734=renderAccounts;
-  renderAccounts=function(...args){const result=renderAccountsBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){}return result;};
+  renderAccounts=function(...args){const result=renderAccountsBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){console.warn('47.37 자동 이체예정 화면 오류',error)}return result;};
   const renderAllBefore4734=renderAll;
-  renderAll=function(...args){const result=renderAllBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){}return result;};
+  renderAll=function(...args){const result=renderAllBefore4734.apply(this,args);try{renderAutoFunding4734()}catch(error){console.warn('47.37 자동 이체예정 화면 오류',error)}return result;};
 
   if(typeof buildBackup27==='function'){
     const buildBackupBefore4734=buildBackup27;

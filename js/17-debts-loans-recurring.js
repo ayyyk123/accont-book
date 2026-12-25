@@ -814,9 +814,9 @@
 
   function clearProjection4746(){futureProjectionCache4746.clear()};window.clearProjection4746=clearProjection4746;
   const saveBefore4746=saveState;
-  saveState=function(...args){clearProjection4746();const result=saveBefore4746.apply(this,args);clearProjection4746();try{renderRecurringTransfers4746()}catch(_){ }return result};
+  saveState=function(...args){clearProjection4746();const result=saveBefore4746.apply(this,args);clearProjection4746();try{renderRecurringTransfers4746()}catch(error){console.warn('47.46 예정 이체 표시 오류',error)}return result};
   const renderAllBefore4746=renderAll;
-  renderAll=function(...args){clearProjection4746();const result=renderAllBefore4746.apply(this,args);try{renderRecurringTransfers4746()}catch(_){ }return result};
+  renderAll=function(...args){clearProjection4746();const result=renderAllBefore4746.apply(this,args);try{renderRecurringTransfers4746()}catch(error){console.warn('47.46 예정 이체 표시 오류',error)}return result};
   document.getElementById('mainMonth')?.addEventListener('change',()=>{
     clearProjection4746();
     setTimeout(()=>{
