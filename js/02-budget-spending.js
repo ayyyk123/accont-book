@@ -448,7 +448,7 @@ function showPendingAccountItems279(accountId,month){
   const body=document.getElementById('monthlyDetailBody'),summary=document.getElementById('monthlyDetailSummary'),title=document.getElementById('monthlyDetailTitle');
   title.textContent=`${Number(month.slice(5,7))}월 ${a.name} 미반영 예정항목`;
   summary.innerHTML=`${p.pending.length}건 · 들어올 돈 <b>${won(p.incoming)}</b> · 나갈 돈 <b>${won(p.outgoing)}</b> · 반영 후 <b class="${p.projected<0?'negative':'positive'}">${signedWon279(p.projected)}</b> <button type="button" class="small-btn card-detail-back" onclick='openAccountBalanceProjection279(${JSON.stringify(accountId)},${JSON.stringify(month)})'>← 잔액 예상</button>`;
-  body.innerHTML=p.pending.length?p.pending.map(r=>detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,'recurring',r.recurringId,`<span class="badge ${r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}</span>`)).join(''):'<div class="empty">잔액에 아직 반영되지 않은 고정항목이 없습니다.</div>';
+  body.innerHTML=p.pending.length?p.pending.map(r=>{const target=pendingRowActionTarget280(r);return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,target.kind,target.id,`<span class="badge ${r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}</span>`)}).join(''):'<div class="empty">잔액에 아직 반영되지 않은 고정항목이 없습니다.</div>';
   openDialog('monthlyDetailModal');
 }
 function showReflectedAccountItems279(accountId,month){

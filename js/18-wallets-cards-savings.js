@@ -500,8 +500,9 @@
       const transferBadge=`<span class="badge ${r.amount>=0?'income':'transfer'}">${esc(r.label||'고정이체')}</span>`;
       return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label||'고정이체'} · 아직 잔액 미반영`,'fixedTransfer4746',r.recurringTransferId4746,transferBadge);
     }
-    const kind=r.kind==='cardDue'?'payments':r.kind==='cashflow'?'cashflow':'recurring',id=r.cardId||r.flowId||r.recurringId||'';
-    return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,kind,id,`<span class="badge ${r.type==='cardDue'?'card':r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}${r.count?` ${r.count}건`:''}</span>`);
+    // 고정수입·고정지출 흐름은 recurringId와 flowId를 함께 가지므로 recurringId를 먼저 써야 합니다.
+    const target=pendingRowActionTarget280(r);
+    return detailActionRow277(r.title,r.amount,`${r.date} · ${r.label} · 아직 잔액 미반영`,target.kind,target.id,`<span class="badge ${r.type==='cardDue'?'card':r.amount>=0?'income':r.type==='savingsOut'?'transfer':'expense'}">${esc(r.label)}${r.count?` ${r.count}건`:''}</span>`);
   }
   pendingRowHtml280=pendingRowHtml4756Original;
 

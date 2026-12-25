@@ -2288,15 +2288,14 @@ pendingRowHtml280=function(row,accountId,month){
     </div>`;
   }
 
-  const kind=row.kind==='cardDue'?'payments':row.kind==='cashflow'?'cashflow':'recurring';
-  const id=row.cardId||row.flowId||row.recurringId||'';
+  const target=pendingRowActionTarget280(row);
   const badge=`<span class="badge ${row.type==='cardDue'?'card':row.amount>=0?'income':row.type==='savingsOut'?'transfer':'expense'}">${esc(row.label)}${row.count?` ${row.count}건`:''}</span>`;
   return detailActionRow277(
     row.title,
     row.amount,
     `${row.date} · ${row.label} · ${route} · 아직 잔액 미반영`,
-    kind,
-    id,
+    target.kind,
+    target.id,
     badge
   );
 };
