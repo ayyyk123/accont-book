@@ -1055,6 +1055,7 @@
   // 실제 상태 변경과 Firebase 저장 예약은 즉시 처리하되,
   // 모달을 닫은 다음 프레임에 화면 전체를 *한 번만* 그립니다.
   // 기존 모든 금액 계산/렌더 함수를 그대로 호출하며 데이터를 생략하지 않습니다.
+  let drainQueuedRender4902=null;
   if(typeof saveState==='function' && typeof renderAll==='function'){
     const baseRenderChain4805=window.__gateRenderAll4743||renderAll;
     function performRender4805(...args){
@@ -1212,6 +1213,13 @@
       try{return beforeSave4805.apply(this,args)}
       finally{savingDepth4805--;}
     };
+    // 49차: 저장이 끝난 시점에 아직 프레임(rAF)을 받지 못해 미뤄 둔 전체 그리기가 남아 있으면
+    // '클라우드 반영 확인 완료'를 표시하기 전에 기존 지연 렌더를 그대로 한 번 실행합니다.
+    // (탭이 가려져 rAF가 멈춘 사이 저장이 끝나 '헤더는 완료인데 All 목록은 저장 전 그대로'로 남던 경우를 막습니다.)
+    drainQueuedRender4902=function(){
+      if(!queued4805)return false;
+      try{drain4805();return true}catch(error){console.warn('49차 저장 후 대기 렌더 오류',error);return false}
+    };
   }
 
   // 자동 저장은 기존 47.5/47.84의 서버 revision 검증 + Firestore transaction을 그대로 사용.
@@ -1241,6 +1249,7 @@
     }
     flushCloud475=async function(...args){
       const result=await priorFlush4805.apply(this,args);
+      try{if(typeof drainQueuedRender4902==='function')drainQueuedRender4902()}catch(error){console.warn('49차 저장 후 대기 렌더 오류',error)}
       stampConfirmed4805();
       return result;
     };
