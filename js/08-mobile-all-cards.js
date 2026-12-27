@@ -146,7 +146,9 @@ statsEntries=function(type,start,end){
       icon:categoryById(flow.majorCategoryId)?.icon||
         iconForCategory('income',flow.majorCategory),
       amount:Number(flow.amount||0),
-      title:flow.description
+      title:flow.description,
+      kind:'cashflow',
+      id:flow.id
     }));
 };
 

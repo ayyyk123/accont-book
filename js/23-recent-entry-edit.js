@@ -185,25 +185,51 @@
   }
   window.openRecentEntryTarget4901=openRecentEntryTarget4901;
 
-  // ── 3) 상단 '최근 입력/수정' 줄에 거래일·탭과 [수정] 버튼 표시 ──
+  // ── 3) 상단 저장 상태(1줄)와 분리된 '최근 입력/수정' 전용 2번째 줄 ──
+  //    왼쪽 배지(최근 입력/최근 수정) · 거래일 · 탭 · 변경 내용 · 짧은 반영 상태 · [수정] 버튼
   let lastBaseText4901='';
+  function ensureActivityRow4901(el){
+    const bar=el&&el.closest?el.closest('.cloud-bar'):null;
+    if(bar&&el.parentNode!==bar)bar.appendChild(el);
+  }
+  function sep4901(){
+    const s=document.createElement('span');
+    s.className='recent-entry-sep-4901';
+    s.setAttribute('aria-hidden','true');
+    s.textContent='·';
+    return s;
+  }
+  function shortStateText4901(base){
+    const text=String(base||'');
+    if(text.includes('클라우드 반영 확인 완료'))return '반영 완료';
+    if(text.includes('클라우드 반영 확인 전'))return '반영 확인 중';
+    if(text.includes('Firebase 기준'))return '반영 완료';
+    if(!currentFirebaseUser)return '기기 저장';
+    return '';
+  }
   function decorateRecentActivity4901(explicitBase){
     const el=document.getElementById('cloudActivity461');
     if(!el)return;
+    ensureActivityRow4901(el);
     const activity=readLocalActivity461();
     const isUserActivity=activity&&activity.source==='user-action-473';
     const rawTarget=isUserActivity?sanitizeTarget4901(activity.target):null;
     if(!rawTarget){
       el.classList.remove('recent-entry-editable-4901');
+      el.classList.add('recent-entry-bar-4901');
+      if(el.classList.contains('recent-entry-built-4901')){
+        el.classList.remove('recent-entry-built-4901');
+        el.textContent=String(explicitBase!==undefined?explicitBase:(lastBaseText4901||el.textContent||''));
+      }
       el.onclick=null;el.onkeydown=null;
       el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('title');
       return;
     }
-    // 원래 표시 함수가 방금 쓴 문구(explicitBase)를 기준으로 거래일·탭·[수정]을 다시 붙입니다.
+    // 원래 표시 함수가 방금 쓴 문구(explicitBase)에서 반영 상태만 읽고,
+    // 거래일·탭·내용은 최근 활동 기록(activity)에서 그대로 가져옵니다.
     const base=String(explicitBase!==undefined?explicitBase:(el.querySelector('.recent-entry-edit-4901')?lastBaseText4901:el.textContent)||'');
     lastBaseText4901=base;
     const target=rawTarget;
-    const timeText=formatActivityTime461(activity.at);
     const rowDateShort=shortFromYmd(target.date);
     const actDateShort=shortFromAt(activity.at);
     const dateDiff=Boolean(rowDateShort&&actDateShort&&rowDateShort!==actDateShort);
@@ -211,43 +237,60 @@
       ?(dateDiff?`거래일 ${rowDateShort} (입력일과 다름)`:`거래일 ${rowDateShort}`)
       :'';
     const tabText=TAB_LABEL[target.kind]?`${TAB_LABEL[target.kind]} 탭`:'';
+    const isAdd=target.action==='add';
+    const labelText=String(activity.label||'').trim();
+    const stateText=shortStateText4901(base);
 
-    // base 예: "최근 입력/수정 12. 27. 오후 5:05 · 카드지출 입력 · 컴포즈커피 · 8,000원 · 클라우드 반영 확인 완료"
-    const tIdx=timeText?base.indexOf(timeText):-1;
-    const head=tIdx>=0?base.slice(0,tIdx+timeText.length):base;
-    const rest=tIdx>=0?base.slice(tIdx+timeText.length):'';
-
-    el.classList.add('recent-entry-editable-4901');
+    el.classList.add('recent-entry-editable-4901','recent-entry-bar-4901','recent-entry-built-4901');
     el.textContent='';
-    const span=document.createElement('span');
-    span.className='recent-entry-text-4901';
-    span.appendChild(document.createTextNode(head));
+
+    const badge=document.createElement('span');
+    badge.className='recent-entry-badge-4901'+(isAdd?' is-add-4901':' is-edit-4901');
+    badge.textContent=isAdd?'최근 입력':'최근 수정';
+    el.appendChild(badge);
+
+    const main=document.createElement('span');
+    main.className='recent-entry-main-4901';
     if(dateText){
-      span.appendChild(document.createTextNode(' · '));
       const d=document.createElement('b');
-      d.className=dateDiff?'recent-entry-date-diff-4901':'recent-entry-date-4901';
+      d.className='recent-entry-date-4901'+(dateDiff?' recent-entry-date-diff-4901':'');
       d.textContent=dateText;
-      span.appendChild(d);
+      main.appendChild(d);
     }
     if(tabText){
-      span.appendChild(document.createTextNode(' · '));
+      if(main.childNodes.length)main.appendChild(sep4901());
       const tb=document.createElement('b');
       tb.className='recent-entry-tab-4901';
       tb.textContent=tabText;
-      span.appendChild(tb);
+      main.appendChild(tb);
     }
-    span.appendChild(document.createTextNode(rest));
+    if(labelText){
+      if(main.childNodes.length)main.appendChild(sep4901());
+      const lb=document.createElement('span');
+      lb.className='recent-entry-label-4901';
+      lb.textContent=labelText;
+      main.appendChild(lb);
+    }
+    el.appendChild(main);
+
+    if(stateText){
+      const st=document.createElement('span');
+      st.className='recent-entry-state-4901'+(stateText==='반영 완료'?' is-done-4901':' is-wait-4901');
+      st.textContent=stateText;
+      el.appendChild(st);
+    }
+
     const btn=document.createElement('button');
     btn.type='button';
     btn.className='recent-entry-edit-4901';
     btn.textContent='수정';
     btn.setAttribute('aria-label','방금 입력·수정한 항목 바로 수정');
     btn.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openRecentEntryTarget4901();});
-    el.appendChild(span);
     el.appendChild(btn);
+
     el.setAttribute('role','button');
     el.setAttribute('tabindex','0');
-    el.title='누르면 방금 입력·수정한 항목의 수정 창이 열립니다.';
+    el.title='누르면 방금 입력·수정한 항목의 수정 창이 열립니다. · '+base;
     el.onclick=event=>{
       if(event.target&&event.target.closest&&event.target.closest('.recent-entry-edit-4901'))return;
       openRecentEntryTarget4901();
