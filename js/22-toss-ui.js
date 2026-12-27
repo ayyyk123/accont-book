@@ -933,7 +933,24 @@
     btn.innerHTML = (on ? EYE_OFF : EYE_ON) + '<span>' + (on ? '보기' : '숨김') + '</span>';
   }
 
-  /* ---------- 2) 남은 예산 진행바 (표시 전용 · 통합 카드 2열 금액 바로 아래 4px) ---------- */
+  /* ---------- 2) 남은 예산 진행바 — 1안 '아이폰 용량식' (표시 전용 · 계산식 변경 없음) ----------
+     - 카드에 이미 표시된 숫자(statConsumption · statSavings · statBudget)를 그대로 읽어
+       저축(#3182f6) · 소비(#4e5968) · 남음(#e5e8eb) / 초과(#e05246) 세그먼트로 나눕니다.
+     - 계산식·state·저장은 건드리지 않습니다. 예산 기준이 0이거나 없으면 기존처럼 숨깁니다. */
+  function budgetBarWonShort4902(n) {
+    var v = Math.abs(Math.round(Number(n || 0)));
+    if (v === 0) return '0원';
+    if (v < 10000) return v.toLocaleString('ko-KR') + '원';
+    return Math.round(v / 10000).toLocaleString('ko-KR') + '만';
+  }
+  function budgetBarWonParse4902(text) {
+    var t = String(text || '').replace(/\s+/g, '');
+    var neg = t.charAt(0) === '-';
+    var m = /[\d,]+/.exec(t);
+    if (!m) return 0;
+    var n = Number(m[0].replace(/,/g, '')) || 0;
+    return neg ? -n : n;
+  }
   function ensureBudgetBar() {
     var budget = document.getElementById('budgetStat');
     var hero = document.getElementById('tossHero4860');
@@ -944,29 +961,78 @@
       bar = document.createElement('div');
       bar.className = 'toss-budget-bar-4860';
       bar.setAttribute('aria-hidden', 'true');
-      bar.innerHTML = '<i></i>';
     }
-    /* [금액 2열] → [진행바] → [연회색 띠] 순서로 전체 폭 배치 */
+    if (!bar.__segInit4902) {
+      bar.__segInit4902 = true;
+      bar.innerHTML = '<i class="toss-bar-seg-4902"></i><i class="toss-bar-seg-4902"></i><i class="toss-bar-seg-4902"></i>';
+    }
+    var legend = hero.querySelector(':scope > .toss-budget-legend-4902');
+    if (!legend) {
+      legend = document.createElement('div');
+      legend.className = 'toss-budget-legend-4902';
+      legend.id = 'tossBudgetLegend4902';
+    }
+    /* [금액 2열] → [진행바] → [범례] → [연회색 띠] 순서로 전체 폭 배치 */
     if (stripEl && stripEl.parentNode === hero) {
-      if (bar.parentNode !== hero || bar.nextElementSibling !== stripEl) hero.insertBefore(bar, stripEl);
-    } else if (bar.parentNode !== hero) {
-      hero.appendChild(bar);
+      if (bar.parentNode !== hero || bar.nextElementSibling !== legend || legend.nextElementSibling !== stripEl) {
+        hero.insertBefore(bar, stripEl);
+        hero.insertBefore(legend, stripEl);
+      }
+    } else {
+      if (bar.parentNode !== hero) hero.appendChild(bar);
+      if (legend.parentNode !== hero) hero.appendChild(legend);
     }
-    /* 예전 위치(예산 stat 안)에 남은 막대 제거 */
+    /* 예전 위치(예산 stat 안)에 남은 막대·범례 제거 */
     var old = budget.querySelector(':scope > .toss-budget-bar-4860');
     if (old && old !== bar && old.parentNode) old.parentNode.removeChild(old);
+    var oldLegend = budget.querySelector(':scope > .toss-budget-legend-4902');
+    if (oldLegend && oldLegend !== legend && oldLegend.parentNode) oldLegend.parentNode.removeChild(oldLegend);
+
+    /* 예산 기준: 기존처럼 설명 줄(statBudgetSub)의 '예산 기준 N원'을 그대로 읽음 */
     var sub = document.getElementById('statBudgetSub');
-    var txt = sub ? (sub.textContent || '') : '';
-    var mb = /예산 기준\s*([\d,]+)\s*원/.exec(txt);
-    var mu = /(?:내\s*)?생활비(?:\s*사용)?\s*([\d,]+)\s*원/.exec(txt);
-    var ratio = 0, ok = false;
-    if (mb && mu) {
-      var base = Number(mb[1].replace(/,/g, ''));
-      var used = Number(mu[1].replace(/,/g, ''));
-      if (base > 0) { ratio = Math.max(0, Math.min(100, Math.round(used / base * 100))); ok = true; }
+    var subText = sub ? (sub.textContent || '') : '';
+    var mb = /예산 기준\s*([\d,]+)\s*원/.exec(subText);
+    var base = mb ? Number(mb[1].replace(/,/g, '')) : 0;
+
+    /* 카드에 표시된 금액 그대로(월 보기·날짜 보기 모두 같은 값): 소비 · 저축 · 남은 예산 */
+    var consumeEl = document.getElementById('statConsumption');
+    var savingEl = document.getElementById('statSavings');
+    var budgetEl = document.getElementById('statBudget');
+    var consume = Math.abs(budgetBarWonParse4902(consumeEl ? consumeEl.textContent : ''));
+    var saving = Math.max(0, budgetBarWonParse4902(savingEl ? savingEl.textContent : ''));
+    var remainSigned = budgetBarWonParse4902(budgetEl ? budgetEl.textContent : '');
+    var isDeficit = remainSigned < 0 || (budget.classList && budget.classList.contains('negative-budget'));
+    var exceed = isDeficit ? Math.abs(remainSigned) : 0;
+    var left = (!isDeficit && remainSigned > 0) ? remainSigned : 0;
+    var total = saving + consume + (isDeficit ? exceed : left);
+    var ok = base > 0 && total > 0;
+
+    /* !important CSS(display:block)를 이기도록 클래스로 숨김 */
+    bar.className = 'toss-budget-bar-4860' + (ok ? '' : ' is-hidden-4902');
+    legend.className = 'toss-budget-legend-4902' + (ok ? '' : ' is-hidden-4902');
+    if (!ok) return;
+
+    var segs = bar.children;
+    function setSeg4902(el, amount, cls) {
+      if (!el) return;
+      var show = amount > 0;
+      el.style.display = show ? '' : 'none';
+      el.className = 'toss-bar-seg-4902' + (cls ? ' ' + cls : '');
+      el.style.flexGrow = show ? String(amount / total) : '0';
     }
-    bar.style.display = ok ? '' : 'none';
-    if (bar.firstChild) bar.firstChild.style.width = ratio + '%';
+    setSeg4902(segs[0], saving, 'is-save-4902');
+    setSeg4902(segs[1], consume, 'is-spend-4902');
+    if (isDeficit) setSeg4902(segs[2], exceed, 'is-over-4902');
+    else setSeg4902(segs[2], left, 'is-left-4902');
+
+    var pct = function (amount) { return Math.round(amount / total * 100); };
+    var parts = [];
+    parts.push('<span class="tb-leg-4902"><i class="tb-dot-4902 is-save-4902"></i>저축 ' + pct(saving) + '% · <span class="tb-amt-4902">' + budgetBarWonShort4902(saving) + '</span></span>');
+    parts.push('<span class="tb-leg-4902"><i class="tb-dot-4902 is-spend-4902"></i>소비 ' + pct(consume) + '% · <span class="tb-amt-4902">' + budgetBarWonShort4902(consume) + '</span></span>');
+    if (isDeficit) parts.push('<span class="tb-leg-4902 is-over-4902"><i class="tb-dot-4902 is-over-4902"></i>초과 <span class="tb-amt-4902">' + budgetBarWonShort4902(exceed) + '</span></span>');
+    else parts.push('<span class="tb-leg-4902"><i class="tb-dot-4902 is-left-4902"></i>남음 ' + pct(left) + '% · <span class="tb-amt-4902">' + budgetBarWonShort4902(left) + '</span></span>');
+    var legendHtml = parts.join('');
+    if (legend.__html4902 !== legendHtml) { legend.innerHTML = legendHtml; legend.__html4902 = legendHtml; }
   }
 
   /* ---------- 3) 모바일 헤더: 월 이동을 상단 바 안으로 ---------- */
@@ -1536,7 +1602,9 @@
           sub: f.subCategory || '미분류',
           icon: incomeIcon(f),
           amount: num(f.amount),
-          title: f.description
+          title: f.description,
+          kind: 'cashflow',
+          id: f.id
         };
       });
     };

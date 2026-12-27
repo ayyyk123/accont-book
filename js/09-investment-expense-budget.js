@@ -498,8 +498,8 @@ monthSummary=function(month){
 const statsEntriesBefore388=statsEntries;
 statsEntries=function(type,start,end){
   if(type!=='expense')return statsEntriesBefore388(type,start,end);
-  const purchases=(state.purchases||[]).filter(p=>!p.excludeFromExpense388&&p.date>=start&&p.date<=end).map(p=>({date:p.date,major:p.majorCategory||'미분류',sub:p.subCategory||'미분류',icon:categoryById(p.majorCategoryId)?.icon||iconForCategory('expense',p.majorCategory),amount:Number(p.totalAmount),title:p.merchant}));
-  const direct=(state.cashflows||[]).filter(f=>f.type==='expense'&&!f.excludeFromExpense388&&f.date>=start&&f.date<=end).map(f=>({date:f.date,major:f.majorCategory||'미분류',sub:f.subCategory||'미분류',icon:categoryById(f.majorCategoryId)?.icon||iconForCategory('expense',f.majorCategory),amount:Number(f.amount),title:f.description}));
+  const purchases=(state.purchases||[]).filter(p=>!p.excludeFromExpense388&&p.date>=start&&p.date<=end).map(p=>({date:p.date,major:p.majorCategory||'미분류',sub:p.subCategory||'미분류',icon:categoryById(p.majorCategoryId)?.icon||iconForCategory('expense',p.majorCategory),amount:Number(p.totalAmount),title:p.merchant,kind:'purchase',id:p.id}));
+  const direct=(state.cashflows||[]).filter(f=>f.type==='expense'&&!f.excludeFromExpense388&&f.date>=start&&f.date<=end).map(f=>({date:f.date,major:f.majorCategory||'미분류',sub:f.subCategory||'미분류',icon:categoryById(f.majorCategoryId)?.icon||iconForCategory('expense',f.majorCategory),amount:Number(f.amount),title:f.description,kind:'cashflow',id:f.id}));
   return [...purchases,...direct];
 };
 const mainDateMetricsBefore388=mainDateMetrics361;

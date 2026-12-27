@@ -1,0 +1,219 @@
+/* 49차: 분류,통계 탭 '상세 통계' 펼쳐 보기 + 거래 줄 바로 수정
+   - SUIT · 흰 바탕 · #f7f8fa · 1px 얇은 선 · 4~6px 각진 모서리 · 아담한 글씨.
+   - 기존 .stats-detail-list-312 / .stats-detail-title-312 등 기본 클래스 위에 덧입힙니다. */
+html body .stats-acc-item-4902{
+  border-bottom:1px solid var(--t-line,#e5e8eb);
+}
+html body .stats-acc-item-4902:last-child{ border-bottom:0; }
+
+html body .stats-acc-head-4902{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  box-sizing:border-box;
+  margin:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-family:inherit;
+  text-align:left;
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:12px minmax(0,1fr) auto auto;
+  align-items:center;
+  column-gap:10px;
+  row-gap:0;
+  padding:6px 2px 6px 0;
+  min-height:38px;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s ease;
+}
+html body .stats-acc-head-4902:hover,
+html body .stats-acc-head-4902:active{ background:var(--t-fill,#f2f4f6); }
+
+html body .stats-acc-chev-4902{
+  display:inline-block;
+  width:12px;
+  text-align:center;
+  color:#8b95a1;
+  font-size:11px;
+  line-height:1;
+  transform:rotate(0deg);
+  transition:transform .15s ease, color .15s ease;
+}
+html body .stats-acc-item-4902.is-open-4902 .stats-acc-chev-4902{
+  transform:rotate(90deg);
+  color:#3182f6;
+}
+
+html body .stats-acc-head-4902 .stats-detail-title-312{
+  grid-column:auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--t-text,#191f28);
+}
+html body .stats-acc-head-4902 .stats-detail-meta-312{
+  grid-column:auto;
+  white-space:nowrap;
+  text-align:right;
+  font-size:11px;
+  color:var(--t-muted,#6b7684);
+}
+html body .stats-acc-head-4902 .stats-detail-amount-312{
+  grid-column:auto;
+  white-space:nowrap;
+  text-align:right;
+  font-size:13px;
+  font-weight:700;
+  color:var(--t-text,#191f28);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 펼친 개별 내역 */
+html body .stats-acc-body-4902{
+  background:#f7f8fa;
+  border-top:1px solid var(--t-line,#e5e8eb);
+  padding:5px 8px 6px 22px;
+}
+html body .stats-acc-note-4902{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:2px 8px;
+  padding:1px 0 4px;
+  font-size:10px;
+  line-height:1.35;
+  color:var(--t-muted,#6b7684);
+}
+html body .stats-acc-hint-4902{ color:var(--t-faint,#8b95a1); }
+html body .stats-tx-list-4902{ display:block; }
+html body .stats-tx-empty-4902{
+  padding:8px 2px;
+  font-size:10.5px;
+  color:var(--t-faint,#8b95a1);
+}
+html body .stats-tx-4902{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) auto auto;
+  column-gap:8px;
+  align-items:center;
+  min-height:28px;
+  padding:4px 4px 4px 0;
+  border-top:1px solid var(--t-line,#e5e8eb);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s ease;
+}
+html body .stats-tx-4902:first-child{ border-top:0; }
+html body .stats-tx-4902:hover,
+html body .stats-tx-4902:active{ background:#eef1f4; }
+html body .stats-tx-date-4902{
+  font-size:10.5px;
+  color:var(--t-muted,#6b7684);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+html body .stats-tx-main-4902{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+html body .stats-tx-line-4902{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:0 6px;
+  min-width:0;
+}
+html body .stats-tx-title-4902{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--t-text,#191f28);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+html body .stats-tx-method-4902{
+  font-style:normal;
+  font-size:10px;
+  color:var(--t-muted,#6b7684);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+html body .stats-tx-memo-4902{
+  font-size:10px;
+  color:var(--t-faint,#8b95a1);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+html body .stats-tx-amount-4902{
+  font-size:12px;
+  font-weight:700;
+  color:var(--t-text,#191f28);
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+html body .stats-tx-edit-4902{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:0!important;
+  height:20px!important;
+  padding:0 6px;
+  border:1px solid #d1d6db;
+  border-radius:4px;
+  background:#fff;
+  color:#4e5968;
+  font:inherit;
+  font-family:inherit;
+  font-size:10px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .stats-tx-edit-4902:hover,
+html body .stats-tx-edit-4902:active{ background:#eef5ff; border-color:#3182f6; color:#3182f6; }
+
+@media (max-width:640px){
+  html body .stats-acc-head-4902{
+    grid-template-columns:12px minmax(0,1fr) auto;
+    grid-template-areas:"chev title amount" "chev meta meta";
+    row-gap:2px;
+    column-gap:6px;
+    padding:6px 0;
+    min-height:0!important;
+  }
+  html body .stats-acc-head-4902 .stats-acc-chev-4902{ grid-area:chev; align-self:center; }
+  html body .stats-acc-head-4902 .stats-detail-title-312{ grid-area:title; font-size:11.5px; }
+  html body .stats-acc-head-4902 .stats-detail-amount-312{ grid-area:amount; font-size:12.5px; }
+  html body .stats-acc-head-4902 .stats-detail-meta-312{ grid-area:meta; text-align:left; font-size:9.5px; }
+  html body .stats-acc-body-4902{ padding:5px 4px 6px 16px; }
+  html body .stats-tx-4902{
+    grid-template-columns:38px minmax(0,1fr) auto auto;
+    column-gap:5px;
+    min-height:28px;
+    padding:4px 0;
+  }
+  html body .stats-tx-date-4902{ font-size:10px; }
+  html body .stats-tx-title-4902{ font-size:11px; }
+  html body .stats-tx-method-4902,
+  html body .stats-tx-memo-4902{ font-size:9.5px; }
+  html body .stats-tx-amount-4902{ font-size:11.5px; }
+  html body .stats-tx-edit-4902{ height:20px!important; min-height:0!important; padding:0 5px!important; font-size:9.5px; }
+}

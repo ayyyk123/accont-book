@@ -1,60 +1,137 @@
-/* 49차: 방금 입력/수정 바로 수정 — 상단 '최근 입력/수정' 줄 (SUIT · 1px 선 · 4px 모서리 · 작은 글씨) */
-html body #cloudActivity461.recent-entry-editable-4901{
-  cursor:pointer;
+/* 49차: 방금 입력/수정 바로 수정 — 상단 저장 상태(1줄)와 분리된 '최근 입력/수정' 2번째 줄
+   (SUIT · #f7f8fa · 1px 선 #e5e8eb · 6px 모서리 · 작은 글씨) */
+
+/* 2번째 줄 바: '클라우드 저장 완료 · 최근 저장 …' 1줄 아래 전체 폭 한 줄 */
+html body .cloud-bar{ row-gap:6px!important; }
+html body .cloud-bar > #cloudActivity461.recent-entry-bar-4901{
+  flex:1 1 100%!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  min-height:24px;
+  margin:0!important;
+  padding:3px 5px 3px 7px!important;
+  border:1px solid #e5e8eb!important;
+  border-radius:6px!important;
+  background:#f7f8fa!important;
+  color:var(--t-muted,#4e5968)!important;
+  font-size:10.5px!important;
+  line-height:1.4!important;
   white-space:normal!important;
   overflow:visible!important;
   text-overflow:clip!important;
-  overflow-wrap:anywhere;
-  word-break:keep-all;
-  flex:1 1 auto!important;
-  min-width:0;
+  text-align:left;
 }
-html body #cloudActivity461.recent-entry-editable-4901 .recent-entry-text-4901{
-  white-space:normal;
+/* 방금 입력/수정 기록이 없어 저장 내용 문구만 있는 상태도 같은 2번째 줄 바에 담백하게 */
+html body .cloud-bar > #cloudActivity461.recent-entry-bar-4901:not(.recent-entry-editable-4901){
+  color:var(--t-muted,#6b7684)!important;
+  padding:3px 7px!important;
+}
+html body .cloud-bar > #cloudActivity461.recent-entry-editable-4901{ cursor:pointer; }
+
+html body #cloudActivity461 .recent-entry-badge-4901{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  height:18px;
+  padding:0 5px;
+  border-radius:4px;
+  background:#e8f3ff;
+  color:#1b64da;
+  font-size:9.5px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+html body #cloudActivity461 .recent-entry-badge-4901.is-edit-4901{
+  background:#eef1f4;
+  color:#333d4b;
+}
+html body #cloudActivity461 .recent-entry-main-4901{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0 4px;
+}
+html body #cloudActivity461 .recent-entry-sep-4901{
+  color:#b0b8c1;
+  font-size:10px;
 }
 html body #cloudActivity461 .recent-entry-date-4901,
 html body #cloudActivity461 .recent-entry-tab-4901{
   color:#191f28;
   font-weight:700;
+  white-space:nowrap;
 }
 html body #cloudActivity461 .recent-entry-date-diff-4901{
   color:#b45309;
   font-weight:700;
 }
+html body #cloudActivity461 .recent-entry-label-4901{
+  color:#4e5968;
+  font-weight:500;
+}
+html body #cloudActivity461 .recent-entry-state-4901{
+  flex:0 0 auto;
+  font-size:10px;
+  font-weight:600;
+  color:#6b7684;
+  white-space:nowrap;
+}
+html body #cloudActivity461 .recent-entry-state-4901.is-done-4901{ color:var(--t-green-ink,#0b8a5b); }
+html body #cloudActivity461 .recent-entry-state-4901.is-wait-4901{ color:#b45309; }
 html body #cloudActivity461 .recent-entry-edit-4901{
   appearance:none;
   -webkit-appearance:none;
+  flex:0 0 auto;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  margin-left:5px;
-  padding:2px 7px;
+  min-height:0;
+  height:20px;
+  margin:0 0 0 2px;
+  padding:0 7px;
   border:1px solid #3182f6;
   border-radius:4px;
   background:#fff;
   color:#3182f6;
   font:inherit;
   font-family:inherit;
-  font-size:10.5px;
-  line-height:1.25;
+  font-size:10px;
+  line-height:1;
   font-weight:700;
   letter-spacing:0;
-  vertical-align:baseline;
+  vertical-align:middle;
   white-space:nowrap;
   cursor:pointer;
 }
 html body #cloudActivity461 .recent-entry-edit-4901:hover,
-html body #cloudActivity461 .recent-entry-edit-4901:active{
-  background:#eef5ff;
-}
+html body #cloudActivity461 .recent-entry-edit-4901:active{ background:#eef5ff; }
+
 @media (max-width:640px){
-  /* 모바일: 원래 숨겨져 있던 최근 입력/수정 줄을 '방금 저장' 바로 수정용으로 한 줄 보여 줍니다. */
+  /* 모바일: 원래 숨겨져 있던 최근 입력/수정 줄을 '방금 저장' 바로 수정용 2번째 줄 바로 보여 줍니다. */
+  html body .app > .cloud-bar{ row-gap:4px!important; }
+  /* 방금 입력/수정 기록이 없을 때는 기존처럼 모바일에서 숨깁니다 */
+  html body .app > .cloud-bar > #cloudActivity461.recent-entry-bar-4901:not(.recent-entry-editable-4901){ display:none!important; }
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901{
-    display:block!important;
-    margin-top:1px!important;
-    font-size:10.5px!important;
-    line-height:1.4!important;
+    display:flex!important;
+    margin-top:0!important;
+    min-height:0;
+    gap:4px!important;
+    padding:3px 5px 3px 6px!important;
+    font-size:10px!important;
+    line-height:1.35!important;
     color:var(--t-muted,#4e5968)!important;
+  }
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-badge-4901{
+    height:17px;
+    padding:0 4px;
+    font-size:9px;
   }
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-date-4901,
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-tab-4901{
@@ -63,14 +140,16 @@ html body #cloudActivity461 .recent-entry-edit-4901:active{
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-date-diff-4901{
     color:#b45309!important;
   }
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-state-4901{
+    font-size:9.5px;
+  }
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-edit-4901{
-    /* 모바일 공통 버튼 규칙(min-height:32px)이 이 작은 [수정] 버튼에만 적용되어 줄보다 위아래로 길어지던 것을 풀어 줍니다. */
+    /* 모바일 공통 버튼 규칙(min-height:32px)이 이 작은 [수정] 버튼에만 적용되지 않도록 고정 */
     min-height:0!important;
-    height:auto!important;
-    padding:1px 6px;
-    font-size:10px;
-    line-height:1.2;
-    margin-left:4px;
-    vertical-align:middle;
+    height:20px!important;
+    padding:0 5px;
+    font-size:9.5px;
+    line-height:1;
+    margin-left:0;
   }
 }
