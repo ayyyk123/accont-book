@@ -64,8 +64,13 @@ html body #cloudActivity461 .recent-entry-edit-4901:active{
     color:#b45309!important;
   }
   html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-edit-4901{
-    padding:2px 6px;
+    /* 모바일 공통 버튼 규칙(min-height:32px)이 이 작은 [수정] 버튼에만 적용되어 줄보다 위아래로 길어지던 것을 풀어 줍니다. */
+    min-height:0!important;
+    height:auto!important;
+    padding:1px 6px;
     font-size:10px;
+    line-height:1.2;
     margin-left:4px;
+    vertical-align:middle;
   }
 }
