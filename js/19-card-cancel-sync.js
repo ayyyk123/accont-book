@@ -727,7 +727,7 @@ async function commitLocalChanges475(localSnapshot,serialAtStart,{reason='자동
         payload[CLOUD_ACTIVITY_FIELD_462]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||''),clientId:CLIENT_ID,email:currentFirebaseUser.email||''};
         payload.lastActivityUpdatedAt462=firebase.firestore.FieldValue.serverTimestamp();
         if(typeof CLOUD_USER_ACTIVITY_FIELD_473!=='undefined'){
-          payload[CLOUD_USER_ACTIVITY_FIELD_473]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||'user-action-473'),clientId:CLIENT_ID,email:currentFirebaseUser.email||''};
+          payload[CLOUD_USER_ACTIVITY_FIELD_473]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||'user-action-473'),clientId:CLIENT_ID,email:currentFirebaseUser.email||'',...(activity.target?{target:activity.target}:{})};
         }
       }
       // 48.10: Firestore의 set(...,{merge:true})는 중첩 map을 필드 단위로 병합하므로

@@ -839,7 +839,7 @@ async function replaceCloudState476(candidate){
       if(activity?.at&&activity?.label){
         payload[CLOUD_ACTIVITY_FIELD_462]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||''),clientId:CLIENT_ID,email:currentFirebaseUser.email||''};
         payload.lastActivityUpdatedAt462=firebase.firestore.FieldValue.serverTimestamp();
-        if(typeof CLOUD_USER_ACTIVITY_FIELD_473!=='undefined')payload[CLOUD_USER_ACTIVITY_FIELD_473]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||'user-action-473'),clientId:CLIENT_ID,email:currentFirebaseUser.email||''};
+        if(typeof CLOUD_USER_ACTIVITY_FIELD_473!=='undefined')payload[CLOUD_USER_ACTIVITY_FIELD_473]={at:Number(activity.at),label:String(activity.label),source:String(activity.source||'user-action-473'),clientId:CLIENT_ID,email:currentFirebaseUser.email||'',...(activity.target?{target:activity.target}:{})};
       }
       transaction.set(ref,payload);
       committed={state:normalized,revision:nextRevision,hash,clientStamp};

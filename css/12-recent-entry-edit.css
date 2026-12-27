@@ -1,0 +1,71 @@
+/* 49차: 방금 입력/수정 바로 수정 — 상단 '최근 입력/수정' 줄 (SUIT · 1px 선 · 4px 모서리 · 작은 글씨) */
+html body #cloudActivity461.recent-entry-editable-4901{
+  cursor:pointer;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+  flex:1 1 auto!important;
+  min-width:0;
+}
+html body #cloudActivity461.recent-entry-editable-4901 .recent-entry-text-4901{
+  white-space:normal;
+}
+html body #cloudActivity461 .recent-entry-date-4901,
+html body #cloudActivity461 .recent-entry-tab-4901{
+  color:#191f28;
+  font-weight:700;
+}
+html body #cloudActivity461 .recent-entry-date-diff-4901{
+  color:#b45309;
+  font-weight:700;
+}
+html body #cloudActivity461 .recent-entry-edit-4901{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:5px;
+  padding:2px 7px;
+  border:1px solid #3182f6;
+  border-radius:4px;
+  background:#fff;
+  color:#3182f6;
+  font:inherit;
+  font-family:inherit;
+  font-size:10.5px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:0;
+  vertical-align:baseline;
+  white-space:nowrap;
+  cursor:pointer;
+}
+html body #cloudActivity461 .recent-entry-edit-4901:hover,
+html body #cloudActivity461 .recent-entry-edit-4901:active{
+  background:#eef5ff;
+}
+@media (max-width:640px){
+  /* 모바일: 원래 숨겨져 있던 최근 입력/수정 줄을 '방금 저장' 바로 수정용으로 한 줄 보여 줍니다. */
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901{
+    display:block!important;
+    margin-top:1px!important;
+    font-size:10.5px!important;
+    line-height:1.4!important;
+    color:var(--t-muted,#4e5968)!important;
+  }
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-date-4901,
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-tab-4901{
+    color:#191f28!important;
+  }
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-date-diff-4901{
+    color:#b45309!important;
+  }
+  html body .app > .cloud-bar #cloudActivity461.recent-entry-editable-4901 .recent-entry-edit-4901{
+    padding:2px 6px;
+    font-size:10px;
+    margin-left:4px;
+  }
+}
