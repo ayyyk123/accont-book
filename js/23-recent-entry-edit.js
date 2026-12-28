@@ -44,9 +44,48 @@
   };
 
   // 클라우드 공유(같은 lastUserActivity473 필드)에도 target을 함께 담습니다.
+  // 49차(PR #25): 예전에는 입력 직후 상태 저장(transaction)과 별개로 이 활동만 따로 ref.set을 보냈습니다.
+  // 그 쓰기가 transaction 도중에 도착하면 Firestore가 transaction을 다시 시도하게 되어 저장이 몇 초씩 걸리고
+  // 상단이 '확인 전'에 오래 머물렀습니다. 상태 저장은 이미 lastUserActivity473를 함께 싣기(js/19) 때문에,
+  // 먼저 저장이 끝나기를 기다렸다가 이미 실렸으면 보내지 않고, 빠진 경우에만 따로 보냅니다.
+  function cloudBusy4901(){
+    try{
+      if(typeof currentFirebaseUser==='undefined'||!currentFirebaseUser)return false;
+      if(typeof localEditSerial475!=='undefined'&&typeof savedEditSerial475!=='undefined'&&localEditSerial475>savedEditSerial475)return true;
+      if(typeof isSyncDirty421==='function'&&isSyncDirty421())return true;
+      if(typeof saveLoopRunning475!=='undefined'&&saveLoopRunning475)return true;
+      if(typeof cloudMasterWriting458!=='undefined'&&cloudMasterWriting458)return true;
+      if(typeof cloudWriteInFlight421!=='undefined'&&cloudWriteInFlight421)return true;
+      return false;
+    }catch(_){return false}
+  }
+  function waitCloudIdle4901(timeoutMs=15000){
+    return new Promise(resolve=>{
+      const started=Date.now();
+      const tick=()=>{
+        if(!cloudBusy4901())return resolve(true);
+        if(Date.now()-started>=timeoutMs)return resolve(false);
+        setTimeout(tick,40);
+      };
+      tick();
+    });
+  }
+  let lastCommit4901={start:0,end:0,ok:false};
+  const commitBefore4901=commitLocalChanges475;
+  commitLocalChanges475=async function(...args){
+    const info={start:Date.now(),end:0,ok:false};
+    const result=await commitBefore4901.apply(this,args);
+    info.end=Date.now();info.ok=true;lastCommit4901=info;
+    return result;
+  };
   writeSharedActivity462=async function(activity){
     const normalized=normalizeUserActivity473(activity);
     if(!normalized||!currentFirebaseUser||!firebaseDb||!navigator.onLine)return false;
+    try{if(window.__ledgerSyncStatus484?.().blocked)return false}catch(_){ }
+    try{await waitCloudIdle4901()}catch(_){ }
+    const latest=readLocalActivity461();
+    if(!latest||Number(latest.at||0)!==Number(normalized.at||0))return false; // 더 새로운 활동이 이미 기록됨
+    if(lastCommit4901.ok&&Number(lastCommit4901.start||0)>=Number(normalized.at||0))return true; // 방금 상태 저장에 이미 실려 클라우드에 반영됨
     const ref=cloudDocRef();
     if(!ref)return false;
     try{
@@ -57,6 +96,8 @@
         [CLOUD_USER_ACTIVITY_FIELD_473]:payload,
         lastUserActivityUpdatedAt473:firebase.firestore.FieldValue.serverTimestamp()
       },{merge:true});
+      // 상태 저장이 끝난 뒤에 따로 보낸 활동이 서버에 반영됐으므로 확인 시각을 갱신합니다.
+      try{if(typeof writeCloudSeen461==='function')writeCloudSeen461(Math.max(Date.now(),Number(normalized.at)||0),currentFirebaseUser)}catch(_){ }
       return true;
     }catch(error){console.warn('47.3 최근 사용자 활동 클라우드 저장 실패',error);return false}
   };
@@ -190,6 +231,7 @@
   //      예) "최근 입력/수정 12. 28. 오전 8:47 · 소득 수정 · 3의3구역 · 170,000원 · 클라우드 반영 확인 완료"
   //    오른쪽: 구분선 뒤에 바로 수정용 정보만 덧붙임 — 거래일 12. 21. (입력일과 다름) · All 탭 [수정]
   let lastBaseText4901='';
+  let lastStructKey4901='';
   function ensureActivityRow4901(el){
     const bar=el&&el.closest?el.closest('.cloud-bar'):null;
     if(bar&&el.parentNode!==bar)bar.appendChild(el);
@@ -213,11 +255,15 @@
     if(!rawTarget){
       // target이 없는 예전 기록·삭제된 기록에서도 원래 저장 자막을 그대로 보여 줍니다.
       if(base)lastBaseText4901=base;
+      lastStructKey4901='';
       el.classList.remove('recent-entry-editable-4901');
       el.classList.add('recent-entry-bar-4901');
       if(el.classList.contains('recent-entry-built-4901')||el.querySelector('.recent-entry-orig-4901,.recent-entry-edit-group-4901')){
         el.classList.remove('recent-entry-built-4901');
-        el.textContent=base||lastBaseText4901||String(el.textContent||'');
+        const plain=base||lastBaseText4901||String(el.textContent||'');
+        if(el.textContent!==plain)el.textContent=plain;
+      }else if(base&&el.textContent!==base){
+        el.textContent=base;
       }
       el.onclick=null;el.onkeydown=null;
       el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('title');
@@ -232,7 +278,16 @@
       ?(dateDiff?`거래일 ${rowDateShort} (입력일과 다름)`:`거래일 ${rowDateShort}`)
       :'';
     const tabText=TAB_LABEL[target.kind]?`${TAB_LABEL[target.kind]} 탭`:'';
-
+    // 49차(PR #25): 같은 줄이면 이미 만든 DOM을 그대로 둡니다(상태 함수가 여러 번 불려도 다시 만들지 않음).
+    const structKey=[target.kind,target.id,target.date,target.action,dateText,tabText].join('|');
+    const existingOrig=el.querySelector('.recent-entry-orig-4901');
+    const existingGroup=el.querySelector('.recent-entry-edit-group-4901');
+    if(existingOrig&&existingGroup&&lastStructKey4901===structKey){
+      if(existingOrig.textContent!==base)existingOrig.textContent=base;
+      el.classList.add('recent-entry-editable-4901','recent-entry-bar-4901','recent-entry-built-4901');
+      return;
+    }
+    lastStructKey4901=structKey;
     el.classList.add('recent-entry-editable-4901','recent-entry-bar-4901','recent-entry-built-4901');
     el.textContent='';
 
@@ -285,7 +340,10 @@
     const result=renderStatusBefore4901.apply(this,arguments);
     try{
       const el=document.getElementById('cloudActivity461');
-      if(el&&!el.querySelector('.recent-entry-edit-4901'))lastBaseText4901=String(el.textContent||'');
+      // 49차(PR #25): 원래 표시 함수(js/19)가 방금 계산한 자막 문구를 그대로 받아 씁니다.
+      const reported=window.__cloudStatusText461;
+      if(reported&&typeof reported.activityText==='string'&&reported.activityText)lastBaseText4901=reported.activityText;
+      else if(el&&!el.querySelector('.recent-entry-edit-4901'))lastBaseText4901=String(el.textContent||'');
       decorateRecentActivity4901(lastBaseText4901);
     }catch(error){console.warn('최근 입력 바로 수정 표시 오류',error)}
     return result;
