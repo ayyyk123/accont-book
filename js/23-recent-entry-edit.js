@@ -186,7 +186,9 @@
   window.openRecentEntryTarget4901=openRecentEntryTarget4901;
 
   // ── 3) 상단 저장 상태(1줄)와 분리된 '최근 입력/수정' 전용 2번째 줄 ──
-  //    왼쪽 배지(최근 입력/최근 수정) · 거래일 · 탭 · 변경 내용 · 짧은 반영 상태 · [수정] 버튼
+  //    왼쪽: renderCloudSyncStatus461이 쓴 원래 저장 자막 그대로(시각·내용·'클라우드 반영 확인 완료' 문구 유지)
+  //      예) "최근 입력/수정 12. 28. 오전 8:47 · 소득 수정 · 3의3구역 · 170,000원 · 클라우드 반영 확인 완료"
+  //    오른쪽: 구분선 뒤에 바로 수정용 정보만 덧붙임 — 거래일 12. 21. (입력일과 다름) · All 탭 [수정]
   let lastBaseText4901='';
   function ensureActivityRow4901(el){
     const bar=el&&el.closest?el.closest('.cloud-bar'):null;
@@ -199,14 +201,6 @@
     s.textContent='·';
     return s;
   }
-  function shortStateText4901(base){
-    const text=String(base||'');
-    if(text.includes('클라우드 반영 확인 완료'))return '반영 완료';
-    if(text.includes('클라우드 반영 확인 전'))return '반영 확인 중';
-    if(text.includes('Firebase 기준'))return '반영 완료';
-    if(!currentFirebaseUser)return '기기 저장';
-    return '';
-  }
   function decorateRecentActivity4901(explicitBase){
     const el=document.getElementById('cloudActivity461');
     if(!el)return;
@@ -214,20 +208,21 @@
     const activity=readLocalActivity461();
     const isUserActivity=activity&&activity.source==='user-action-473';
     const rawTarget=isUserActivity?sanitizeTarget4901(activity.target):null;
+    // 원래 표시 함수(renderCloudSyncStatus461)가 방금 쓴 자막 문구를 그대로 읽습니다.
+    const base=String(explicitBase!==undefined?explicitBase:(el.querySelector('.recent-entry-edit-group-4901')?lastBaseText4901:el.textContent)||'');
     if(!rawTarget){
+      // target이 없는 예전 기록·삭제된 기록에서도 원래 저장 자막을 그대로 보여 줍니다.
+      if(base)lastBaseText4901=base;
       el.classList.remove('recent-entry-editable-4901');
       el.classList.add('recent-entry-bar-4901');
-      if(el.classList.contains('recent-entry-built-4901')){
+      if(el.classList.contains('recent-entry-built-4901')||el.querySelector('.recent-entry-orig-4901,.recent-entry-edit-group-4901')){
         el.classList.remove('recent-entry-built-4901');
-        el.textContent=String(explicitBase!==undefined?explicitBase:(lastBaseText4901||el.textContent||''));
+        el.textContent=base||lastBaseText4901||String(el.textContent||'');
       }
       el.onclick=null;el.onkeydown=null;
       el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('title');
       return;
     }
-    // 원래 표시 함수가 방금 쓴 문구(explicitBase)에서 반영 상태만 읽고,
-    // 거래일·탭·내용은 최근 활동 기록(activity)에서 그대로 가져옵니다.
-    const base=String(explicitBase!==undefined?explicitBase:(el.querySelector('.recent-entry-edit-4901')?lastBaseText4901:el.textContent)||'');
     lastBaseText4901=base;
     const target=rawTarget;
     const rowDateShort=shortFromYmd(target.date);
@@ -237,47 +232,31 @@
       ?(dateDiff?`거래일 ${rowDateShort} (입력일과 다름)`:`거래일 ${rowDateShort}`)
       :'';
     const tabText=TAB_LABEL[target.kind]?`${TAB_LABEL[target.kind]} 탭`:'';
-    const isAdd=target.action==='add';
-    const labelText=String(activity.label||'').trim();
-    const stateText=shortStateText4901(base);
 
     el.classList.add('recent-entry-editable-4901','recent-entry-bar-4901','recent-entry-built-4901');
     el.textContent='';
 
-    const badge=document.createElement('span');
-    badge.className='recent-entry-badge-4901'+(isAdd?' is-add-4901':' is-edit-4901');
-    badge.textContent=isAdd?'최근 입력':'최근 수정';
-    el.appendChild(badge);
+    // 1) 원래 저장 자막 그대로 — 문구를 자르거나 바꿔 쓰지 않습니다.
+    const orig=document.createElement('span');
+    orig.className='recent-entry-orig-4901';
+    orig.textContent=base;
+    el.appendChild(orig);
 
-    const main=document.createElement('span');
-    main.className='recent-entry-main-4901';
+    // 2) 구분선 뒤 바로 수정 묶음: 거래일 · 탭 · [수정]
+    const group=document.createElement('span');
+    group.className='recent-entry-edit-group-4901';
     if(dateText){
       const d=document.createElement('b');
       d.className='recent-entry-date-4901'+(dateDiff?' recent-entry-date-diff-4901':'');
       d.textContent=dateText;
-      main.appendChild(d);
+      group.appendChild(d);
     }
     if(tabText){
-      if(main.childNodes.length)main.appendChild(sep4901());
+      if(group.childNodes.length)group.appendChild(sep4901());
       const tb=document.createElement('b');
       tb.className='recent-entry-tab-4901';
       tb.textContent=tabText;
-      main.appendChild(tb);
-    }
-    if(labelText){
-      if(main.childNodes.length)main.appendChild(sep4901());
-      const lb=document.createElement('span');
-      lb.className='recent-entry-label-4901';
-      lb.textContent=labelText;
-      main.appendChild(lb);
-    }
-    el.appendChild(main);
-
-    if(stateText){
-      const st=document.createElement('span');
-      st.className='recent-entry-state-4901'+(stateText==='반영 완료'?' is-done-4901':' is-wait-4901');
-      st.textContent=stateText;
-      el.appendChild(st);
+      group.appendChild(tb);
     }
 
     const btn=document.createElement('button');
@@ -286,11 +265,12 @@
     btn.textContent='수정';
     btn.setAttribute('aria-label','방금 입력·수정한 항목 바로 수정');
     btn.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openRecentEntryTarget4901();});
-    el.appendChild(btn);
+    group.appendChild(btn);
+    el.appendChild(group);
 
     el.setAttribute('role','button');
     el.setAttribute('tabindex','0');
-    el.title='누르면 방금 입력·수정한 항목의 수정 창이 열립니다. · '+base;
+    el.title='누르면 방금 입력·수정한 항목의 수정 창이 열립니다.';
     el.onclick=event=>{
       if(event.target&&event.target.closest&&event.target.closest('.recent-entry-edit-4901'))return;
       openRecentEntryTarget4901();
