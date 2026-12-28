@@ -3,6 +3,9 @@
 // 1) 최근 입력/수정: 상태 전체 비교 추측을 중단하고 실제 사용자 조작으로 생긴 변경만 기록합니다.
 const LAST_USER_ACTIVITY_KEY_473='household_book_last_user_activity_473';
 const CLOUD_USER_ACTIVITY_FIELD_473='lastUserActivity473';
+// 49차(PR #25): 마지막으로 클라우드 저장을 '예약'한 시각. 이 시각보다 먼저 기록된 활동은
+// 새 저장이 진행 중이어도 이미 확인된 활동이므로 '확인 전'으로 되돌리지 않습니다(깜빡임 방지).
+let lastSaveRequestAt461=0;
 
 function normalizeUserActivity473(value){
   if(!value||typeof value!=='object'||Array.isArray(value))return null;
@@ -402,39 +405,64 @@ window.addEventListener('load',()=>setTimeout(()=>{ensureCardPerformanceTargetFi
     const exact=activity?.source==='user-action-473';
     const cloudFallback=activity?.source==='cloud-content-473';
     const activityNewer=Boolean(exact&&activity?.at&&(!cloud?.at||activity.at>cloud.at));
+    // 49차(PR #25): 한 번 입력에 이 함수가 여러 번 불려도 화면은 문구·상태가 실제로 바뀔 때만 다시 씁니다.
+    const writeText=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text};
+    const writeActivityText=(text)=>{
+      if(!activityEl)return;
+      // 2번째 줄을 '최근 입력/수정 + 거래일·탭·[수정]'(js/23)으로 조립해 둔 경우에는 원래 자막 칸만 갱신합니다.
+      const origSpan=activityEl.querySelector?.('.recent-entry-orig-4901');
+      if(origSpan){writeText(origSpan,text);return}
+      writeText(activityEl,text);
+    };
+    const writeActivityState=(state)=>{
+      if(!activityEl)return;
+      activityEl.classList.remove('saved-461','pending-461');
+      if(state)activityEl.classList.add(state);
+    };
 
     if(!currentFirebaseUser){
-      titleEl.textContent='이 기기에 저장 중';
-      subtitleEl.textContent='로그인하면 클라우드 최신자료와 자동 동기화합니다.';
+      writeText(titleEl,'이 기기에 저장 중');
+      writeText(subtitleEl,'로그인하면 클라우드 최신자료와 자동 동기화합니다.');
       if(activityEl){
-        activityEl.className='';
-        activityEl.textContent=activity
+        writeActivityState('');
+        const text=activity
           ?`${cloudFallback?'최근 저장 내용':'최근 입력/수정'} ${activityTime} · ${activity.label}`
           :'최근 저장 내용 확인 전';
+        writeActivityText(text);
+        window.__cloudStatusText461={activityText:text,activityState:''};
       }
       return;
     }
     const failed=/실패|오프라인|연결 대기|확인 실패|오류/.test(String(title||''));
+    let nextTitle;
     if(failed){
-      titleEl.textContent=cloudTime?`${String(title||'클라우드 저장 확인 필요')} · 최근 클라우드 저장 ${cloudTime}`:String(title||'클라우드 저장 확인 필요');
+      nextTitle=cloudTime?`${String(title||'클라우드 저장 확인 필요')} · 최근 클라우드 저장 ${cloudTime}`:String(title||'클라우드 저장 확인 필요');
     }else if(pending){
-      titleEl.textContent=cloudTime?`클라우드 저장 중… · 최근 저장 ${cloudTime}`:'클라우드 저장 중…';
+      nextTitle=cloudTime?`클라우드 저장 중… · 최근 저장 ${cloudTime}`:'클라우드 저장 중…';
     }else if(activityNewer){
-      titleEl.textContent=cloudTime?`클라우드 저장 확인 필요 · 최근 저장 ${cloudTime}`:'클라우드 저장 확인 필요';
+      nextTitle=cloudTime?`클라우드 저장 확인 필요 · 최근 저장 ${cloudTime}`:'클라우드 저장 확인 필요';
     }else{
-      titleEl.textContent=cloudTime?`클라우드 저장 완료 · 최근 저장 ${cloudTime}`:'클라우드 연결됨 · 저장 기록 확인 중';
+      nextTitle=cloudTime?`클라우드 저장 완료 · 최근 저장 ${cloudTime}`:'클라우드 연결됨 · 저장 기록 확인 중';
     }
-    subtitleEl.textContent=`ID: ${id||'-'}`;
+    writeText(titleEl,nextTitle);
+    writeText(subtitleEl,`ID: ${id||'-'}`);
     if(activityEl){
-      const reflected=Boolean(exact&&activity?.at&&cloud?.at&&cloud.at>=activity.at&&!pending&&!failed&&cloudMasterReady458&&!window.__ledgerSyncStatus484?.().blocked);
-      activityEl.className=cloudFallback?'saved-461':reflected?'saved-461':activity?'pending-461':'';
+      // 이 활동을 기록한 뒤에 시작된 저장이 진행 중일 때만 '확인 전'으로 둡니다.
+      // 이미 확인된 이전 활동은 새 저장이 시작됐다고 '확인 전'으로 되돌리지 않습니다.
+      const pendingForThisActivity=Boolean(pending&&!(Number(activity?.at||0)>0&&Number(activity.at)<Number(lastSaveRequestAt461||0)));
+      const reflected=Boolean(exact&&activity?.at&&cloud?.at&&cloud.at>=activity.at&&!pendingForThisActivity&&!failed&&cloudMasterReady458&&!window.__ledgerSyncStatus484?.().blocked);
+      const state=cloudFallback?'saved-461':reflected?'saved-461':activity?'pending-461':'';
+      writeActivityState(state);
+      let text;
       if(activity){
-        activityEl.textContent=cloudFallback
+        text=cloudFallback
           ?`최근 저장 내용 ${activityTime} · ${activity.label} · Firebase 기준`
           :`최근 입력/수정 ${activityTime} · ${activity.label}${reflected?' · 클라우드 반영 확인 완료':' · 클라우드 반영 확인 전'}`;
       }else{
-        activityEl.textContent=cloudTime?`최근 저장 내용 ${cloudTime} · Firebase 최신자료`:'최근 저장 내용 확인 중';
+        text=cloudTime?`최근 저장 내용 ${cloudTime} · Firebase 최신자료`:'최근 저장 내용 확인 중';
       }
+      writeActivityText(text);
+      window.__cloudStatusText461={activityText:text,activityState:state};
     }
   };
   renderCloudSyncStatus42=renderCloudSyncStatus461;
@@ -747,9 +775,13 @@ async function commitLocalChanges475(localSnapshot,serialAtStart,{reason='자동
     if(localEditSerial475===serialAtStart){
       const normalized=normalizeState(committed.state);
       if(!statesEqual411(state,normalized)){
+        // 49차(PR #25): 저장 성공 직후의 전체 다시 그리기는 화면 내용이 실제로 달라질 때만 합니다.
+        // 입력 직후 이미 한 번 그렸고, 정규화 차이만 있는 경우 같은 목록을 두 번 그려 화면이 움찔거리던 것을 막습니다.
+        let sameOnScreen=false;
+        try{sameOnScreen=statesEqual411(normalizeState(state),normalized)}catch(_){ }
         state=normalized;
         safeStateLocalWrite476();
-        renderAll();
+        if(!sameOnScreen)renderAll();
       }else{
         safeStateLocalWrite476();
       }
@@ -1948,6 +1980,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
   scheduleCloudSave=function(){
     try{safeStateLocalWrite476()}catch(_){ }
     if(cloudApplying)return;
+    try{lastSaveRequestAt461=Date.now()}catch(_){ }
     resetLegacyPending4712();
     // 48.45: no full-state normalization/hash in the input event. Record dirty
     // immediately so a remote snapshot cannot replace an uncommitted edit.
