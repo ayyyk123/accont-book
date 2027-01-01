@@ -1,6 +1,6 @@
 /* 49차(boot2): 재방문 즉시 로딩 — 로컬 CSS·JS·아이콘·매니페스트를 설치할 때 미리 캐시(Cache-First)합니다.
    배포할 때는 CACHE 이름과 index.html의 ?v= 쿼리를 함께 올려 주세요. */
-const CACHE='household-book-v49-pr28-20270101';
+const CACHE='household-book-v49-pr29-20270101';
 const APP_ASSETS=[
   './index.html','./apple-touch-icon.png?v=pig2','./icon-192.png?v=pig2',
   './manifest.json?v=pig2','./css/01-base.css?v=pr9','./css/02-household-layout.css?v=suit1',
@@ -11,7 +11,7 @@ const APP_ASSETS=[
   './css/15-recurring-jump.css?v=rj1','./css/16-five-tabs-travel-rollover.css?v=p28','./js/00-boot-hold.js?v=boot2','./js/01-core.js?v=sde1','./js/02-budget-spending.js?v=lm3',
   './js/03-cashflow-purpose-fund.js?v=lm3','./js/04-recurring-calendar-all-tab.js?v=rj1','./js/05-ui-refinement-purpose.js?v=pr9',
   './js/06-investments.js?v=lm2','./js/07-filters-loans-reminders.js?v=lm2','./js/08-mobile-all-cards.js?v=sde1',
-  './js/09-investment-expense-budget.js?v=p28','./js/10-profit-filter-budget42.js?v=lm2','./js/11-recovery-budget-filter.js?v=pr9',
+  './js/09-investment-expense-budget.js?v=p29','./js/10-profit-filter-budget42.js?v=lm2','./js/11-recovery-budget-filter.js?v=pr9',
   './js/12-date-sort-filters-reminders.js?v=rj1','./js/13-loans-debts-reminders.js?v=pr9','./js/14-cloud-sync-card-performance.js?v=rj1',
   './js/15-card-performance-manual.js?v=pr9','./js/16-card-performance-savings.js?v=re1','./js/17-debts-loans-recurring.js?v=pr9',
   './js/18-wallets-cards-savings.js?v=rj1','./js/19-card-cancel-sync.js?v=rj1','./js/20-savings-debts-ui.js?v=re2',
