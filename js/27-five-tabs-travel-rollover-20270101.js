@@ -475,21 +475,26 @@
     if (!o) return;
     var list = o.list, home = o.home, section = o.section, note = o.note;
     var onTravel = purposeSubTab28 === 'travel';
+    var merged = onTravel ? mergedTravelFundIds28() : {};
     var cards = Array.prototype.slice.call(list.children).filter(function (c) {
       return c && c.getAttribute && c.getAttribute('data-purpose-fund-detail42');
     });
-    var travelCount = 0;
+    var travelCount = 0, unmergedCount = 0;
     cards.forEach(function (card) {
-      var travel = isTravelPurposeFund28(card.getAttribute('data-purpose-fund-detail42'));
+      var id = card.getAttribute('data-purpose-fund-detail42');
+      var travel = isTravelPurposeFund28(id);
+      var isMerged = Boolean(travel && merged[id]);
       card.classList.toggle('purpose-travel-fund-card-28', travel);
+      card.classList.toggle('purpose-merged-31', isMerged);
       if (travel) travelCount += 1;
+      if (travel && !isMerged) unmergedCount += 1;
     });
     var normalCount = cards.length - travelCount;
     if (onTravel) {
       if (list.parentNode !== section) section.appendChild(list);
       list.classList.remove('purpose-list-mode28');
       list.classList.add('purpose-travel-mode28');
-      var showSection = travelCount > 0;
+      var showSection = travelCount > 0 && unmergedCount > 0;
       section.hidden = !showSection;
       section.style.setProperty('display', showSection ? 'block' : 'none', 'important');
     } else {
@@ -517,7 +522,130 @@
     purposeListWatch28.observe(list, { childList: true });
   }
 
+  /* ========================================================================
+     PR #31 — 여행자금 탭 통합 카드
+     · 여행 태그 묶음 1개 = 카드 1장. 그 묶음 거래에 연결된 목적자금이 있으면
+       기존 목적자금 카드의 정산·수령 영역을 카드 안에 컴팩트하게 합쳐 보여 줍니다.
+     · 연결된 목적자금이 없는 순수 태그 묶음도 같은 디자인의 카드 1장으로 보여 줍니다.
+     · 표시 전용: 계산식·저장·Firebase 로직은 건드리지 않고, 기존 렌더 DOM의 글자·숫자만 옮겨 담습니다.
+     ======================================================================== */
+  var collapsedTravelTags28 = {};
+
+  function travelMonthSel28() {
+    return (document.getElementById('mainMonth') && document.getElementById('mainMonth').value) || (typeof currentMonth === 'function' ? currentMonth() : '');
+  }
+
+  function purposeFundCardEl28(fundId) {
+    var list = document.getElementById('purposeFundList');
+    if (!list) return null;
+    var cards = list.querySelectorAll('[data-purpose-fund-detail42]');
+    for (var i = 0; i < cards.length; i += 1) if (cards[i].getAttribute('data-purpose-fund-detail42') === fundId) return cards[i];
+    return null;
+  }
+
+  /* 이번 달 여행자금 탭에서 통합 카드에 흡수되는 목적자금 ID 집합 */
+  function mergedTravelFundIds28() {
+    var out = {};
+    travelGroups28().forEach(function (g) {
+      Object.keys(g.fundIds || {}).forEach(function (fid) {
+        if (purposeFundById28(fid)) out[fid] = true;
+      });
+    });
+    return out;
+  }
+
+  function travelBadgeHtml28(fundId) {
+    var card = purposeFundCardEl28(fundId);
+    if (!card) return '';
+    var badge = card.querySelector('.row-top .badge');
+    if (!badge) return '';
+    var txt = String(badge.textContent || '').trim();
+    if (!txt) return '';
+    return '<span class="badge ' + esc28(badge.className.replace(/^badge\s*/, '')) + ' travel-status-badge-31">' + esc28(txt) + '</span>';
+  }
+
+  function compactFundActions28(fundId, month) {
+    var id = JSON.stringify(fundId);
+    return '<button type="button" class="small-btn" onclick=\'showPurposeFundDetail42(' + id + ',' + JSON.stringify(month) + ')\'>내역 보기</button>' +
+      '<button type="button" class="small-btn" onclick=\'editPurposeFund(' + id + ')\'>수정</button>' +
+      '<button type="button" class="small-btn" onclick=\'deletePurposeFund(' + id + ')\'>삭제</button>';
+  }
+
+  function compactFieldLine28(label, value, sub) {
+    return '<div class="tu-line-31"><span class="tu-label-31">' + esc28(label) + '</span>' +
+      '<span class="tu-val-31"><b>' + esc28(value) + '</b>' + (sub ? '<small>' + esc28(sub) + '</small>' : '') + '</span></div>';
+  }
+
+  /* 기존 목적자금 카드의 렌더 결과(.purpose-receipt-box-290)에서 글자·숫자만 꺼내
+     여행 태그 모아보기 카드와 같은 톤의 컴팩트 요약으로 다시 배치합니다. */
+  function travelUnifiedSummary28(fundId, month) {
+    var fund = purposeFundById28(fundId);
+    var card = purposeFundCardEl28(fundId);
+    if (!fund || !card) return '';
+    var box = card.querySelector('.purpose-receipt-box-290');
+    if (!box) return '';
+    var body = '';
+    var closedGrid = box.querySelector('.travel-closed-grid-4822');
+    if (closedGrid) {
+      var lines = '';
+      Array.prototype.slice.call(closedGrid.querySelectorAll('.travel-closed-field-4822')).forEach(function (f) {
+        var label = f.querySelector('span') ? f.querySelector('span').textContent : '';
+        var val = f.querySelector('strong') ? f.querySelector('strong').textContent : '';
+        var sub = f.querySelector('small') ? f.querySelector('small').textContent : '';
+        lines += compactFieldLine28(label, val, sub);
+      });
+      var total = box.querySelector('.travel-closed-total-4822');
+      var totalHtml = total
+        ? '<div class="tu-total-31"><span>' + esc28(total.querySelector('span') ? total.querySelector('span').textContent : '') + '</span><b>' + esc28(total.querySelector('strong') ? total.querySelector('strong').textContent : '') + '</b></div>'
+        : '';
+      var note = box.querySelector('.travel-closed-note-4822');
+      var noteHtml = note ? '<div class="tu-note-31">' + esc28(note.textContent) + '</div>' : '';
+      var settle = box.querySelector('.travel-settlement-row-4813');
+      var settleHtml = settle ? '<div class="travel-settlement-row-4813 tu-settlement-31">' + settle.innerHTML + '</div>' : '';
+      body = '<div class="tu-lines-31">' + lines + '</div>' + totalHtml + noteHtml + settleHtml;
+    } else {
+      // 아직 정산 전인 여행 목적자금: 기존 실제 충전 영역의 라벨·금액·버튼을 그대로 컴팩트하게 옮깁니다.
+      var head = box.querySelector('.purpose-receipt-head-290');
+      var headTitle = head && head.querySelector('span') ? head.querySelector('span').textContent : '';
+      var headBtns = [];
+      Array.prototype.slice.call(box.querySelectorAll('.purpose-receipt-head-290 button, .purpose-month-skip-4766')).forEach(function (b) {
+        if (b.textContent && b.textContent.trim()) headBtns.push(b.outerHTML);
+      });
+      var headHtml = (headTitle || headBtns.length)
+        ? '<div class="tu-head-31"><span class="tu-title-31">' + esc28(headTitle) + '</span><span class="tu-head-actions-31">' + headBtns.join('') + '</span></div>'
+        : '';
+      var chips = [];
+      Array.prototype.slice.call(box.querySelectorAll('.purpose-receipt-summary-290 > span')).forEach(function (sp) {
+        if (sp.classList.contains('purpose-figure-4818')) {
+          var cap = sp.querySelector('.purpose-figure-caption-4818');
+          var valEl = sp.querySelector('strong');
+          chips.push('<button type="button" class="travel-chip-28 tu-chip-31 tu-figure-31" data-tu-history31="' + esc28(sp.getAttribute('data-purpose-history-kind4819') || 'all') + '" data-tu-period31="' + esc28(sp.getAttribute('data-purpose-history-period4819') || 'cumulative') + '"><span>' + esc28(cap ? cap.textContent : '') + '</span> <b>' + esc28(valEl ? valEl.textContent : '') + '</b></button>');
+        } else {
+          chips.push('<span class="travel-chip-28 tu-chip-31">' + sp.innerHTML + '</span>');
+        }
+      });
+      var chipsHtml = chips.length ? '<div class="tu-chips-31">' + chips.join('') + '</div>' : '';
+      var list = box.querySelector('.purpose-receipt-list-290');
+      var listHtml = list ? '<div class="tu-receipt-list-31">' + list.innerHTML + '</div>' : '';
+      var empty = box.querySelector(':scope > .empty');
+      var emptyHtml = empty ? '<div class="tu-empty-31">' + esc28(empty.textContent) + '</div>' : '';
+      var alert = box.querySelector('.purpose-receipt-alert-290');
+      var alertHtml = alert ? alert.outerHTML : '';
+      var settle2 = box.querySelector('.travel-settlement-row-4813');
+      var settleHtml2 = settle2 ? '<div class="travel-settlement-row-4813 tu-settlement-31">' + settle2.innerHTML + '</div>' : '';
+      body = headHtml + chipsHtml + listHtml + emptyHtml + alertHtml + settleHtml2;
+    }
+    return '<div class="travel-unified-fund-31" data-unified-fund31="' + esc28(fundId) + '">' +
+      '<div class="tu-fund-head-31"><span class="tu-fund-name-31">목적자금 · ' + esc28(fund.name || '목적자금') + '</span>' +
+        '<span class="tu-fund-actions-31">' + compactFundActions28(fundId, month) + '</span></div>' +
+      '<div class="travel-unified-summary-31">' + body + '</div>' +
+    '</div>';
+  }
+
   function travelGroupHtml28(g) {
+    var month = travelMonthSel28();
+    var linkedFunds = Object.keys(g.fundIds || {}).filter(function (fid) { return Boolean(purposeFundById28(fid)); });
+    var badges = linkedFunds.map(function (fid) { return travelBadgeHtml28(fid); }).join('');
     var majors = Object.keys(g.byMajor).sort(function (a, b) { return num28(g.byMajor[b]) - num28(g.byMajor[a]); });
     var breakdown = majors.map(function (m) {
       return '<span class="travel-chip-28"><span>' + esc28(m) + '</span> <b>' + won28(g.byMajor[m]) + '</b></span>';
@@ -533,16 +661,74 @@
       '</div>';
     }).join('');
 
-    return '<div class="travel-group-28" data-travel-tag28="' + esc28(g.tag) + '">' +
-      '<div class="travel-group-head-28">' +
-        '<div class="travel-group-title-28"><span class="travel-group-tag-28">' + esc28(g.tag) + '</span><span class="travel-group-count-28">' + g.rows.length + '건</span>' +
+    var summaryHtml = '';
+    if (linkedFunds.length) {
+      summaryHtml = linkedFunds.map(function (fid) { return travelUnifiedSummary28(fid, month); }).join('');
+    } else {
+      summaryHtml = '<div class="travel-links-28 tu-links-31">' + travelFundLines28(g) + '</div>';
+    }
+    var collapsed = Boolean(collapsedTravelTags28[g.tag]);
+    var caret = collapsed ? '▸' : '▾';
+
+    return '<div class="travel-group-28 travel-unified-31' + (collapsed ? ' travel-group-collapsed-28' : '') + '" data-travel-tag28="' + esc28(g.tag) + '">' +
+      '<div class="travel-group-head-28" role="button" tabindex="0" aria-expanded="' + (collapsed ? 'false' : 'true') + '" data-travel-head31="1">' +
+        '<div class="travel-group-title-28"><span class="travel-group-tag-28">' + esc28(g.tag) + '</span><span class="travel-group-count-28">' + g.rows.length + '건</span>' + badges +
           '<button type="button" class="small-btn travel-group-rename-28" data-travel-rename28="' + esc28(g.tag) + '" onclick="renameTravelTag28(this.getAttribute(\'data-travel-rename28\'))" title="이 여행 태그가 붙은 거래의 이름을 한 번에 바꿔요">이름 변경</button></div>' +
-        '<div class="travel-group-total-28"><span>총 지출</span> <b>' + won28(g.total) + '</b></div>' +
+        '<div class="travel-group-total-28"><span>총 지출</span> <b>' + won28(g.total) + '</b><span class="travel-group-caret-28" aria-hidden="true">' + caret + '</span></div>' +
       '</div>' +
-      '<div class="travel-breakdown-28" aria-label="분류별 합계">' + breakdown + '</div>' +
-      '<div class="travel-links-28">' + travelFundLines28(g) + '</div>' +
-      '<div class="travel-tx-list-28">' + rowsHtml + '</div>' +
+      '<div class="travel-group-body-28">' +
+        summaryHtml +
+        '<div class="travel-breakdown-28" aria-label="분류별 합계">' + breakdown + '</div>' +
+        '<div class="travel-tx-list-28">' + rowsHtml + '</div>' +
+      '</div>' +
     '</div>';
+  }
+
+  function toggleTravelGroup28(group) {
+    if (!group) return;
+    var tag = group.getAttribute('data-travel-tag28') || '';
+    var collapsed = !collapsedTravelTags28[tag];
+    if (collapsed) collapsedTravelTags28[tag] = true; else delete collapsedTravelTags28[tag];
+    group.classList.toggle('travel-group-collapsed-28', collapsed);
+    var head = group.querySelector('.travel-group-head-28');
+    if (head) head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    var caret = group.querySelector('.travel-group-caret-28');
+    if (caret) caret.textContent = collapsed ? '▸' : '▾';
+  }
+
+  function installTravelPanelClicks28() {
+    var host = document.getElementById('travelFundPanel28');
+    if (!host || host.getAttribute('data-travel-clicks31') === '1') return;
+    host.setAttribute('data-travel-clicks31', '1');
+    host.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var fig = t.closest('[data-tu-history31]');
+      if (fig && host.contains(fig)) {
+        ev.preventDefault(); ev.stopPropagation();
+        var wrap = fig.closest('[data-unified-fund31]');
+        if (wrap && typeof window.openPurposeHistory4819 === 'function') {
+          try { window.openPurposeHistory4819(wrap.getAttribute('data-unified-fund31'), travelMonthSel28(), fig.getAttribute('data-tu-history31'), fig.getAttribute('data-tu-period31')); } catch (e) {}
+        }
+        return;
+      }
+      if (t.closest('button,a,input,select,textarea,label')) return;
+      var head = t.closest('.travel-group-head-28');
+      if (head && host.contains(head)) {
+        ev.preventDefault();
+        toggleTravelGroup28(head.closest('.travel-group-28'));
+      }
+    });
+    host.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('button,a,input,select,textarea,label')) return;
+      var head = t.closest('.travel-group-head-28');
+      if (!head || !host.contains(head)) return;
+      ev.preventDefault();
+      toggleTravelGroup28(head.closest('.travel-group-28'));
+    });
   }
 
   function renderTravelFundPanel28() {
@@ -560,9 +746,11 @@
       host.innerHTML = head +
         '<div class="travel-empty-28"><b>아직 여행 태그가 붙은 지출이 없어요.</b>' +
         '<div class="subtle">카드 사용·직접 지출을 등록하거나 수정할 때 <b>여행 태그</b>를 적으면 여기에 여행별로 모여요.</div></div>';
+      installTravelPanelClicks28();
       return;
     }
     host.innerHTML = head + groups.map(travelGroupHtml28).join('');
+    installTravelPanelClicks28();
   }
 
   function applyPurposeSubTab28() {
