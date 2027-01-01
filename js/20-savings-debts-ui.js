@@ -1213,12 +1213,12 @@
       try{return beforeSave4805.apply(this,args)}
       finally{savingDepth4805--;}
     };
-    // 50차: 저장이 끝난 시점에 아직 프레임(rAF)을 받지 못해 미뤄 둔 전체 그리기가 남아 있으면
+    // 51차: 저장이 끝난 시점에 아직 프레임(rAF)을 받지 못해 미뤄 둔 전체 그리기가 남아 있으면
     // '클라우드 반영 확인 완료'를 표시하기 전에 기존 지연 렌더를 그대로 한 번 실행합니다.
     // (탭이 가려져 rAF가 멈춘 사이 저장이 끝나 '헤더는 완료인데 All 목록은 저장 전 그대로'로 남던 경우를 막습니다.)
     drainQueuedRender4902=function(){
       if(!queued4805)return false;
-      try{drain4805();return true}catch(error){console.warn('50차 저장 후 대기 렌더 오류',error);return false}
+      try{drain4805();return true}catch(error){console.warn('51차 저장 후 대기 렌더 오류',error);return false}
     };
   }
 
@@ -1249,7 +1249,7 @@
     }
     flushCloud475=async function(...args){
       const result=await priorFlush4805.apply(this,args);
-      try{if(typeof drainQueuedRender4902==='function')drainQueuedRender4902()}catch(error){console.warn('50차 저장 후 대기 렌더 오류',error)}
+      try{if(typeof drainQueuedRender4902==='function')drainQueuedRender4902()}catch(error){console.warn('51차 저장 후 대기 렌더 오류',error)}
       stampConfirmed4805();
       return result;
     };
@@ -1605,7 +1605,7 @@ function cardPlanUnpaidMoves4806(newCard,previous){
         const budgetLedger=trip?matched.replace('장부 잔액','예산 기준 잔액'):matched;
         return budgetLedger+`<span class="purpose-gap-4813" title="실제 수령금에서 실제 카드·통장 사용금액을 뺀 잔액입니다. ${fund.carryover==='carry'?'시작월부터 선택월까지 누계':'선택월 기준'}이며 예정 충전액과 여행 정산의 예산 분류 변경은 포함하지 않습니다.">${remainderLabel}(수령 − 사용) <strong>${fmt(actualRemaining)}</strong></span>`;
       });
-      // 50차(landmine): 여행 정산은 이름에 '여행'이 든 목적자금 전용입니다.
+      // 51차(landmine): 여행 정산은 이름에 '여행'이 든 목적자금 전용입니다.
       // 경조사·아이 교육 같은 일반 목적자금 상세에 '여행 정산' 버튼/문구가 붙지 않게 여기서 멈춥니다.
       if(!trip)return html;
       const rec=currentSettlement(fund.id),debt=linkedDebt(rec);
@@ -1771,7 +1771,7 @@ function cardPlanUnpaidMoves4806(newCard,previous){
 
 /* ---- [214] v4813-version-final ---- */
 (()=>{
-  const V='50';
+  const V='51';
   function setVersion(){
     document.title=`가계부 ${V}차`;
     document.querySelectorAll('.version-pill').forEach(el=>el.textContent=`${V}차`);
