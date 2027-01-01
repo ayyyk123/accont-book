@@ -5933,13 +5933,14 @@ function updateBudgetAllocationPreview403(container,sourceMonth,snapshot){
     if(!target){slot.innerHTML='';slot.removeAttribute('data-sign403');return;}
     const metrics=typeof budgetMetrics27==='function'?budgetMetrics27(target):null;
     if(!metrics){slot.innerHTML='';return;}
-    const current=Number(metrics.budgetBase||0);
+    // PR #29: 미리보기를 '월 예산(전체)'이 아니라 상단 'N월 남은 예산'(remainingBudget) 기준으로 표시
+    const current=Number(metrics.remainingBudget||0);
     const before=current-Number(savedByTarget[target]||0);
     const after=before+Number(inputByTarget[target]||0);
     const delta=after-before;
     const cls=delta>0?'positive':(delta<0?'negative':'');
     if(slot.dataset.sign403!==cls)slot.dataset.sign403=cls;
-    const label=`${target.slice(0,4)}년 ${Number(target.slice(5,7))}월 예산`;
+    const label=`${target.slice(0,4)}년 ${Number(target.slice(5,7))}월 남은 예산`;
     const deltaText=delta!==0
       ?`<span class="budget-allocation-preview-delta-403 ${cls}">(${delta>0?'+':'-'}${won(Math.abs(delta))})</span>`
       :'';
