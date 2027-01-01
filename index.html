@@ -204,6 +204,8 @@ html,body{margin:0;background:#f7f8fa}
   <noscript><link rel="stylesheet" href="css/14-budget-bar-iphone.css?v=sde1"/></noscript>
   <link rel="preload" as="style" href="css/15-recurring-jump.css?v=rj1" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="css/15-recurring-jump.css?v=rj1"/></noscript>
+  <link rel="preload" as="style" href="css/16-five-tabs-travel-rollover.css?v=p28" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="css/16-five-tabs-travel-rollover.css?v=p28"/></noscript>
 </head>
 <body data-active-tab351="purchases">
 
@@ -328,7 +330,12 @@ html,body{margin:0;background:#f7f8fa}
 <div class="summary-strip"><div class="summary-item"><span>내 생활비 예산</span><b id="budgetPersonalBase">0원</b></div><div class="summary-item"><span>내 생활비 사용</span><b id="budgetPersonalSpent">0원</b></div><div class="summary-item"><span>저축 배정(고정·일회성)</span><b id="budgetSavingsPlanned">0원</b></div><div class="summary-item"><span>저축 완료(고정·일회성)</span><b id="budgetSavingsCompleted">0원</b></div><div class="summary-item"><span>내 생활비 남음</span><b id="budgetPersonalRemaining">0원</b></div><div class="summary-item"><span>목적자금 사용</span><b id="budgetPurposeSpent">0원</b></div></div>
 <div id="budgetAdvance4850Info"></div></div><div class="budget-subpanel" id="budgetPurposePanel">
 <div class="section-head"><div><h2>목적자금</h2><div class="subtle" style="margin-top:5px">데이트비·여행비·교육비·회사경비처럼 별도로 관리할 돈을 여러 개 등록할 수 있습니다.</div></div><button class="small-btn primary" onclick="openPurposeFundModal()" type="button">+ 목적자금</button></div>
+<div class="purpose-subtabs-28" role="tablist" aria-label="목적자금 화면 선택">
+<button class="purpose-subtab-28 active-28" type="button" role="tab" aria-selected="true" data-purpose-subtab28="list" onclick="switchPurposeSubTab28('list')">목적자금 목록</button>
+<button class="purpose-subtab-28" type="button" role="tab" aria-selected="false" data-purpose-subtab28="travel" onclick="switchPurposeSubTab28('travel')">여행자금</button>
+</div>
 <div class="line-list" id="purposeFundList"></div>
+<div class="travel-fund-panel-28" id="travelFundPanel28" hidden></div>
 </div></div></div>
 </section>
 <section class="panel" id="statistics">
@@ -408,7 +415,7 @@ html,body{margin:0;background:#f7f8fa}
 <div class="purchase-field-installments-4773" id="purchaseInstallmentWrap"><label>할부 개월</label><input id="purchaseInstallments" max="36" min="1" required="" type="number" value="1"/></div><div class="purchase-field-merchant-4773"><label>사용처</label><input id="purchaseMerchant" placeholder="예: 이마트" required=""/></div><div class="purchase-field-amount-4773"><label>총 구매금액</label><input class="money-input" id="purchaseAmount" inputmode="numeric" placeholder="300,000" required="" type="text"/></div>
 <div class="purchase-field-major-4773"><label>지출 대분류</label><select id="purchaseMajor" required=""></select></div><div class="purchase-field-sub-4773"><label>지출 소분류</label><select id="purchaseSub" required=""></select></div>
 <div class="purchase-field-budget-4773" id="purchaseBudgetSourceWrap4773"><label>예산 구분</label><select id="purchaseBudgetSource"><option value="personal">내 생활비</option></select><div class="hint">목적자금을 선택하면 내 월 예산에서 차감되지 않습니다.</div></div><div class="purchase-reimbursement-toggle-367 purchase-field-reimbursement-4773"><label class="purchase-reimbursement-check-367"><input id="purchaseReimbursementEnabled367" type="checkbox"/><span>나중에 돈으로 받을 금액 있음</span></label><div class="hint">내 카드 결제액은 전액 카드값에 남고, 받을 금액은 받을 돈으로 따로 관리됩니다. 카드 할인 등으로 받을 금액이 카드 사용금액보다 커도 입력할 수 있습니다.</div></div><div class="full purchase-reimbursement-fields-367" hidden="" id="purchaseReimbursementFields367"><div class="purchase-reimbursement-grid-367"><div><label>받을 사람·기관</label><input id="purchaseReimbursementPerson367" inputmode="text" lang="ko" placeholder="예: 언니, 회사, 모임"/></div><div><label>받을 금액</label><input class="money-input" id="purchaseReimbursementAmount367" inputmode="numeric" placeholder="50,000" type="text"/></div><div><label>받기로 한 날</label><input id="purchaseReimbursementDueDate367" type="date"/></div><div class="purchase-reimbursement-preview-wrap-367"><label>처리 방식</label><div class="preview purchase-reimbursement-preview-367" id="purchaseReimbursementPreview367">받을 금액을 입력하면 받을 돈에 자동 연결됩니다.</div></div></div></div>
-<div class="full preview" id="installmentPreview" hidden>카드·사용일·금액을 입력하면 자동 청구월을 계산합니다.</div><div class="full purchase-field-memo-4773"><label>메모</label><textarea id="purchaseMemo" placeholder="필요한 내용을 적어주세요."></textarea></div>
+<div class="full preview" id="installmentPreview" hidden>카드·사용일·금액을 입력하면 자동 청구월을 계산합니다.</div><div class="full travel-tag-field-28"><label for="purchaseTravelTag">여행 태그 (선택)</label><input id="purchaseTravelTag" list="travelTagOptions28" autocomplete="off" placeholder="예: 2027 제주 여행"/><div class="hint">여행별 지출을 모아 볼 때만 쓰는 선택 태그예요. 비워 두면 일반 거래와 똑같고 분류·예산·잔액은 바뀌지 않아요.</div></div><div class="full purchase-field-memo-4773"><label>메모</label><textarea id="purchaseMemo" placeholder="필요한 내용을 적어주세요."></textarea></div>
 </div><div class="form-actions"><button class="ghost-btn" onclick="closeDialog('purchaseModal')" type="button">취소</button><button class="primary-btn" type="submit">저장</button></div></form></dialog>
 <dialog id="purposeFundModal"><form class="modal" id="purposeFundForm"><div class="modal-head"><h2 id="purposeFundModalTitle">목적자금 등록</h2><button class="icon-btn" onclick="closeDialog('purposeFundModal')" type="button">×</button></div><input id="purposeFundId" type="hidden"/><div class="form-grid">
 <div><label>목적자금 이름</label><input id="purposeFundName" placeholder="예: 데이트비" required=""/></div><div><label>매월 충전금액</label><input class="money-input" id="purposeFundMonthlyAmount" inputmode="numeric" required="" type="text" value="600,000"/></div>
@@ -422,7 +429,7 @@ html,body{margin:0;background:#f7f8fa}
 <div><label id="sourceAccountLabel">통장</label><select id="cashflowAccount" required=""></select></div><div id="targetAccountWrap" style="display:none"><label>받는 통장</label><select id="cashflowTarget"></select></div><div id="cashflowCounterpartyTypeWrap354" style="display:none"><label>거래 상대</label><select id="cashflowCounterpartyType354"><option value="cash">현금계좌</option><option value="investment">투자</option><option value="temporary">임시계정 (미확인 금액)</option></select></div><div id="cashflowCashAccountWrap354" style="display:none"><label id="cashflowCashAccountLabel354">현금계좌</label><select id="cashflowCashAccount354"></select><div class="hint">통장,카드관리에서 통장 종류를 ‘현금계좌’로 등록한 항목만 표시됩니다.</div></div><div id="cashflowInvestmentTypeWrap354" style="display:none"><label>투자 종류</label><select id="cashflowInvestmentType354"><option value="auction">경매투자</option><option value="stock">주식투자</option><option value="other">기타투자</option></select></div><div id="cashflowInvestmentWrap354" style="display:none"><label>투자 거래처</label><select id="cashflowInvestment354"></select><div class="hint">대출,저축,투자 탭에 등록된 투자처에서 선택합니다.</div></div>
 <div><label>항목</label><input autocapitalize="sentences" autocomplete="off" id="cashflowDescription" inputmode="text" lang="ko" placeholder="예: 급여, 관리비" required="" spellcheck="true" type="text"/></div><div><label id="cashflowAmountLabel354">금액</label><input class="money-input" id="cashflowAmount" inputmode="numeric" min="1" required="" step="1" type="text"/></div><div class="full" id="cashflowInvestmentReturnWrap354" style="display:none"><div class="investment-return-grid-354"><div><label>회수 원금</label><input class="money-input" id="cashflowPrincipalReturn354" inputmode="numeric" type="text" value="0"/><div class="hint">투자원금 중 회수 기준 금액</div></div><div><label>수익</label><input class="money-input" id="cashflowProfit354" inputmode="numeric" type="text" value="0"/><div class="hint">배당·매매차익 등</div></div><div><label>손실</label><input class="money-input" id="cashflowLoss354" inputmode="numeric" type="text" value="0"/><div class="hint">회수 원금에서 차감되는 손실</div></div></div><div class="investment-return-preview-354" id="cashflowInvestmentReturnPreview354">회수 원금 + 수익 − 손실 = 실제 입금액 0원</div></div>
 <div id="cashflowBudgetSourceWrap" style="display:none"><label>예산 구분</label><select id="cashflowBudgetSource"><option value="personal">내 생활비</option></select><div class="hint">목적자금 사용으로 지정하면 내 생활비 예산에서 차감되지 않습니다.</div></div><div id="cashflowMajorWrap"><label>대분류</label><select id="cashflowMajor"></select></div><div id="cashflowSubWrap"><label>소분류</label><select id="cashflowSub"></select><div class="hint" id="loanCategoryHint" style="display:none">대여금 지출은 받을 돈, 차입금 입금은 줄 돈에 자동 등록됩니다. 항목에는 상대방 이름을 적어주세요.</div></div><div id="cashflowLoanWrap4748" style="display:none"><label>대출 선택</label><select id="cashflowLoan4748"><option value="">대출을 선택하세요</option></select><div class="hint" id="cashflowLoanHint4748">선택한 대출의 이자 납부내역으로 연결됩니다.</div></div>
-<div class="full"><label>메모</label><textarea autocapitalize="sentences" autocomplete="off" id="cashflowMemo" inputmode="text" lang="ko" spellcheck="true"></textarea></div>
+<div class="full travel-tag-field-28" id="cashflowTravelTagWrap28"><label for="cashflowTravelTag">여행 태그 (선택)</label><input id="cashflowTravelTag" list="travelTagOptions28" autocomplete="off" placeholder="예: 2027 제주 여행"/><div class="hint">지출 거래에만 적용돼요. 비워 두면 일반 거래와 똑같고 분류·예산·잔액은 바뀌지 않아요.</div></div><div class="full"><label>메모</label><textarea autocapitalize="sentences" autocomplete="off" id="cashflowMemo" inputmode="text" lang="ko" spellcheck="true"></textarea></div>
 </div><div class="form-actions"><button class="ghost-btn" onclick="closeDialog('cashflowModal')" type="button">취소</button><button class="primary-btn" type="submit">저장</button></div></form></dialog>
 <dialog id="recurringModal"><form class="modal" id="recurringForm"><div class="modal-head"><h2 id="recurringModalTitle">고정수입 등록</h2><button aria-label="닫기" class="icon-btn" onclick="closeDialog('recurringModal')" type="button">×</button></div><input id="recurringId" type="hidden"/><div class="form-grid">
 <div><label>구분</label><select id="recurringType"><option value="income">고정수입</option><option value="expense">고정지출</option><option value="savings">고정저축</option></select></div><div><label>매월 반영일</label><input id="recurringDay" max="31" min="1" required="" type="number" value="1"/></div>
@@ -818,7 +825,7 @@ html,body{margin:0;background:#f7f8fa}
   <script src="js/06-investments.js?v=lm2"></script>
   <script src="js/07-filters-loans-reminders.js?v=lm2"></script>
   <script src="js/08-mobile-all-cards.js?v=sde1"></script>
-  <script src="js/09-investment-expense-budget.js?v=sde1"></script>
+  <script src="js/09-investment-expense-budget.js?v=p28"></script>
   <script src="js/10-profit-filter-budget42.js?v=lm2"></script>
   <script src="js/11-recovery-budget-filter.js?v=pr9"></script>
   <script src="js/12-date-sort-filters-reminders.js?v=rj1"></script>
@@ -831,10 +838,12 @@ html,body{margin:0;background:#f7f8fa}
   <script src="js/19-card-cancel-sync.js?v=rj1"></script>
   <script src="js/20-savings-debts-ui.js?v=re2"></script>
   <script src="js/21-privacy-search-settings.js?v=pr9"></script>
-  <script src="js/22-toss-ui.js?v=sde1"></script>
+  <script src="js/22-toss-ui.js?v=p28"></script>
   <script src="js/23-recent-entry-edit.js?v=flk1"></script>
   <script src="js/24-stats-detail-expand.js?v=sde1"></script>
   <script src="js/25-month-year-picker.js?v=mpy1"></script>
   <script src="js/26-recurring-view-jump.js?v=rj1"></script>
+  <script src="js/27-five-tabs-travel-rollover-20270101.js?v=p28"></script>
+<datalist id="travelTagOptions28"></datalist>
 </body>
 </html>
