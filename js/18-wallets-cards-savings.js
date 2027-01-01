@@ -2,7 +2,7 @@
 /* ---- [141] v4751-wallet-giftcard-script ---- */
 /* ===== 47.76차: 현금·상품권 잔액 + 상품권 지출수단 ===== */
 (function(){
-  const VERSION4751='49';
+  const VERSION4751='50';
   const GIFT_CARD_ACCOUNT_ID_4751='__giftcard__';
   const GIFT_CARD_NAME_4751='상품권';
 
@@ -204,7 +204,7 @@
 /* ---- [142] v4754-statement-change-history-script ---- */
 // ===== 47.76차: 카드 명세서 확인 시 건별 스냅샷 저장 + 변경내역 비교 =====
 (function(){
-  const VERSION4754='49';
+  const VERSION4754='50';
   const esc4754=value=>typeof esc==='function'?esc(String(value??'')):String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won4754=value=>typeof won==='function'?won(Number(value||0)):Math.round(Number(value||0)).toLocaleString('ko-KR')+'원';
 
@@ -392,7 +392,7 @@
 /* ---- [143] v4756-auto-funding-date-allocation ---- */
 (()=>{
   'use strict';
-  const VERSION4756='49';
+  const VERSION4756='50';
 
   function completedAutoEvents4756(accountId,month,earliestDate){
     if(!earliestDate)return {contribution:0,rows:[]};
@@ -521,7 +521,7 @@
 
 /* ---- [144] (초기) ---- */
 (()=>{
-  const VERSION4761='49';
+  const VERSION4761='50';
   function visibleDebts4761(){
     const type=document.getElementById('debtTypeFilter')?.value||'';
     const status=document.getElementById('debtStatusFilter')?.value||'';
@@ -562,10 +562,10 @@
   // 버전 표시 통일
   document.addEventListener('DOMContentLoaded',()=>{
     try{
-      document.title='가계부 49차';
+      document.title='가계부 50차';
       document.querySelectorAll('[class*=version], .badge').forEach(el=>{
         const t=(el.textContent||'').trim();
-        if(/^47\.\d+차$/.test(t))el.textContent='49차';
+        if(/^47\.\d+차$/.test(t))el.textContent='50차';
       });
     }catch(_){ }
   });
@@ -575,7 +575,7 @@
 /* ---- [145] v4763-cancel-visual-script ---- */
 (()=>{
   'use strict';
-  const VERSION4763='49';
+  const VERSION4763='50';
   const generatedCancelNote4763=/\s*(?:·\s*)?결제취소\s*[\d,]+원(?:\s*·\s*(?:남은 승인\s*[\d,]+원|전액취소))?/g;
 
   // 취소기록별 환급 방식: 기존 데이터에 방식이 없으면 과거 동작(카드 차감)으로 해석합니다.
@@ -690,7 +690,7 @@
 /* ---- [146] v4767-card-cancel-budget-month-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4767='49';
+  const VERSION4767='50';
 
   function cancelRows4767(purchaseId){
     return (state.cardCancellations4760||[]).filter(row=>row.purchaseId===purchaseId);
@@ -781,14 +781,14 @@
 
 /* ---- [147] v4772-force-version ---- */
 function forceVersion4772(){
-  document.title='가계부 49차';
-  document.querySelectorAll('.version-pill').forEach(el=>{el.textContent='49차'});
+  document.title='가계부 50차';
+  document.querySelectorAll('.version-pill').forEach(el=>{el.textContent='50차'});
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 사용자가 보낸 예시 기준으로 PC·모바일 입력창을 좁고 간결하게 재배치하고, 설명문을 제거해 입력 중 스크롤과 겹침을 줄였습니다.';
-    if(badge)badge.textContent='현재 버전 49차';
+    if(p)p.innerHTML='<b>가계부 50차</b>가 적용되어 있습니다. 사용자가 보낸 예시 기준으로 PC·모바일 입력창을 좁고 간결하게 재배치하고, 설명문을 제거해 입력 중 스크롤과 겹침을 줄였습니다.';
+    if(badge)badge.textContent='현재 버전 50차';
   }
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',forceVersion4772);}else{forceVersion4772();}
@@ -863,13 +863,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* ---- [150] v4774-force-version ---- */
 function forceVersion4774(){
-  document.title='가계부 49차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
+  document.title='가계부 50차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='50차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 모바일 입력칸 겹침을 정리하고 사진 1·2·3 기준으로 직접지출·고정내역·예정소득 입력 UI를 재배치했습니다.';
-    if(b)b.textContent='현재 버전 49차';
+    if(p)p.innerHTML='<b>가계부 50차</b>가 적용되어 있습니다. 모바일 입력칸 겹침을 정리하고 사진 1·2·3 기준으로 직접지출·고정내역·예정소득 입력 UI를 재배치했습니다.';
+    if(b)b.textContent='현재 버전 50차';
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',forceVersion4774);else forceVersion4774();
@@ -952,10 +952,10 @@ renderRecurring=function(){
 };
 
 function forceVersion4776(){
-  document.title='가계부 49차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='49차');
+  document.title='가계부 50차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='50차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
-  if(box){const p=box.querySelector('p'),b=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 49차</b>가 적용되어 있습니다. 고정수입·지출·저축의 종료월이 지나면 목록에서 종료됨으로 구분되고 이후 월에는 자동반영되지 않습니다.';if(b)b.textContent='현재 버전 49차'}
+  if(box){const p=box.querySelector('p'),b=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 50차</b>가 적용되어 있습니다. 고정수입·지출·저축의 종료월이 지나면 목록에서 종료됨으로 구분되고 이후 월에는 자동반영되지 않습니다.';if(b)b.textContent='현재 버전 50차'}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{forceVersion4776();try{renderRecurring()}catch(_){ }});else{forceVersion4776();try{renderRecurring()}catch(_){ }}
 [500,1500,3500].forEach(delay=>setTimeout(()=>{forceVersion4776();try{renderRecurring()}catch(_){ }},delay));
