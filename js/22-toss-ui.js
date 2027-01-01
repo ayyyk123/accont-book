@@ -1271,6 +1271,8 @@
     });
     return rows;
   }
+  // PR #31: 예산 탭 '저축 배정·저축 완료' 3필터 상세가 같은 행 구분(고정/일회성)을 재사용하도록 읽기 전용으로 노출합니다.
+  window.__pr7SavingsBuildRows4855 = buildRows;
 
   function renderSavingsDetail(m) {
     if (typeof window.detailActionRow277 !== 'function' || typeof window.budgetMetrics27 !== 'function') return false;

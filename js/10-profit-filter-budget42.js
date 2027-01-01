@@ -456,9 +456,7 @@ function installBudgetDetailClicks412(){
     element.classList.add('detail-clickable-412');
     element.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();showBudgetUsageDetail412(type)});
   };
-  bind(document.getElementById('budgetPersonalSpent')?.closest('.summary-item'),'personal');
-  bind(document.getElementById('budgetPersonalRemaining')?.closest('.summary-item'),'personal');
-  bind(document.getElementById('budgetPurposeSpent')?.closest('.summary-item'),'purpose');
+  // PR #31: '월 생활비 예산' 6개 행은 js/28이 행별 펼침(필터 포함)으로 담당합니다. (예전 모달 바인딩 제거)
   const chips=document.querySelectorAll('#statBudgetSub .budget-balance-chip');
   if(chips[0])bind(chips[0],'personal');
   if(chips[1])bind(chips[1],'purpose');
