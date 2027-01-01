@@ -569,7 +569,7 @@ renderRecurringMonthlyStatus=function(){
     const amountText=isMonthCanceled?`<span class="recurring-canceled-text">${won(r.amount)}</span>`:won(r.amount);
     const subText=isMonthCanceled?`<span class="recurring-canceled-text">${r.date} · ${esc(r.target)} · ${status}${amountNote}</span>`:`${r.date} · ${esc(r.target)} · ${status}${amountNote}`;
 
-    return `<div class="two-line-row ${isMonthCanceled?'recurring-canceled-row':''}"><div class="row-top"><span>${descText} <span class="badge ${r.type==='income'?'income':r.type==='savings'?'transfer':'expense'}">${r.type==='income'?'수입':r.type==='savings'?'저축':'지출'}</span>${amountBadge}</span><span>${amountText}</span></div><div class="row-sub"><span>${subText}</span><span>${action}</span></div></div>`;
+    return `<div class="two-line-row ${isMonthCanceled?'recurring-canceled-row':''}" data-recurring-status-id27="${esc(r.recurringId||r.id)}"><div class="row-top"><span>${descText} <span class="badge ${r.type==='income'?'income':r.type==='savings'?'transfer':'expense'}">${r.type==='income'?'수입':r.type==='savings'?'저축':'지출'}</span>${amountBadge}</span><span>${amountText}</span></div><div class="row-sub"><span>${subText}</span><span>${action}</span></div></div>`;
   }).join(''):'<div class="empty">이 달의 고정항목이 없습니다.</div>';
 };
 

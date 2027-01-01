@@ -1025,6 +1025,9 @@ function dueFixedRecurring422(){
     rows.push({
       kind:'account',
       id:flow.id,
+      // PR #27: '고정내역 보기'가 그 항목의 해당 달로 이동할 수 있도록 항목 ID·해당 월을 함께 넘깁니다.
+      recurringItemId:flow.recurringItemId,
+      recurringMonth:flow.recurringMonth,
       date,
       type:flow.type,
       description:flow.description||recurringDefinition422(flow.recurringItemId)?.description||'고정항목',
@@ -1042,6 +1045,8 @@ function dueFixedRecurring422(){
     rows.push({
       kind:'card',
       id:purchase.id,
+      recurringItemId:purchase.recurringItemId,
+      recurringMonth:purchase.recurringMonth,
       date,
       type:'expense',
       description:purchase.merchant||recurringDefinition422(purchase.recurringItemId)?.description||'카드 고정지출',
@@ -1114,7 +1119,7 @@ function renderFixedRecurringReminder422(){
       </div>
       <div class="fixed-recurring-actions-422">
         <button type="button" class="small-btn primary" onclick='openFixedRecurringSettlement422(${JSON.stringify(row.kind)},${JSON.stringify(row.id)})'>${actionText}</button>
-        <button type="button" class="small-btn" onclick="switchTab('recurring')">고정내역 보기</button>
+        <button type="button" class="small-btn" data-recurring-jump-item27="${esc(row.recurringItemId||'')}" data-recurring-jump-month27="${esc(row.recurringMonth||String(row.date||'').slice(0,7))}">고정내역 보기</button>
       </div>
     </div>`;
   }).join('');
@@ -1212,6 +1217,8 @@ function completedFixedRecurringToday425(){
     rows.push({
       kind:'card',
       id:purchase.id,
+      recurringItemId:purchase.recurringItemId,
+      recurringMonth:purchase.recurringMonth||month,
       date:purchase.recurringSettledDate||purchase.date||day,
       type:'expense',
       description:purchase.merchant||recurringDefinition422(purchase.recurringItemId)?.description||'카드 고정지출',
@@ -1229,6 +1236,8 @@ function completedFixedRecurringToday425(){
     rows.push({
       kind:'account',
       id:flow.id,
+      recurringItemId:flow.recurringItemId,
+      recurringMonth:flow.recurringMonth||month,
       date:flow.settledDate||flow.date||day,
       type:flow.type,
       description:flow.description||recurringDefinition422(flow.recurringItemId)?.description||'고정항목',
@@ -1262,7 +1271,7 @@ function fixedRecurringPendingRow425(row){
     </div>
     <div class="fixed-recurring-actions-422">
       <button type="button" class="small-btn primary" onclick='openFixedRecurringSettlement422(${JSON.stringify(row.kind)},${JSON.stringify(row.id)})'>${actionText}</button>
-      <button type="button" class="small-btn" onclick="switchTab('recurring')">고정내역 보기</button>
+      <button type="button" class="small-btn" data-recurring-jump-item27="${esc(row.recurringItemId||'')}" data-recurring-jump-month27="${esc(row.recurringMonth||String(row.date||'').slice(0,7))}">고정내역 보기</button>
     </div>
   </div>`;
 }
@@ -1283,7 +1292,7 @@ function fixedRecurringCompletedRow425(row){
       <div class="fixed-recurring-amount-422">${won(row.amount)}</div>
     </div>
     <div class="fixed-recurring-actions-422">
-      <button type="button" class="small-btn" onclick="switchTab('recurring')">고정내역 보기</button>
+      <button type="button" class="small-btn" data-recurring-jump-item27="${esc(row.recurringItemId||'')}" data-recurring-jump-month27="${esc(row.recurringMonth||String(row.date||'').slice(0,7))}">고정내역 보기</button>
     </div>
   </div>`;
 }

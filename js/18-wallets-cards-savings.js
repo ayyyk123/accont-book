@@ -908,7 +908,7 @@ function recurringItemHtml4776(row){
     ? `<button class="small-btn" onclick="event.stopPropagation();editRecurring('${row.id}')">수정</button><button class="small-btn danger" onclick="event.stopPropagation();deleteRecurring('${row.id}')">삭제</button>`
     : `<button class="small-btn ${row.active?'primary':''}" onclick="event.stopPropagation();toggleRecurring('${row.id}')">${row.active?'ON':'OFF'}</button><button class="small-btn" onclick="event.stopPropagation();editRecurring('${row.id}')">수정</button><button class="small-btn danger" onclick="event.stopPropagation();deleteRecurring('${row.id}')">삭제</button>`;
   const clickAttrs=row.type==='savings'?` role="button" tabindex="0" onclick='openSavingsHistory425(${JSON.stringify(row.id)})' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`:'';
-  return `<div class="two-line-row${row.type==='savings'?' savings-row-clickable-425':''}${ended?' recurring-ended-4776':''}"${clickAttrs}>
+  return `<div class="two-line-row${row.type==='savings'?' savings-row-clickable-425':''}${ended?' recurring-ended-4776':''}" data-recurring-item-id27="${esc(row.id)}"${clickAttrs}>
     <div class="row-top"><span>${esc(row.description)} <span class="badge ${badgeClass}">${recurringKindLabel27(row)}</span>${statusBadge}</span><span>${won(row.amount)}</span></div>
     <div class="row-sub"><span>매월 ${row.day}일 · ${esc(recurringTargetText27(row))} · ${esc(cat)} · <span class="recurring-period-4776">${esc(status)}</span>${extra}${row.type==='savings'?' · 내역 보기 ›':''}</span><span class="recurring-row-actions-313">${actions}</span></div>
   </div>`;
