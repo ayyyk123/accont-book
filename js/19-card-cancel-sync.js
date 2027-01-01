@@ -4699,6 +4699,8 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       if(processedDate!==day)return;
       rows.push({
         kind:'card',id:purchase.id,
+        recurringItemId:purchase.recurringItemId,
+        recurringMonth:purchase.recurringMonth||String(purchase.recurringSettledDate||purchase.date||day).slice(0,7),
         date:purchase.recurringSettledDate||purchase.date||day,
         type:'expense',
         description:purchase.merchant||recurringDefinition422(purchase.recurringItemId)?.description||'카드 고정지출',
@@ -4714,6 +4716,8 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       if(processedDate!==day)return;
       rows.push({
         kind:'account',id:flow.id,
+        recurringItemId:flow.recurringItemId,
+        recurringMonth:flow.recurringMonth||String(flow.settledDate||flow.date||day).slice(0,7),
         date:flow.settledDate||flow.date||day,
         type:flow.type,
         description:flow.description||recurringDefinition422(flow.recurringItemId)?.description||'고정항목',
@@ -6032,7 +6036,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
         <div class="transfer-reminder-amount-365">${won(row.amount)}</div>
       </div>
       <div class="transfer-reminder-actions-365">
-        <button type="button" class="small-btn transfer-reminder-view-365" data-view-fixed-saving4738="${esc(row.recurringItemId)}">고정내역 보기</button>
+        <button type="button" class="small-btn transfer-reminder-view-365" data-view-fixed-saving4738="${esc(row.recurringItemId)}" data-saving-month4738="${esc(row.recurringMonth)}">고정내역 보기</button>
         <button type="button" class="small-btn transfer-reminder-complete-365" data-complete-fixed-saving4738="${esc(row.recurringItemId)}" data-saving-month4738="${esc(row.recurringMonth)}">이체 완료</button>
       </div>
     </div>`;
@@ -6058,7 +6062,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       </div>
       <div class="transfer-reminder-actions-365">
         <span class="transfer-reminder-completed-status-366">✓ 완료됨</span>
-        <button type="button" class="small-btn transfer-reminder-view-365" data-view-fixed-saving4738="${esc(row.recurringItemId)}">고정내역 보기</button>
+        <button type="button" class="small-btn transfer-reminder-view-365" data-view-fixed-saving4738="${esc(row.recurringItemId)}" data-saving-month4738="${esc(row.recurringMonth)}">고정내역 보기</button>
       </div>
     </div>`;
   }
@@ -6153,6 +6157,12 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
       event.preventDefault();
       event.stopPropagation();
       const id=view.dataset.viewFixedSaving4738||'';
+      const month=view.dataset.savingMonth4738||'';
+      // PR #27: 탭만 바꾸지 않고 그 저축의 해당 달 고정내역으로 이동한 뒤 저축내역을 엽니다.
+      if(typeof goRecurringMonth27==='function'){
+        goRecurringMonth27(id,month,{savingsHistory:true});
+        return;
+      }
       try{switchTab('recurring')}catch(_){ }
       requestAnimationFrame(()=>{
         try{if(typeof openSavingsHistory425==='function')openSavingsHistory425(id)}catch(_){ }

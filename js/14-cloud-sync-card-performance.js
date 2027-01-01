@@ -44,7 +44,7 @@ fixedRecurringCompletedRow425=function(row){
     </div>
     <div class="fixed-recurring-actions-422">
       <button type="button" class="small-btn" onclick='undoFixedRecurringCompleted456(${JSON.stringify(row.kind)},${JSON.stringify(row.id)})'>완료 취소</button>
-      <button type="button" class="small-btn" onclick="switchTab('recurring')">고정내역 보기</button>
+      <button type="button" class="small-btn" data-recurring-jump-item27="${esc(row.recurringItemId||'')}" data-recurring-jump-month27="${esc(row.recurringMonth||String(row.date||'').slice(0,7))}">고정내역 보기</button>
     </div>
   </div>`;
 };
