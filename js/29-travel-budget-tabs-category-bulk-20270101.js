@@ -14,6 +14,8 @@
        · 분류 삭제 시 연결 거래 N>0건이면 같은 체크박스 목록 팝업 → [취소] / [기존 거래 유지하고 분류만 삭제] /
          [선택한 M건 새 분류로 바꾸고 삭제]
    - 기존 계산식·Firebase 경로·저장 키·기존 여행 목적자금 정산은 건드리지 않습니다. travelMeta 는 값이 없으면 기존과 100% 동일합니다.
+   (D) 51차 PR #33 — 분류 삭제 시 연결 거래가 0건이면 깔끔한 확인창 한 번만: "'여가' 대분류에 연결된 거래가 0건이에요. 바로 삭제할까요?"
+       (문구만 변경, 삭제 동작은 기존 deleteMajorCategory/deleteSubCategory 와 동일)
 */
 (function () {
   'use strict';
@@ -1304,28 +1306,52 @@
     if (typeof window.saveState === 'function') window.saveState();
   }
 
-  /* 기존 삭제 함수 래핑: 연결 거래가 있으면 체크박스 목록 팝업으로 */
+  /* 기존 삭제 함수 래핑: 연결 거래가 있으면 체크박스 목록 팝업으로, 0건이면 확인창 한 번만 */
+  /* 51차(PR #33): 0건일 때 예전 문구("과거 기록은 그대로 유지됩니다") 대신 깔끔한 확인창을 띄웁니다.
+     · 대분류: '여가' 대분류에 연결된 거래가 0건이에요. 바로 삭제할까요?
+     · 소분류: '여가 › 선물' 소분류에 연결된 거래가 0건이에요. 바로 삭제할까요? */
+  function zeroRowsDeleteMessage32(kind, major, sub) {
+    var name = catPath32(major, sub);
+    var what = kind === 'major' ? '대분류' : '소분류';
+    return "'" + name + "' " + what + '에 연결된 거래가 0건이에요. 바로 삭제할까요?';
+  }
+  /* 기존 삭제 함수(js/01-core.js)는 자기 confirm 이 true 일 때만 지우므로,
+     확인을 이미 받은 뒤에는 기존 함수를 부르는 동안에만 confirm 이 true 를 돌려주게 해서
+     confirm 이 두 번 뜨지 않고 실제 삭제 동작(분류 필터 + saveState)은 기존과 100% 같게 합니다. */
+  function deleteZeroRows32(prevFn, kind, major, sub, args) {
+    var ok = false;
+    try { ok = window.confirm(zeroRowsDeleteMessage32(kind, major, sub)); } catch (e) { ok = false; }
+    if (!ok) return;
+    var prevConfirm = window.confirm;
+    window.confirm = function () { return true; };
+    try { return prevFn.apply(window, args); }
+    finally { window.confirm = prevConfirm; }
+  }
   var deleteMajorBefore32 = window.deleteMajorCategory;
   window.deleteMajorCategory = function (id) {
+    var major = null, rows = null;
     try {
-      var major = majorById32(id);
-      if (major) {
-        var rows = categoryRows32(major.type === 'income' ? 'income' : 'expense', id, '');
-        if (rows.length) { openCategoryDelete32('major', id, ''); return; }
-      }
-    } catch (e) { console.warn('PR32 분류 삭제 확인 실패', e); }
+      major = majorById32(id);
+      if (major) rows = categoryRows32(major.type === 'income' ? 'income' : 'expense', id, '');
+    } catch (e) { console.warn('PR32 분류 삭제 확인 실패', e); major = null; rows = null; }
+    if (major && rows) {
+      if (rows.length) { openCategoryDelete32('major', id, ''); return; }
+      if (typeof deleteMajorBefore32 === 'function') { deleteZeroRows32(deleteMajorBefore32, 'major', major, null, [id]); return; }
+    }
     if (typeof deleteMajorBefore32 === 'function') return deleteMajorBefore32.apply(this, arguments);
   };
   var deleteSubBefore32 = window.deleteSubCategory;
   window.deleteSubCategory = function (majorId, subId) {
+    var major = null, sub = null, rows = null;
     try {
-      var major = majorById32(majorId);
-      var sub = subById32(major, subId);
-      if (major && sub) {
-        var rows = categoryRows32(major.type === 'income' ? 'income' : 'expense', majorId, subId);
-        if (rows.length) { openCategoryDelete32('sub', majorId, subId); return; }
-      }
-    } catch (e) { console.warn('PR32 분류 삭제 확인 실패', e); }
+      major = majorById32(majorId);
+      sub = subById32(major, subId);
+      if (major && sub) rows = categoryRows32(major.type === 'income' ? 'income' : 'expense', majorId, subId);
+    } catch (e) { console.warn('PR32 분류 삭제 확인 실패', e); major = null; sub = null; rows = null; }
+    if (major && sub && rows) {
+      if (rows.length) { openCategoryDelete32('sub', majorId, subId); return; }
+      if (typeof deleteSubBefore32 === 'function') { deleteZeroRows32(deleteSubBefore32, 'sub', major, sub, [majorId, subId]); return; }
+    }
     if (typeof deleteSubBefore32 === 'function') return deleteSubBefore32.apply(this, arguments);
   };
 
