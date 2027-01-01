@@ -1,4 +1,4 @@
-/* 50차(boot2): 잠금 확인·서버 최신자료 확인 오버레이가 떠 있는 동안에는 화면 그리기를 보류한다.
+/* 51차(boot2): 잠금 확인·서버 최신자료 확인 오버레이가 떠 있는 동안에는 화면 그리기를 보류한다.
    - 47.83의 bootRenderers484와 같은 방식(오버레이가 보이는 동안 렌더 생략 → 서버 확인 후 safeFinalRender407이 전체를 한 번에 그림)을
      파싱 중 top-level renderAll() 호출과 직접 호출되는 render* 함수까지 넓힌 것.
    - 계산식·state 변경(ensure·repair·migrate·saveState·syncRecurringCashflows)·이벤트 로직은 건드리지 않는다.

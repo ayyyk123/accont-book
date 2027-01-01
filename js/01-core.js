@@ -568,7 +568,7 @@ function normalizeState(raw){
   cashflows.forEach(f=>{if(f.recurringItemId&&f.settled===undefined)f.settled=false});
   const loans=(Array.isArray(raw?.loans)?raw.loans:[]).map(l=>({id:l.id||uid('loan'),name:l.name||'대출',loanType:l.loanType||'general',bank:l.bank||'',balance:Number(l.balance||0),interestAmount:Number(l.interestAmount||0),interestDay:Number(l.interestDay||1),interestStartMonth:l.interestStartMonth||l.startDate?.slice(0,7)||'',interestAccountId:l.interestAccountId||'',startDate:l.startDate||'',memo:l.memo||'',active:l.active!==false,recurringItemId:l.recurringItemId||'',autoClosedByRepayment4717:l.autoClosedByRepayment4717===true,activeBeforeAutoClose4717:l.activeBeforeAutoClose4717!==false}));
   const purposeFundingStatus=raw?.purposeFundingStatus&&typeof raw.purposeFundingStatus==='object'?{...raw.purposeFundingStatus}:{};
-  // 50차(landmine): sanitizeState27이 version=13을 쓰므로 정규화 결과도 항상 13으로 맞춥니다.
+  // 51차(landmine): sanitizeState27이 version=13을 쓰므로 정규화 결과도 항상 13으로 맞춥니다.
   // 12로 돌려놓으면 statesEqual411(state, normalizeState(state))가 늘 false가 되어 저장 반영(에코)마다 전체 재렌더가 한 번씩 더 돌았습니다.
   return {...(raw&&typeof raw==='object'?raw:{}),version:13,categories,accounts,cards,purchases,cashflows,recurringItems,recurringSkips,monthlyBudgets,debts,purposeFunds,loans,purposeFundingStatus,
     favorites:Array.isArray(raw?.favorites)?raw.favorites:[],
@@ -605,7 +605,7 @@ function openDialog(id){const d=document.getElementById(id);if(!d)return;try{if(
 function closeDialog(id){const d=document.getElementById(id);if(!d)return;try{if(d.open&&typeof d.close==='function')d.close();else{d.removeAttribute('open');d.style.display='none'}}catch(err){d.removeAttribute('open');d.style.display='none'}}
 function setupDialogBehavior(){
   document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});
-  // 50차(landmine): 페이지 로드 뒤에 동적으로 만들어진 모달(카드취소·회수불가·여행정산 등)에도
+  // 51차(landmine): 페이지 로드 뒤에 동적으로 만들어진 모달(카드취소·회수불가·여행정산 등)에도
   // 바깥(배경)을 눌러 닫는 기존 동작이 똑같이 적용되도록 문서 전체에서 한 번만 위임합니다.
   if(!setupDialogBehavior.delegated){
     setupDialogBehavior.delegated=true;
@@ -1158,7 +1158,7 @@ window.addEventListener('load',async()=>{
   const splash=document.getElementById('appSplash');
   setTimeout(()=>splash?.classList.add('hidden'),1000);
   if('serviceWorker' in navigator){
-    try{const reg=await navigator.serviceWorker.register('./sw.js?v=50',{updateViaCache:'none'});await reg.update()}catch(err){console.warn('서비스워커 등록 실패',err)}
+    try{const reg=await navigator.serviceWorker.register('./sw.js?v=51',{updateViaCache:'none'});await reg.update()}catch(err){console.warn('서비스워커 등록 실패',err)}
   }
 });
 
