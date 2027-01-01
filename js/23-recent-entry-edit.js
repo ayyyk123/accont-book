@@ -44,7 +44,7 @@
   };
 
   // 클라우드 공유(같은 lastUserActivity473 필드)에도 target을 함께 담습니다.
-  // 49차(PR #25): 예전에는 입력 직후 상태 저장(transaction)과 별개로 이 활동만 따로 ref.set을 보냈습니다.
+  // 50차(PR #25): 예전에는 입력 직후 상태 저장(transaction)과 별개로 이 활동만 따로 ref.set을 보냈습니다.
   // 그 쓰기가 transaction 도중에 도착하면 Firestore가 transaction을 다시 시도하게 되어 저장이 몇 초씩 걸리고
   // 상단이 '확인 전'에 오래 머물렀습니다. 상태 저장은 이미 lastUserActivity473를 함께 싣기(js/19) 때문에,
   // 먼저 저장이 끝나기를 기다렸다가 이미 실렸으면 보내지 않고, 빠진 경우에만 따로 보냅니다.
@@ -278,7 +278,7 @@
       ?(dateDiff?`거래일 ${rowDateShort} (입력일과 다름)`:`거래일 ${rowDateShort}`)
       :'';
     const tabText=TAB_LABEL[target.kind]?`${TAB_LABEL[target.kind]} 탭`:'';
-    // 49차(PR #25): 같은 줄이면 이미 만든 DOM을 그대로 둡니다(상태 함수가 여러 번 불려도 다시 만들지 않음).
+    // 50차(PR #25): 같은 줄이면 이미 만든 DOM을 그대로 둡니다(상태 함수가 여러 번 불려도 다시 만들지 않음).
     const structKey=[target.kind,target.id,target.date,target.action,dateText,tabText].join('|');
     const existingOrig=el.querySelector('.recent-entry-orig-4901');
     const existingGroup=el.querySelector('.recent-entry-edit-group-4901');
@@ -340,7 +340,7 @@
     const result=renderStatusBefore4901.apply(this,arguments);
     try{
       const el=document.getElementById('cloudActivity461');
-      // 49차(PR #25): 원래 표시 함수(js/19)가 방금 계산한 자막 문구를 그대로 받아 씁니다.
+      // 50차(PR #25): 원래 표시 함수(js/19)가 방금 계산한 자막 문구를 그대로 받아 씁니다.
       const reported=window.__cloudStatusText461;
       if(reported&&typeof reported.activityText==='string'&&reported.activityText)lastBaseText4901=reported.activityText;
       else if(el&&!el.querySelector('.recent-entry-edit-4901'))lastBaseText4901=String(el.textContent||'');
