@@ -5853,6 +5853,7 @@ function budgetAllocationRowHtml403(
         data-budget-amount403
         value="${amount?Number(amount).toLocaleString('ko-KR'):''}"
         placeholder="이월 금액">
+      <div class="budget-allocation-preview-403" data-budget-preview403 aria-live="polite"></div>
       <button type="button" class="small-btn danger"
         onclick="removeBudgetAllocationRow403(this)">삭제</button>
     </div>`;
@@ -5907,6 +5908,45 @@ function readBudgetAllocations403(containerId,sourceMonth,ending){
     .filter(row=>row.targetMonth&&row.amount!==0);
 }
 
+// 49차 PR #28(C): 이월 월별 배분 입력값이 대상 달 예산을 얼마로 바꾸는지 실시간 미리보기(표시 전용 · 계산/저장 변경 없음)
+function updateBudgetAllocationPreview403(container,sourceMonth,snapshot){
+  if(!container||!snapshot)return;
+  const sign=Number(snapshot.ending||0)<0?-1:1;
+  const savedByTarget={};
+  (typeof decisionAllocations403==='function'?decisionAllocations403(sourceMonth):[])
+    .forEach(row=>{
+      if(!row||!row.targetMonth)return;
+      savedByTarget[row.targetMonth]=Number(savedByTarget[row.targetMonth]||0)+Number(row.amount||0);
+    });
+  const rows=[...container.querySelectorAll('[data-budget-allocation-row403]')];
+  const inputByTarget={};
+  rows.forEach(row=>{
+    const target=row.querySelector('[data-budget-target403]')?.value||'';
+    if(!target)return;
+    const amount=Math.abs(parseMoney(row.querySelector('[data-budget-amount403]')?.value||0));
+    inputByTarget[target]=Number(inputByTarget[target]||0)+amount*sign;
+  });
+  rows.forEach(row=>{
+    const slot=row.querySelector('[data-budget-preview403]');
+    if(!slot)return;
+    const target=row.querySelector('[data-budget-target403]')?.value||'';
+    if(!target){slot.innerHTML='';slot.removeAttribute('data-sign403');return;}
+    const metrics=typeof budgetMetrics27==='function'?budgetMetrics27(target):null;
+    if(!metrics){slot.innerHTML='';return;}
+    const current=Number(metrics.budgetBase||0);
+    const before=current-Number(savedByTarget[target]||0);
+    const after=before+Number(inputByTarget[target]||0);
+    const delta=after-before;
+    const cls=delta>0?'positive':(delta<0?'negative':'');
+    if(slot.dataset.sign403!==cls)slot.dataset.sign403=cls;
+    const label=`${target.slice(0,4)}년 ${Number(target.slice(5,7))}월 예산`;
+    const deltaText=delta!==0
+      ?`<span class="budget-allocation-preview-delta-403 ${cls}">(${delta>0?'+':'-'}${won(Math.abs(delta))})</span>`
+      :'';
+    slot.innerHTML=`<span class="budget-allocation-preview-label-403">${label}</span> <b class="budget-allocation-preview-before-403">${signedBudgetWon402(before)}</b> <span class="budget-allocation-preview-arrow-403" aria-hidden="true">→</span> <b class="budget-allocation-preview-after-403 ${cls}">${signedBudgetWon402(after)}</b> ${deltaText}`;
+  });
+}
+
 function updateBudgetAllocationSummary403(containerId,sourceMonth){
   const container=document.getElementById(containerId);
   const summary=document.getElementById(`${containerId}Summary`);
@@ -5939,6 +5979,12 @@ function updateBudgetAllocationSummary403(containerId,sourceMonth){
       ?'<span class="budget-overallocated-403">처리할 금액보다 많이 입력했습니다.</span>'
       :''
     }`;
+
+  try{
+    updateBudgetAllocationPreview403(container,sourceMonth,snapshot);
+  }catch(error){
+    console.warn('이월 예산 미리보기 계산 실패',error);
+  }
 }
 
 function installBudgetAllocationListeners403(containerId,sourceMonth){

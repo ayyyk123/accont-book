@@ -181,7 +181,10 @@
 
 /* ---- [226] toss-ui-shell-4852 ---- */
 /* ==========================================================================
-   49차 토스풍 모바일 5탭 쉘 (네비게이션 래퍼 전용)
+   49차 토스풍 5탭 쉘 (네비게이션 래퍼 전용) — PR #28
+   - 더보기 없이 홈 · 내역 · 자산 · 통계 · 설정 5탭 고정
+   - 예산은 자산 > 예산으로, 검색·자산비서는 통계 > 검색,자산비서로,
+     백업·설정은 설정 탭으로 이동합니다.
    - 모든 이동은 기존 11개 탭 버튼의 .click() 을 그대로 호출해서 처리합니다.
    - 계산 / 저장 / Firebase / 기존 탭 로직은 전혀 건드리지 않습니다.
    - 새 요소에는 data-tab 을 붙이지 않아 기존 탭 전환 코드와 섞이지 않습니다.
@@ -193,11 +196,11 @@
 
   var HOME_TAB = 'purchases';
   var GROUPS = {
-    history: { title: '내역', tabs: ['recurring', 'payments', 'debts'] },
-    assets:  { title: '자산', tabs: ['accounts', 'loans', 'investments'] },
-    stats:   { title: '통계', tabs: ['statistics', 'budget'] }
+    history:  { title: '내역', tabs: ['recurring', 'payments', 'debts'] },
+    assets:   { title: '자산', tabs: ['accounts', 'loans', 'investments', 'budget'] },
+    stats:    { title: '통계', tabs: ['statistics', 'smart'] },
+    settings: { title: '설정', tabs: ['settings'] }
   };
-  var MORE_TABS = ['smart', 'settings'];
 
   var GROUP_OF = {};
   Object.keys(GROUPS).forEach(function (k) {
@@ -253,7 +256,7 @@
 
   /* ---------- 그룹별 마지막으로 본 탭 기억 (UI 전용 별도 키) ---------- */
   var LAST_KEY = 'toss-ui-4852-last-tab';
-  var lastInGroup = { history: null, assets: null, stats: null };
+  var lastInGroup = { history: null, assets: null, stats: null, settings: null };
   try {
     var saved = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
     if (saved && typeof saved === 'object') {
@@ -272,6 +275,7 @@
   subgWrap.id = 'tossSubgWrap4852';
   var subgHtml = '';
   Object.keys(GROUPS).forEach(function (g) {
+    if (GROUPS[g].tabs.length <= 1) return; /* 탭이 하나뿐인 설정 그룹은 하위 탭 줄이 필요 없습니다 */
     subgHtml += '<div class="toss-subg-4852" data-toss-subg4852="' + g + '" aria-label="' + GROUPS[g].title + ' 하위 메뉴">' +
       '<div class="toss-subg-track-4852" role="tablist">';
     GROUPS[g].tabs.forEach(function (t) {
@@ -287,7 +291,7 @@
     });
   }
 
-  /* 하단 5탭 바 */
+  /* 하단 5탭 바 — 홈 · 내역 · 자산 · 통계 · 설정 (더보기 없음) */
   var tabbar = document.createElement('nav');
   tabbar.className = 'toss-tabbar-4852';
   tabbar.id = 'tossTabbar4852';
@@ -298,7 +302,7 @@
       '<button type="button" class="toss-tab-4852" data-toss-nav4852="history" aria-selected="false">' + svg('history') + '<span>내역</span></button>' +
       '<button type="button" class="toss-tab-4852" data-toss-nav4852="assets" aria-selected="false">' + svg('wallet') + '<span>자산</span></button>' +
       '<button type="button" class="toss-tab-4852" data-toss-nav4852="stats" aria-selected="false">' + svg('chart') + '<span>통계</span></button>' +
-      '<button type="button" class="toss-tab-4852" data-toss-nav4852="more" aria-selected="false">' + svg('more') + '<span>더보기</span></button>' +
+      '<button type="button" class="toss-tab-4852" data-toss-nav4852="settings" aria-selected="false">' + svg('settings') + '<span>설정</span></button>' +
     '</div>';
 
   /* 우하단 플로팅 + 버튼 */
@@ -309,41 +313,6 @@
   fab.setAttribute('aria-label', '거래 등록');
   fab.setAttribute('title', '거래 등록');
   fab.innerHTML = svg('plus');
-
-  /* 더보기 바텀시트 */
-  var backdrop = document.createElement('div');
-  backdrop.className = 'toss-sheet-backdrop-4852';
-  backdrop.id = 'tossSheetBackdrop4852';
-  backdrop.setAttribute('aria-hidden', 'true');
-
-  var sheet = document.createElement('section');
-  sheet.className = 'toss-sheet-4852';
-  sheet.id = 'tossSheet4852';
-  sheet.setAttribute('role', 'dialog');
-  sheet.setAttribute('aria-modal', 'true');
-  sheet.setAttribute('aria-labelledby', 'tossSheetTitle4852');
-  sheet.setAttribute('aria-hidden', 'true');
-
-  var SHEET_GROUPS = [
-    { title: '기타', tabs: MORE_TABS }
-  ];
-  var sheetBodyHtml = '';
-  SHEET_GROUPS.forEach(function (grp) {
-    sheetBodyHtml += '<div class="toss-sheet-group-4852"><h3 class="toss-sheet-group-title-4852">' + escapeHtml(grp.title) + '</h3>' +
-      '<div class="toss-sheet-grid-4852">';
-    grp.tabs.forEach(function (t) {
-      sheetBodyHtml += '<button type="button" class="toss-sheet-item-4852" data-toss-sheetgoto4852="' + t + '">' +
-        '<span class="toss-sheet-ic-4852">' + svg(t) + '</span>' +
-        '<span class="toss-sheet-label-4852">' + escapeHtml(tabLabel(t)) + '</span>' +
-        '<span class="toss-sheet-chev-4852" aria-hidden="true">›</span></button>';
-    });
-    sheetBodyHtml += '</div></div>';
-  });
-  sheet.innerHTML =
-    '<div class="toss-sheet-grab-4852" aria-hidden="true"></div>' +
-    '<div class="toss-sheet-head-4852"><h2 id="tossSheetTitle4852">더보기</h2>' +
-    '<button type="button" class="toss-sheet-close-4852" id="tossSheetClose4852" aria-label="닫기">×</button></div>' +
-    '<div class="toss-sheet-body-4852">' + sheetBodyHtml + '</div>';
 
   function mount() {
     var anchor = document.getElementById('activeViewBar');
@@ -357,26 +326,24 @@
     if (appHost && appHost.firstChild) appHost.insertBefore(tabbar, appHost.firstChild);
     else document.body.appendChild(tabbar);
     document.body.appendChild(fab);
-    document.body.appendChild(backdrop);
-    document.body.appendChild(sheet);
   }
 
   /* ---------- 활성 상태 동기화 ---------- */
   var navBtns = Array.prototype.slice.call(tabbar.querySelectorAll('[data-toss-nav4852]'));
   var subgEls = Array.prototype.slice.call(subgWrap.querySelectorAll('[data-toss-subg4852]'));
-  var sheetItems = Array.prototype.slice.call(sheet.querySelectorAll('[data-toss-sheetgoto4852]'));
 
   function syncActive() {
     var id = currentTab();
     var g = GROUP_OF[id] || null;
+    var multi = !!g && GROUPS[g].tabs.length > 1;
     if (g && lastInGroup[g] !== id) { lastInGroup[g] = id; rememberLast(); }
-    var sel = (id === HOME_TAB) ? 'home' : (g || 'more');
+    var sel = (id === HOME_TAB) ? 'home' : (g || 'home');
     navBtns.forEach(function (b) {
       var on = b.getAttribute('data-toss-nav4852') === sel;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     subgEls.forEach(function (el) {
-      var on = !!g && el.getAttribute('data-toss-subg4852') === g;
+      var on = multi && el.getAttribute('data-toss-subg4852') === g;
       el.classList.toggle('on-4852', on);
       if (on) {
         Array.prototype.slice.call(el.querySelectorAll('[data-toss-goto4852]')).forEach(function (b) {
@@ -384,47 +351,9 @@
         });
       }
     });
-    sheetItems.forEach(function (b) {
-      b.classList.toggle('current-4852', b.getAttribute('data-toss-sheetgoto4852') === id);
-    });
     /* PR #5: 하위 탭이 있는 화면인지 표시(모바일 하단 고정 하위 탭 바 표시·본문 여백용) */
-    subgWrap.classList.toggle('has-on-4852', !!g);
-    if (document.body) document.body.classList.toggle('toss-has-subg-4852', !!g);
-  }
-
-  /* ---------- 더보기 시트 열기/닫기 ---------- */
-  var sheetOpen = false;
-  var sheetCloseBtn = sheet.querySelector('#tossSheetClose4852');
-  var lastFocus = null;
-
-  function openSheet() {
-    if (sheetOpen) return;
-    sheetOpen = true;
-    lastFocus = document.activeElement;
-    syncActive();
-    navBtns.forEach(function (b) {
-      if (b.getAttribute('data-toss-nav4852') === 'more') b.setAttribute('aria-selected', 'true');
-    });
-    backdrop.classList.add('open-4852');
-    sheet.classList.add('open-4852');
-    backdrop.setAttribute('aria-hidden', 'false');
-    sheet.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('toss-sheet-open-4852');
-    if (sheetCloseBtn) { try { sheetCloseBtn.focus({ preventScroll: true }); } catch (e) { sheetCloseBtn.focus(); } }
-  }
-  function closeSheet(refocus) {
-    if (!sheetOpen) return;
-    sheetOpen = false;
-    backdrop.classList.remove('open-4852');
-    sheet.classList.remove('open-4852');
-    backdrop.setAttribute('aria-hidden', 'true');
-    sheet.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('toss-sheet-open-4852');
-    syncActive();
-    if (refocus) {
-      var moreBtn = tabbar.querySelector('[data-toss-nav4852="more"]');
-      if (moreBtn) { try { moreBtn.focus({ preventScroll: true }); } catch (e) {} }
-    }
+    subgWrap.classList.toggle('has-on-4852', multi);
+    if (document.body) document.body.classList.toggle('toss-has-subg-4852', multi);
   }
 
   /* ---------- 이벤트 ---------- */
@@ -432,7 +361,6 @@
     var btn = ev.target.closest ? ev.target.closest('[data-toss-nav4852]') : null;
     if (!btn) return;
     var key = btn.getAttribute('data-toss-nav4852');
-    if (key === 'more') { openSheet(); return; }
     if (key === 'home') {
       clickRealTab(HOME_TAB);
       syncActive();
@@ -446,7 +374,7 @@
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
       return;
     }
-    var target = lastInGroup[key] && grp.tabs.indexOf(lastInGroup[key]) >= 0 ? lastInGroup[key] : grp.tabs[0];
+    var target = (grp.tabs.length === 1) ? grp.tabs[0] : (lastInGroup[key] && grp.tabs.indexOf(lastInGroup[key]) >= 0 ? lastInGroup[key] : grp.tabs[0]);
     clickRealTab(target);
     syncActive();
   });
@@ -457,21 +385,6 @@
     var id = btn.getAttribute('data-toss-goto4852');
     clickRealTab(id);
     syncActive();
-  });
-
-  sheet.addEventListener('click', function (ev) {
-    if (ev.target.closest && ev.target.closest('#tossSheetClose4852')) { closeSheet(true); return; }
-    var item = ev.target.closest ? ev.target.closest('[data-toss-sheetgoto4852]') : null;
-    if (item) {
-      var id = item.getAttribute('data-toss-sheetgoto4852');
-      closeSheet(false);
-      clickRealTab(id);
-      syncActive();
-    }
-  });
-  backdrop.addEventListener('click', function () { closeSheet(true); });
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && sheetOpen) { closeSheet(true); }
   });
 
   /* + 버튼: 기존 "거래등록" 버튼의 .click() 을 그대로 호출 */
