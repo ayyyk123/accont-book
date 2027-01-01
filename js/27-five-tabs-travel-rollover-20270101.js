@@ -1,8 +1,11 @@
-/*! 가계부 스크립트: 27-five-tabs-travel-rollover-20270101 — PR #28
+/*! 가계부 스크립트: 27-five-tabs-travel-rollover-20270101 — PR #28 · PR #30
    (A) 옛 탭 ID 호환 라우팅(더보기 제거 5탭 구조)
    (B) 여행 태그(선택 메타 필드 travelTag) + 자산 > 예산 > 목적자금 > 여행자금 모아보기
+   (C) PR #30: 여행 묶음 카드의 [이름 변경] — 그 태그가 붙은 모든 거래의 travelTag 문자열만 일괄 치환·합치기
+   (D) PR #30: 목적자금 카드의 [여행 태그 달기] — 그 목적자금으로 쓴 거래에 travelTag 일괄 부여
+   (E) PR #30: 여행 목적자금 카드는 '목적자금 목록'이 아니라 '여행자금' 탭에만 보이게(화면 위치만 분리)
    - 계산식·잔액·예산·카드값·목적자금(받을 돈/남은 금액 내 생활비 부담 budgetWriteoffAmount478)·
-     Firebase 경로·저장 키는 1원도 변경하지 않습니다.
+     정산·금전거래 연동·Firebase 경로·저장 키는 1원도 변경하지 않습니다.
    - travelTag 는 거래(purchases/cashflows)에만 붙는 선택 문자열이며 비어 있으면 기존과 100% 동일합니다.
 */
 (function () {
@@ -294,6 +297,226 @@
     return lines.join('');
   }
 
+  /* ========================================================================
+     (C) PR #30 — 여행 묶음 [이름 변경]: 그 태그가 붙은 모든 거래의 travelTag 문자열만 일괄 치환
+     금액·분류·예산·잔액·목적자금 연결은 건드리지 않습니다.
+     ======================================================================== */
+  function renameTravelTag28(oldTag) {
+    var oldName = String(oldTag == null ? '' : oldTag).trim();
+    if (!oldName) return 0;
+    var count = 0;
+    var existing = {};
+    travelRows28().forEach(function (r) {
+      existing[r.tag] = true;
+      if (r.tag === oldName) count += 1;
+    });
+    if (!count) return 0;
+    var input = window.prompt('새 여행 태그 이름을 입력해 주세요. 이미 있는 이름을 적으면 하나로 합쳐집니다.', oldName);
+    if (input === null) return 0;
+    var newName = String(input).trim();
+    if (!newName) { window.alert('새 이름이 비어 있어 바꾸지 않았어요.'); return 0; }
+    if (newName === oldName) return 0;
+    if (existing[newName]) {
+      if (!window.confirm('기존 \'' + newName + '\' 묶음과 하나로 합칠까요? (총 ' + count + '건 변경)')) return 0;
+    }
+    var changed = 0;
+    (state.purchases || []).forEach(function (p) {
+      if (p && tagOf28(p) === oldName) { p.travelTag = newName; changed += 1; }
+    });
+    (state.cashflows || []).forEach(function (f) {
+      if (f && f.type === 'expense' && tagOf28(f) === oldName) { f.travelTag = newName; changed += 1; }
+    });
+    try { refreshTravelTagOptions28(); } catch (e) {}
+    try { renderTravelFundPanel28(); } catch (e) {}
+    try { saveState(); } catch (e) {}
+    return changed;
+  }
+  window.renameTravelTag28 = renameTravelTag28;
+
+  /* ========================================================================
+     (D) PR #30 — 목적자금 카드 [여행 태그 달기]: budgetSource 가 그 목적자금인 거래에 travelTag 일괄 부여
+     대분류/소분류·budgetSource·지원금·받을 돈·내 부담금·금전거래 연동은 건드리지 않습니다.
+     ======================================================================== */
+  function purposeFundTravelRows28(fundId) {
+    var out = [];
+    if (!fundId) return out;
+    (state.purchases || []).forEach(function (p) {
+      if (p && (p.budgetSource || 'personal') === fundId) out.push(p);
+    });
+    (state.cashflows || []).forEach(function (f) {
+      if (f && f.type === 'expense' && (f.budgetSource || 'personal') === fundId) out.push(f);
+    });
+    return out;
+  }
+
+  function tagPurposeFundTravel28(fundId) {
+    var fund = purposeFundById28(fundId);
+    if (!fund) return 0;
+    var fundName = String(fund.name || '').trim();
+    var rows = purposeFundTravelRows28(fundId);
+    if (!rows.length) {
+      window.alert('이 목적자금에 연결된 거래가 없어서 여행 태그를 붙일 거래가 없어요.');
+      return 0;
+    }
+    var input = window.prompt('이 목적자금 거래 ' + rows.length + '건에 붙일 여행 태그 이름을 입력해 주세요. 여행자금 탭에서 여행별로 모아 볼 수 있어요.', fundName);
+    if (input === null) return 0;
+    var newTag = String(input).trim();
+    if (!newTag) { window.alert('태그 이름이 비어 있어 붙이지 않았어요.'); return 0; }
+    var other = 0;
+    rows.forEach(function (r) { if (tagOf28(r) && tagOf28(r) !== newTag) other += 1; });
+    if (other > 0) {
+      if (!window.confirm('이 목적자금 거래 중 ' + other + '건에는 이미 다른 여행 태그가 달려 있어요. 그 거래도 \'' + newTag + '\'(으)로 바꿔서 전체 ' + rows.length + '건에 붙일까요?')) return 0;
+    }
+    var changed = 0;
+    rows.forEach(function (r) {
+      if (tagOf28(r) !== newTag) { r.travelTag = newTag; changed += 1; }
+    });
+    try { refreshTravelTagOptions28(); } catch (e) {}
+    try { renderTravelFundPanel28(); } catch (e) {}
+    try { saveState(); } catch (e) {}
+    if (!changed) window.alert('이 목적자금 거래 ' + rows.length + '건에는 이미 "' + newTag + '" 태그가 붙어 있어요.');
+    else window.alert('"' + newTag + '" 태그를 ' + rows.length + '건에 붙였어요!');
+    return changed;
+  }
+  window.tagPurposeFundTravel28 = tagPurposeFundTravel28;
+
+  /* 목적자금 목록의 각 카드([내역 보기] 옆)에 [여행 태그 달기] 버튼을 렌더 뒤에 붙입니다. */
+  function decoratePurposeFundTravelButtons28() {
+    var list = document.getElementById('purposeFundList');
+    if (!list) return;
+    Array.prototype.slice.call(list.querySelectorAll('[data-purpose-fund-detail42]')).forEach(function (card) {
+      var fundId = card.getAttribute('data-purpose-fund-detail42');
+      if (!fundId) return;
+      var detailBtn = card.querySelector('[data-purpose-detail-open42]');
+      var editBtn = card.querySelector('button[onclick^="editPurposeFund("]');
+      var anchor = detailBtn || editBtn;
+      if (!anchor || !anchor.parentNode) return;
+      var holder = anchor.parentNode;
+      var old = holder.querySelector('[data-travel-tag-fund28]');
+      if (old && old.getAttribute('data-travel-tag-fund28') === fundId) return;
+      if (old) old.parentNode.removeChild(old);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'small-btn purpose-travel-tag-28';
+      btn.setAttribute('data-travel-tag-fund28', fundId);
+      btn.setAttribute('title', '이 목적자금으로 쓴 거래에 여행 태그를 한 번에 붙여요');
+      btn.textContent = '여행 태그 달기';
+      btn.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {}
+        try { tagPurposeFundTravel28(fundId); } catch (e) { console.warn('PR30 여행 태그 달기 실패', e); }
+      });
+      if (detailBtn) holder.insertBefore(btn, detailBtn.nextSibling);
+      else holder.insertBefore(btn, editBtn);
+    });
+  }
+
+  /* ========================================================================
+     (E) PR #30 — 여행 목적자금은 '목적자금 목록'이 아니라 '여행자금' 탭에만 보여 주기
+     화면 위치만 분리합니다. #purposeFundList 요소와 카드 DOM·이벤트는 그대로 살리고
+     카드에 표시 클래스만 붙여 보이는 카드를 탭별로 가립니다(데이터·계산·정산·연동 무변경).
+     판별: 여행 정산 기록이 있거나 · 이름에 '여행'이 들어갔거나 · 태그가 달린 거래가 있을 때.
+     ======================================================================== */
+  function isTravelPurposeFund28(fundId) {
+    if (!fundId) return false;
+    var fund = purposeFundById28(fundId);
+    if (!fund) return false;
+    if (settlementOf28(fundId)) return true;
+    if (String(fund.name || '').indexOf('여행') >= 0) return true;
+    var i, r;
+    for (i = 0; i < (state.purchases || []).length; i += 1) {
+      r = state.purchases[i];
+      if (r && (r.budgetSource || 'personal') === fundId && tagOf28(r)) return true;
+    }
+    for (i = 0; i < (state.cashflows || []).length; i += 1) {
+      r = state.cashflows[i];
+      if (r && r.type === 'expense' && (r.budgetSource || 'personal') === fundId && tagOf28(r)) return true;
+    }
+    return false;
+  }
+
+  function ensurePurposeTravelLayout28() {
+    var list = document.getElementById('purposeFundList');
+    if (!list || !list.parentNode) return null;
+    var parent = list.parentNode;
+    var home = document.getElementById('purposeListHome28');
+    var section = document.getElementById('travelPurposeSection28');
+    if (!home) {
+      home = document.createElement('div');
+      home.id = 'purposeListHome28';
+      home.className = 'purpose-list-home-28';
+      parent.insertBefore(home, list);
+    }
+    var note = document.getElementById('purposeNormalEmpty28');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'purposeNormalEmpty28';
+      note.className = 'travel-purpose-empty-28';
+      note.textContent = '목적자금 목록에 보여 줄 일반 목적자금이 없어요. 여행 목적자금은 [여행자금] 탭에 모여 있어요.';
+      note.style.display = 'none';
+      home.appendChild(note);
+    }
+    if (!section) {
+      section = document.createElement('div');
+      section.id = 'travelPurposeSection28';
+      section.className = 'travel-purpose-section-28';
+      section.hidden = true;
+      section.style.setProperty('display', 'none', 'important');
+      var head = document.createElement('div');
+      head.className = 'travel-purpose-head-28';
+      head.innerHTML = '<b>여행 목적자금</b><span>여행 정산·지원금·받을 돈을 관리하는 목적자금이에요.</span>';
+      section.appendChild(head);
+      parent.insertBefore(section, home.nextSibling);
+    }
+    return { list: list, home: home, section: section, note: note };
+  }
+
+  function applyPurposeTravelLayout28() {
+    var o = ensurePurposeTravelLayout28();
+    if (!o) return;
+    var list = o.list, home = o.home, section = o.section, note = o.note;
+    var onTravel = purposeSubTab28 === 'travel';
+    var cards = Array.prototype.slice.call(list.children).filter(function (c) {
+      return c && c.getAttribute && c.getAttribute('data-purpose-fund-detail42');
+    });
+    var travelCount = 0;
+    cards.forEach(function (card) {
+      var travel = isTravelPurposeFund28(card.getAttribute('data-purpose-fund-detail42'));
+      card.classList.toggle('purpose-travel-fund-card-28', travel);
+      if (travel) travelCount += 1;
+    });
+    var normalCount = cards.length - travelCount;
+    if (onTravel) {
+      if (list.parentNode !== section) section.appendChild(list);
+      list.classList.remove('purpose-list-mode28');
+      list.classList.add('purpose-travel-mode28');
+      var showSection = travelCount > 0;
+      section.hidden = !showSection;
+      section.style.setProperty('display', showSection ? 'block' : 'none', 'important');
+    } else {
+      if (list.parentNode !== home) home.insertBefore(list, note);
+      list.classList.remove('purpose-travel-mode28');
+      list.classList.add('purpose-list-mode28');
+      section.hidden = true;
+      section.style.setProperty('display', 'none', 'important');
+    }
+    var showNote = !onTravel && normalCount === 0 && list.children.length > 0 && (state.purposeFunds || []).length > 0;
+    note.style.display = showNote ? '' : 'none';
+  }
+
+  function afterRenderPurpose28() {
+    try { decoratePurposeFundTravelButtons28(); } catch (e) {}
+    try { applyPurposeTravelLayout28(); } catch (e) {}
+  }
+
+  var purposeListWatch28 = null;
+  function watchPurposeFundList28() {
+    if (purposeListWatch28 || !window.MutationObserver) return;
+    var list = document.getElementById('purposeFundList');
+    if (!list) return;
+    purposeListWatch28 = new MutationObserver(function () { try { afterRenderPurpose28(); } catch (e) {} });
+    purposeListWatch28.observe(list, { childList: true });
+  }
+
   function travelGroupHtml28(g) {
     var majors = Object.keys(g.byMajor).sort(function (a, b) { return num28(g.byMajor[b]) - num28(g.byMajor[a]); });
     var breakdown = majors.map(function (m) {
@@ -312,7 +535,8 @@
 
     return '<div class="travel-group-28" data-travel-tag28="' + esc28(g.tag) + '">' +
       '<div class="travel-group-head-28">' +
-        '<div class="travel-group-title-28"><span class="travel-group-tag-28">' + esc28(g.tag) + '</span><span class="travel-group-count-28">' + g.rows.length + '건</span></div>' +
+        '<div class="travel-group-title-28"><span class="travel-group-tag-28">' + esc28(g.tag) + '</span><span class="travel-group-count-28">' + g.rows.length + '건</span>' +
+          '<button type="button" class="small-btn travel-group-rename-28" data-travel-rename28="' + esc28(g.tag) + '" onclick="renameTravelTag28(this.getAttribute(\'data-travel-rename28\'))" title="이 여행 태그가 붙은 거래의 이름을 한 번에 바꿔요">이름 변경</button></div>' +
         '<div class="travel-group-total-28"><span>총 지출</span> <b>' + won28(g.total) + '</b></div>' +
       '</div>' +
       '<div class="travel-breakdown-28" aria-label="분류별 합계">' + breakdown + '</div>' +
@@ -327,7 +551,8 @@
     refreshTravelTagOptions28();
     var groups = travelGroups28();
     var head = '<div class="travel-panel-head-28">' +
-      '<div class="subtle">거래에 <b>여행 태그</b>를 달면 여행별로 지출을 모아 보여줘요. 식비·숙박 같은 원래 분류와 예산·잔액은 그대로 유지돼요.</div>' +
+      '<div class="travel-panel-copy-28"><div class="travel-panel-title-28">여행 태그 모아보기</div>' +
+      '<div class="subtle">거래에 <b>여행 태그</b>를 달면 여행별로 지출을 모아 보여줘요. 식비·숙박 같은 원래 분류와 예산·잔액은 그대로 유지돼요.</div></div>' +
       '<div class="actions"><button type="button" class="small-btn" onclick="openPurchaseModal()">+ 카드 지출</button>' +
       '<button type="button" class="small-btn" onclick="openCashflowModal(\'expense\')">+ 통장 지출</button></div>' +
     '</div>';
@@ -349,17 +574,14 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
-    var list = document.getElementById('purposeFundList');
     var panel = document.getElementById('travelFundPanel28');
-    if (list) {
-      if (purposeSubTab28 === 'travel') list.style.setProperty('display', 'none', 'important');
-      else list.style.removeProperty('display');
-    }
     if (panel) {
       panel.hidden = purposeSubTab28 !== 'travel';
       if (purposeSubTab28 === 'travel') panel.style.setProperty('display', 'block', 'important');
       else panel.style.setProperty('display', 'none', 'important');
     }
+    try { decoratePurposeFundTravelButtons28(); } catch (e) {}
+    try { applyPurposeTravelLayout28(); } catch (e) {}
     if (purposeSubTab28 === 'travel') renderTravelFundPanel28();
   }
 
@@ -389,6 +611,7 @@
   function afterRender28() {
     refreshTravelTagOptions28();
     if (purposeSubTab28 === 'travel') renderTravelFundPanel28();
+    afterRenderPurpose28();
   }
   var renderBudgetBefore28 = window.renderBudget;
   if (typeof renderBudgetBefore28 === 'function') {
@@ -407,8 +630,9 @@
     };
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { applyPurposeSubTab28(); refreshTravelTagOptions28(); } catch (e) {} });
-  else { try { applyPurposeSubTab28(); refreshTravelTagOptions28(); } catch (e) {} }
-  setTimeout(function () { try { applyPurposeSubTab28(); refreshTravelTagOptions28(); } catch (e) {} }, 800);
-  window.addEventListener('load', function () { setTimeout(function () { try { applyPurposeSubTab28(); refreshTravelTagOptions28(); } catch (e) {} }, 400); });
+  function boot28() { try { applyPurposeSubTab28(); refreshTravelTagOptions28(); watchPurposeFundList28(); afterRenderPurpose28(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot28);
+  else boot28();
+  setTimeout(boot28, 800);
+  window.addEventListener('load', function () { setTimeout(boot28, 400); });
 })();
