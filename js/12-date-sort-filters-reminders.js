@@ -1009,13 +1009,15 @@ function recurringDefinitionActive422(record){
 
 function dueFixedRecurring422(){
   const now=today();
-  const month=currentMonth();
   const rows=[];
   let order=0;
 
+  // PR #26: 예전에는 '이번 달(currentMonth) 것만' 보여서, 달이 바뀌면 지난달 미완료 고정항목이
+  // 알림에서 사라졌습니다. 이제 각 항목의 예정일이 오늘 이전이면 지난달(과거 달) 미완료도 계속 보여줍니다.
+  // (미래 달 항목은 date>now 에서 제외되므로 지금과 동일합니다. 완료 목록·이체 알림과 같은 기준입니다.)
   (state.cashflows||[]).forEach(flow=>{
     if(!flow?.recurringItemId||flow.recurringSavings)return;
-    if(flow.recurringMonth!==month)return;
+    if(!flow.recurringMonth)return;
     if(flow.type!=='income'&&flow.type!=='expense')return;
     if(flow.settled||!recurringDefinitionActive422(flow))return;
     const date=recurringScheduledDate422(flow);
@@ -1033,7 +1035,7 @@ function dueFixedRecurring422(){
   });
 
   (state.purchases||[]).forEach(purchase=>{
-    if(!purchase?.recurringItemId||purchase.recurringMonth!==month)return;
+    if(!purchase?.recurringItemId||!purchase.recurringMonth)return;
     if(purchase.recurringSettled||!recurringDefinitionActive422(purchase))return;
     const date=recurringScheduledDate422(purchase);
     if(!date||date>now)return;
