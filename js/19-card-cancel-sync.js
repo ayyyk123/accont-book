@@ -2099,7 +2099,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [161] v4716-loan-repayment-script ---- */
 (()=>{
-  const VERSION4716='51';
+  const VERSION4716='52';
 
   function loanById4716(id){
     return (state.loans||[]).find(item=>item.id===id);
@@ -2470,7 +2470,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [162] v4717-loan-fully-repaid-close-script ---- */
 (()=>{
-  const VERSION4717='51';
+  const VERSION4717='52';
 
   function principalRepayments4717(loanId){
     if(typeof repaymentFlows4716==='function')return repaymentFlows4716(loanId);
@@ -2601,7 +2601,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [163] v4718-completed-loan-section-script ---- */
 (()=>{
-  const VERSION4718='51';
+  const VERSION4718='52';
 
   function principalRepayments4718(loanId){
     if(typeof repaymentFlows4716==='function')return repaymentFlows4716(loanId);
@@ -2690,7 +2690,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [164] v4720-recurring-archive-current-month-consistency-script ---- */
 (()=>{
-  const VERSION4720='51';
+  const VERSION4720='52';
 
   // '이번 달까지 내역 유지'로 보관한 고정항목은 반복 정의가 삭제되어도
   // 해당 월의 납부·입금 확인 목록에는 계속 보여야 합니다.
@@ -2848,7 +2848,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [165] v4722-archived-recurring-account-history-version-script ---- */
 (()=>{
-  const VERSION4722='51';
+  const VERSION4722='52';
 
   function archivedSettledFlow4721(flow){
     return Boolean(
@@ -2975,7 +2975,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [166] v4723-multi-card-reimbursement-script ---- */
 (()=>{
-  const VERSION4723='51';
+  const VERSION4723='52';
 
   function purchaseFor4723(purchaseOrId){
     return typeof purchaseOrId==='string'
@@ -3659,7 +3659,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [167] v4724-cashflow-reimbursement-script ---- */
 (()=>{
-  const VERSION4724='51';
+  const VERSION4724='52';
 
   function money4724(value){
     const n=typeof parseMoney==='function'?parseMoney(value??0):Number(String(value??'').replace(/[^0-9.-]/g,''));
@@ -4054,7 +4054,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [168] v4725-statement-discount-script ---- */
 (()=>{
   'use strict';
-  const VERSION4725='51';
+  const VERSION4725='52';
 
   function scheduleBase4725(schedule){
     return Math.max(0,Number(schedule?.statementBaseAmount4725??schedule?.amount??0)||0);
@@ -4389,7 +4389,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [169] v4726-discount-budget-compare-script ---- */
 (()=>{
   'use strict';
-  const VERSION4726='51';
+  const VERSION4726='52';
 
   function rawScheduleDiscount4726(schedule){
     if(!schedule)return 0;
@@ -4683,7 +4683,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [170] v4727-fixed-recurring-completed-date-unify ---- */
 (()=>{
   'use strict';
-  const VERSION4727='51';
+  const VERSION4727='52';
 
   // '오늘 완료한 고정항목'은 실제 승인/입출금일이 아니라
   // 사용자가 승인 확인·납부 확인·입금 확인으로 완료 처리한 날짜를 기준으로 합니다.
@@ -4766,7 +4766,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [171] v4729-debt-uncollectible-script ---- */
 (()=>{
   'use strict';
-  const VERSION4729='51';
+  const VERSION4729='52';
 
   function ensureUncollectibleModal4729(){
     if(document.getElementById('debtUncollectibleModal4729'))return;
@@ -4994,7 +4994,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [172] v4730-purpose-safe-month-exclude ---- */
 /* ===== 47.33차: 목적자금 안전 삭제 / 이번 달 제외 / 앞으로 사용 종료 ===== */
 (function(){
-  const VERSION4730='51';
+  const VERSION4730='52';
   const key4730=(fundId,month)=>`${fundId}|${month}`;
   const num4730=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
 
@@ -5330,7 +5330,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 
 /* ---- [173] v4731-budget-close-adjustments ---- */
 (()=>{
-  const VERSION4731='51';
+  const VERSION4731='52';
 
   function clone4731(value){try{return JSON.parse(JSON.stringify(value));}catch(_){return value}}
   function ensureBudgetAdjustments4731(){
@@ -5618,7 +5618,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [174] v4734-auto-funding-script ---- */
 (()=>{
   'use strict';
-  const VERSION4734='51';
+  const VERSION4734='52';
   const AUTO_DESC4734='자동 이체예정 · 예정출금 보충';
 
   function ensureAutoFundingState4734(target=state){
@@ -5931,7 +5931,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [175] v4738-fixed-savings-transfer-reminder ---- */
 // ===== 47.38차: 고정저축도 상단 이체 알림에 포함 =====
 (function(){
-  const VERSION4738='51';
+  const VERSION4738='52';
 
   // 47.37의 title 감시자가 47.37로 되돌리지 못하도록 title 노드를 다시 교체합니다.
   const title4738=document.querySelector('title');
@@ -6232,7 +6232,7 @@ window.addEventListener('load',()=>setTimeout(forceVersion4710,0));
 /* ---- [176] v4739-carryover-detail-fix ---- */
 // ===== 47.42차: 마감 후 추가 이월 상세 합계/문구 수정 =====
 (function(){
-  const VERSION4739='51';
+  const VERSION4739='52';
 
   // 이전 버전의 title 감시자가 되돌리지 못하도록 title 노드를 다시 교체합니다.
   const oldTitle4739=document.querySelector('title');
@@ -6354,7 +6354,7 @@ function runQuickMenuAction4741(action){
 /* ---- [179] v4747-future-income-autofunding-version-script ---- */
 (()=>{
   'use strict';
-  const VERSION4747='51';
+  const VERSION4747='52';
   const CURRENT4747=()=>currentMonth();
   let syncQueued4747=false;
 
@@ -6576,7 +6576,7 @@ function runQuickMenuAction4741(action){
 /* ===== 47.76차: 복합결제(상품권+카드+통장) ===== */
 (()=>{
   'use strict';
-  const VERSION4752='51';
+  const VERSION4752='52';
   const GIFT4752='__giftcard__';
   const PREFIX4752='split4752:';
 
@@ -6879,7 +6879,7 @@ function runQuickMenuAction4741(action){
 /* ===== 47.76차: 상품권 종류별 지갑 관리 ===== */
 (()=>{
   'use strict';
-  const VERSION4753='51';
+  const VERSION4753='52';
   const BASE_GIFT4753='__giftcard__';
   const PREFIX_GIFT4753='__giftcard__:';
   const LEGACY_ID4753='legacy4753';
@@ -7152,7 +7152,7 @@ function runQuickMenuAction4741(action){
 /* ---- [182] v4755-auto-funding-completed-dedupe ---- */
 (()=>{
   'use strict';
-  const VERSION4755='51';
+  const VERSION4755='52';
 
   function isAuto4755(flow){
     return !!(flow&&flow.plannedTopup&&flow.autoFunding4734);
@@ -7315,7 +7315,7 @@ function runQuickMenuAction4741(action){
 
 /* ---- [183] v4758-recurring-monthly-status-groups-script ---- */
 (()=>{
-  const VERSION4758='51';
+  const VERSION4758='52';
 
   function recurringRowGroup4758(row){
     if(row.querySelector('.badge.transfer'))return 'savings';
@@ -7407,7 +7407,7 @@ function runQuickMenuAction4741(action){
 /* ---- [184] v4760-receivable-undo-card-cancel-script ---- */
 (()=>{
   'use strict';
-  const VERSION4760='51';
+  const VERSION4760='52';
   const CANCEL_PREFIX4760='cardcancel4760:';
 
   function ensure4760(target=state){
@@ -7816,7 +7816,7 @@ function runQuickMenuAction4741(action){
 /* ---- [186] v4762-receipt-undo-script ---- */
 (()=>{
   'use strict';
-  const VERSION4762='51';
+  const VERSION4762='52';
 
   window.undoDebtReceipt4762=function(debtId){
     const debt=(state.debts||[]).find(row=>row.id===debtId);
@@ -7898,7 +7898,7 @@ function runQuickMenuAction4741(action){
 /* ---- [187] v4764-card-cancel-linked-receivable-script ---- */
 (()=>{
   'use strict';
-  const VERSION4764='51';
+  const VERSION4764='52';
 
   function linkedDebts4764(purchase){
     if(!purchase)return [];
@@ -8122,7 +8122,7 @@ function runQuickMenuAction4741(action){
 /* ---- [188] v4766-table-purpose-skip-script ---- */
 (()=>{
   'use strict';
-  const VERSION4766='51';
+  const VERSION4766='52';
 
   // 목적자금 월 제외 기능은 기존 47.30 안전처리 로직을 그대로 사용하되,
   // 삭제 메뉴 안에 숨기지 않고 월별 실제충전 영역에 바로 노출합니다.
@@ -8157,7 +8157,7 @@ function runQuickMenuAction4741(action){
 /* ---- [189] v4768-final-card-cancel-budget-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4768='51';
+  const VERSION4768='52';
 
   function hasCardCancel4768(purchase){
     if(!purchase?.id)return false;
@@ -8229,7 +8229,7 @@ function runQuickMenuAction4741(action){
 /* ---- [190] v4769-card-cancel-budget-hard-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4769='51';
+  const VERSION4769='52';
 
   function cancelRows4769(purchase){
     if(!purchase?.id||!Array.isArray(state.cardCancellations4760))return [];
@@ -8341,7 +8341,7 @@ function runQuickMenuAction4741(action){
 /* ---- [191] v4770-card-cancel-budget-impact-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4770='51';
+  const VERSION4770='52';
   let repairing4770=false;
 
   function cancelRows4770(purchase){
@@ -8517,7 +8517,7 @@ function runQuickMenuAction4741(action){
 /* ---- [192] v4777-card-cancel-cash-refund-script ---- */
 (()=>{
   'use strict';
-  const VERSION4777='51';
+  const VERSION4777='52';
   const FLOW_PREFIX4777='cardrefund4777:';
 
   function cancelById4777(id){return (state.cardCancellations4760||[]).find(row=>row?.id===id)||null}
@@ -8991,7 +8991,7 @@ function runQuickMenuAction4741(action){
 /* ---- [194] v4780-card-due-source-script ---- */
 (()=>{
   'use strict';
-  const VERSION4780='51';
+  const VERSION4780='52';
   const id4780='cardDueSourcesModal4780';
   const $4780=id=>document.getElementById(id);
   const esc4780=value=>typeof esc==='function'?esc(String(value??'')):String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
