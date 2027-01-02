@@ -562,10 +562,10 @@
   // 버전 표시 통일
   document.addEventListener('DOMContentLoaded',()=>{
     try{
-      document.title='가계부 51차';
+      document.title='가계부 52차';
       document.querySelectorAll('[class*=version], .badge').forEach(el=>{
         const t=(el.textContent||'').trim();
-        if(/^47\.\d+차$/.test(t))el.textContent='51차';
+        if(/^47\.\d+차$/.test(t))el.textContent='52차';
       });
     }catch(_){ }
   });
@@ -781,14 +781,14 @@
 
 /* ---- [147] v4772-force-version ---- */
 function forceVersion4772(){
-  document.title='가계부 51차';
-  document.querySelectorAll('.version-pill').forEach(el=>{el.textContent='51차'});
+  document.title='가계부 52차';
+  document.querySelectorAll('.version-pill').forEach(el=>{el.textContent='52차'});
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p');
     const badge=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 51차</b>가 적용되어 있습니다. 사용자가 보낸 예시 기준으로 PC·모바일 입력창을 좁고 간결하게 재배치하고, 설명문을 제거해 입력 중 스크롤과 겹침을 줄였습니다.';
-    if(badge)badge.textContent='현재 버전 51차';
+    if(p)p.innerHTML='<b>가계부 52차</b>가 적용되어 있습니다. 사용자가 보낸 예시 기준으로 PC·모바일 입력창을 좁고 간결하게 재배치하고, 설명문을 제거해 입력 중 스크롤과 겹침을 줄였습니다.';
+    if(badge)badge.textContent='현재 버전 52차';
   }
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',forceVersion4772);}else{forceVersion4772();}
@@ -863,13 +863,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* ---- [150] v4774-force-version ---- */
 function forceVersion4774(){
-  document.title='가계부 51차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='51차');
+  document.title='가계부 52차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='52차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 51차</b>가 적용되어 있습니다. 모바일 입력칸 겹침을 정리하고 사진 1·2·3 기준으로 직접지출·고정내역·예정소득 입력 UI를 재배치했습니다.';
-    if(b)b.textContent='현재 버전 51차';
+    if(p)p.innerHTML='<b>가계부 52차</b>가 적용되어 있습니다. 모바일 입력칸 겹침을 정리하고 사진 1·2·3 기준으로 직접지출·고정내역·예정소득 입력 UI를 재배치했습니다.';
+    if(b)b.textContent='현재 버전 52차';
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',forceVersion4774);else forceVersion4774();
@@ -952,10 +952,10 @@ renderRecurring=function(){
 };
 
 function forceVersion4776(){
-  document.title='가계부 51차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='51차');
+  document.title='가계부 52차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='52차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
-  if(box){const p=box.querySelector('p'),b=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 51차</b>가 적용되어 있습니다. 고정수입·지출·저축의 종료월이 지나면 목록에서 종료됨으로 구분되고 이후 월에는 자동반영되지 않습니다.';if(b)b.textContent='현재 버전 51차'}
+  if(box){const p=box.querySelector('p'),b=box.querySelector('.badge');if(p)p.innerHTML='<b>가계부 52차</b>가 적용되어 있습니다. 고정수입·지출·저축의 종료월이 지나면 목록에서 종료됨으로 구분되고 이후 월에는 자동반영되지 않습니다.';if(b)b.textContent='현재 버전 52차'}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{forceVersion4776();try{renderRecurring()}catch(_){ }});else{forceVersion4776();try{renderRecurring()}catch(_){ }}
 [500,1500,3500].forEach(delay=>setTimeout(()=>{forceVersion4776();try{renderRecurring()}catch(_){ }},delay));
