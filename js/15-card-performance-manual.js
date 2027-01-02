@@ -97,13 +97,13 @@ if(typeof buildBackup27==='function'){
 }
 
 function forceVersion467(){
-  document.title='가계부 51차';
-  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='51차');
+  document.title='가계부 52차';
+  document.querySelectorAll('.version-pill').forEach(el=>el.textContent='52차');
   const box=[...document.querySelectorAll('#settings .settings-box')].find(item=>item.querySelector('h3')?.textContent.trim()==='현재 앱 버전');
   if(box){
     const p=box.querySelector('p'),b=box.querySelector('.badge');
-    if(p)p.innerHTML='<b>가계부 51차</b>가 적용되어 있습니다. 카드별 실적현황에 수기로 입력한 실제 카드사용도 사용일 기준 현재 실적에 즉시 반영되고, 실적반영 고정지출은 승인완료/예정 상태에 따라 현재·예상 실적으로 구분됩니다.';
-    if(b)b.textContent='현재 버전 51차';
+    if(p)p.innerHTML='<b>가계부 52차</b>가 적용되어 있습니다. 카드별 실적현황에 수기로 입력한 실제 카드사용도 사용일 기준 현재 실적에 즉시 반영되고, 실적반영 고정지출은 승인완료/예정 상태에 따라 현재·예상 실적으로 구분됩니다.';
+    if(b)b.textContent='현재 버전 52차';
   }
 }
 forceVersion467();
