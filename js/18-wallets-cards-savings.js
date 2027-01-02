@@ -2,7 +2,7 @@
 /* ---- [141] v4751-wallet-giftcard-script ---- */
 /* ===== 47.76차: 현금·상품권 잔액 + 상품권 지출수단 ===== */
 (function(){
-  const VERSION4751='51';
+  const VERSION4751='52';
   const GIFT_CARD_ACCOUNT_ID_4751='__giftcard__';
   const GIFT_CARD_NAME_4751='상품권';
 
@@ -204,7 +204,7 @@
 /* ---- [142] v4754-statement-change-history-script ---- */
 // ===== 47.76차: 카드 명세서 확인 시 건별 스냅샷 저장 + 변경내역 비교 =====
 (function(){
-  const VERSION4754='51';
+  const VERSION4754='52';
   const esc4754=value=>typeof esc==='function'?esc(String(value??'')):String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won4754=value=>typeof won==='function'?won(Number(value||0)):Math.round(Number(value||0)).toLocaleString('ko-KR')+'원';
 
@@ -392,7 +392,7 @@
 /* ---- [143] v4756-auto-funding-date-allocation ---- */
 (()=>{
   'use strict';
-  const VERSION4756='51';
+  const VERSION4756='52';
 
   function completedAutoEvents4756(accountId,month,earliestDate){
     if(!earliestDate)return {contribution:0,rows:[]};
@@ -521,7 +521,7 @@
 
 /* ---- [144] (초기) ---- */
 (()=>{
-  const VERSION4761='51';
+  const VERSION4761='52';
   function visibleDebts4761(){
     const type=document.getElementById('debtTypeFilter')?.value||'';
     const status=document.getElementById('debtStatusFilter')?.value||'';
@@ -575,7 +575,7 @@
 /* ---- [145] v4763-cancel-visual-script ---- */
 (()=>{
   'use strict';
-  const VERSION4763='51';
+  const VERSION4763='52';
   const generatedCancelNote4763=/\s*(?:·\s*)?결제취소\s*[\d,]+원(?:\s*·\s*(?:남은 승인\s*[\d,]+원|전액취소))?/g;
 
   // 취소기록별 환급 방식: 기존 데이터에 방식이 없으면 과거 동작(카드 차감)으로 해석합니다.
@@ -690,7 +690,7 @@
 /* ---- [146] v4767-card-cancel-budget-month-lock ---- */
 (()=>{
   'use strict';
-  const VERSION4767='51';
+  const VERSION4767='52';
 
   function cancelRows4767(purchaseId){
     return (state.cardCancellations4760||[]).filter(row=>row.purchaseId===purchaseId);
